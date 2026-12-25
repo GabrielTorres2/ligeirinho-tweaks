@@ -1,0 +1,7 @@
+node_modules/
+web/dist/
+bin/
+obj/
+publicado/
+# o executável pronto vai em Releases, não no histórico
+pronto/*.exe

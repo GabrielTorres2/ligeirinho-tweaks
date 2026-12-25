@@ -1,0 +1,10 @@
+﻿Fiz um app, o Ligeirinho Tweaks, que deixa o PC mais leve pra jogar. É só um arquivo, não precisa instalar.
+
+1. Baixa aqui: https://github.com/GabrielTorres2/ligeirinho-tweaks/releases/latest/download/LigeirinhoTweaks.exe
+   Se o navegador reclamar, escolhe "Manter".
+2. Abre o arquivo. Se aparecer uma tela azul do Windows, clica em "Mais informações" e depois em "Executar assim mesmo". Aparece porque o app é novo e não tem assinatura paga.
+3. Clica em "Sim".
+4. Clica em "Otimizar" e depois em "Aplicar de verdade".
+5. Se aparecer "Reiniciar agora", salva o que estiver aberto e clica.
+
+Não gostou de alguma coisa? Aba "Desfazer", botão "Desfazer tudo". Só arquivo limpo e app removido não voltam.

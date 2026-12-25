@@ -1,0 +1,2737 @@
+{
+  "hardware": {
+    "cpu": {
+      "nome": "AMD Ryzen 5 7600X 6-Core Processor",
+      "nucleos": 6,
+      "threads": 12
+    },
+    "gpus": [
+      {
+        "nome": "NVIDIA GeForce RTX 4060",
+        "driver": "32.0.16.2140"
+      },
+      {
+        "nome": "AMD Radeon(TM) Graphics",
+        "driver": "32.0.21042.62"
+      }
+    ],
+    "ram": {
+      "pentes": [
+        {
+          "slot": "P0 CHANNEL A DIMM 0",
+          "gb": 8,
+          "mhz": 5600,
+          "mhzNominal": 5600
+        },
+        {
+          "slot": "P0 CHANNEL B DIMM 0",
+          "gb": 8,
+          "mhz": 5600,
+          "mhzNominal": 5600
+        }
+      ],
+      "slots": 2,
+      "tipo": "DDR5"
+    },
+    "placa": {
+      "fabricante": "ASRock",
+      "modelo": "B650M-HDV/M.2"
+    },
+    "discos": [
+      {
+        "nome": "KINGSTON SNV3S1000G",
+        "gb": 1000,
+        "tipo": "SSD NVMe"
+      }
+    ],
+    "notebook": false,
+    "pawnIo": null,
+    "admin": false
+  },
+  "sistema": {
+    "windows": {
+      "planoEnergia": "Ligeirinho",
+      "modoJogo": true,
+      "hags": null,
+      "gravacaoFundo": false,
+      "integridadeMemoria": false
+    },
+    "mouse": {
+      "aceleracao": false,
+      "velocidade": 10,
+      "linhasRolagem": 3,
+      "cliqueDuploMs": 500,
+      "botoesTrocados": false
+    },
+    "teclado": {
+      "atraso": 1,
+      "velocidade": 31,
+      "aderencia": false,
+      "atalhoAderencia": true,
+      "filtro": false
+    },
+    "telas": [
+      {
+        "nome": "AW2525HM",
+        "largura": 1920,
+        "altura": 1080,
+        "hz": 320,
+        "hzMax": 320,
+        "principal": true,
+        "placa": "NVIDIA GeForce RTX 4060"
+      },
+      {
+        "nome": "SAMSUNG",
+        "largura": 1024,
+        "altura": 768,
+        "hz": 75,
+        "hzMax": 75,
+        "principal": false,
+        "placa": "NVIDIA GeForce RTX 4060"
+      },
+      {
+        "nome": "H238F165",
+        "largura": 1080,
+        "altura": 1920,
+        "hz": 144,
+        "hzMax": 144,
+        "principal": false,
+        "placa": "NVIDIA GeForce RTX 4060"
+      }
+    ]
+  },
+  "leitura": {
+    "t": 1798188244924,
+    "cpu": {
+      "temp": null,
+      "uso": 35.4,
+      "clock": null,
+      "watts": null
+    },
+    "gpu": {
+      "nome": "NVIDIA GeForce RTX 4060",
+      "temp": 51,
+      "ponto": 60.09375,
+      "uso": 31,
+      "clock": 2505,
+      "clockMem": 8500.992,
+      "watts": null,
+      "rpm": [
+        1002
+      ],
+      "vramUsadaMb": 866,
+      "vramTotalMb": 8188
+    },
+    "ram": {
+      "usadaGb": 8.690769,
+      "totalGb": 15.085854
+    },
+    "discos": [],
+    "ventoinhas": []
+  },
+  "exame": {
+    "ajustes": [
+      {
+        "id": "energia",
+        "area": "Windows",
+        "nome": "Plano de energia",
+        "explica": "O plano Ligeirinho deixa o processador sempre pronto e não deixa mouse, teclado e placa de vídeo cochilarem.",
+        "risco": "Alto desempenho gasta mais energia e esquenta um pouco mais.",
+        "reinicia": false,
+        "impedimento": null,
+        "valor": "7e3b9a54-0c1d-4f2e-9b6a-5d1c8e4f7a20",
+        "rotulo": "Ligeirinho",
+        "opcoes": [
+          {
+            "valor": "381b4222-f694-41f0-9685-ff5bb260df2e",
+            "rotulo": "Equilibrado"
+          },
+          {
+            "valor": "7e3b9a54-0c1d-4f2e-9b6a-5d1c8e4f7a20",
+            "rotulo": "Ligeirinho"
+          },
+          {
+            "valor": "8c5e7fda-e8bf-4a96-9a85-a6e23a8c635c",
+            "rotulo": "Alto desempenho"
+          },
+          {
+            "valor": "a1841308-3541-4fab-bc81-f71556f20b4a",
+            "rotulo": "Economia de energia"
+          }
+        ],
+        "perfis": {
+          "competitivo": "7e3b9a54-0c1d-4f2e-9b6a-5d1c8e4f7a20",
+          "equilibrado": "381b4222-f694-41f0-9685-ff5bb260df2e",
+          "economia": "a1841308-3541-4fab-bc81-f71556f20b4a",
+          "resposta": "7e3b9a54-0c1d-4f2e-9b6a-5d1c8e4f7a20",
+          "internet": null,
+          "fivem": null
+        }
+      },
+      {
+        "id": "modo-energia",
+        "area": "Windows",
+        "nome": "Força do notebook na tomada",
+        "explica": "Diz ao Windows para usar o processador e o vídeo com tudo enquanto o carregador está ligado.",
+        "risco": "Esquenta mais e a ventoinha faz mais barulho. Na bateria nada muda.",
+        "reinicia": false,
+        "impedimento": "É para notebook. No computador de mesa, quem cuida disso é o plano de energia.",
+        "valor": "00000000-0000-0000-0000-000000000000",
+        "rotulo": "Equilibrado",
+        "opcoes": [
+          {
+            "valor": "ded574b5-45a0-4f42-8737-46345c09c238",
+            "rotulo": "Melhor desempenho"
+          },
+          {
+            "valor": "00000000-0000-0000-0000-000000000000",
+            "rotulo": "Equilibrado"
+          },
+          {
+            "valor": "961cc777-2547-4f9d-8174-7d86181b8a7a",
+            "rotulo": "Economia"
+          }
+        ],
+        "perfis": {
+          "competitivo": "ded574b5-45a0-4f42-8737-46345c09c238",
+          "equilibrado": null,
+          "economia": "961cc777-2547-4f9d-8174-7d86181b8a7a",
+          "resposta": "ded574b5-45a0-4f42-8737-46345c09c238",
+          "internet": null,
+          "fivem": null
+        }
+      },
+      {
+        "id": "modo-jogo",
+        "area": "Jogos",
+        "nome": "Modo de Jogo",
+        "explica": "Durante o jogo, o Windows segura as atualizações e dá preferência a ele.",
+        "risco": "Risco baixo.",
+        "reinicia": false,
+        "impedimento": null,
+        "valor": "1",
+        "rotulo": "Ligado",
+        "opcoes": [
+          {
+            "valor": "1",
+            "rotulo": "Ligado"
+          },
+          {
+            "valor": "0",
+            "rotulo": "Desligado"
+          }
+        ],
+        "perfis": {
+          "competitivo": "1",
+          "equilibrado": "1",
+          "economia": null,
+          "resposta": "1",
+          "internet": null,
+          "fivem": null
+        }
+      },
+      {
+        "id": "gravacao",
+        "area": "Jogos",
+        "nome": "Gravação em segundo plano",
+        "explica": "Grava a tela o tempo todo para você salvar os últimos segundos. Isso ocupa a placa de vídeo.",
+        "risco": "Sem ela, a Barra de Jogo não salva os últimos segundos.",
+        "reinicia": false,
+        "impedimento": null,
+        "valor": "0",
+        "rotulo": "Desligado",
+        "opcoes": [
+          {
+            "valor": "1",
+            "rotulo": "Ligado"
+          },
+          {
+            "valor": "0",
+            "rotulo": "Desligado"
+          }
+        ],
+        "perfis": {
+          "competitivo": "0",
+          "equilibrado": "0",
+          "economia": "0",
+          "resposta": null,
+          "internet": null,
+          "fivem": null
+        }
+      },
+      {
+        "id": "janela",
+        "area": "Jogos",
+        "nome": "Otimização para jogos em janela",
+        "explica": "Jogos em janela ou tela cheia sem borda passam a responder mais rápido.",
+        "risco": "Risco baixo.",
+        "reinicia": false,
+        "impedimento": null,
+        "valor": "1",
+        "rotulo": "Ligado",
+        "opcoes": [
+          {
+            "valor": "1",
+            "rotulo": "Ligado"
+          },
+          {
+            "valor": "0",
+            "rotulo": "Desligado"
+          }
+        ],
+        "perfis": {
+          "competitivo": "1",
+          "equilibrado": "1",
+          "economia": null,
+          "resposta": "1",
+          "internet": null,
+          "fivem": null
+        }
+      },
+      {
+        "id": "fila-gpu",
+        "area": "Jogos",
+        "nome": "Agendamento pela placa de vídeo",
+        "explica": "A placa de vídeo organiza a própria fila de trabalho. Alguns recursos novos da NVIDIA exigem. Fora isso, o ganho costuma ser pequeno.",
+        "risco": "Se algum programa de vídeo ficar instável, é só desfazer.",
+        "reinicia": true,
+        "impedimento": null,
+        "valor": "2",
+        "rotulo": "Ligado",
+        "opcoes": [
+          {
+            "valor": "2",
+            "rotulo": "Ligado"
+          },
+          {
+            "valor": "1",
+            "rotulo": "Desligado"
+          }
+        ],
+        "perfis": {
+          "competitivo": "2",
+          "equilibrado": null,
+          "economia": null,
+          "resposta": "2",
+          "internet": null,
+          "fivem": null
+        }
+      },
+      {
+        "id": "mouse-aceleracao",
+        "area": "Mouse",
+        "nome": "Aceleração do mouse",
+        "explica": "Faz o ponteiro andar mais quando a mão vai mais rápido. Desligada, a mira fica previsível.",
+        "risco": "O ponteiro pode parecer estranho nos primeiros minutos.",
+        "reinicia": false,
+        "impedimento": null,
+        "valor": "0,0,0",
+        "rotulo": "Desligada",
+        "opcoes": [
+          {
+            "valor": "6,10,1",
+            "rotulo": "Ligada"
+          },
+          {
+            "valor": "0,0,0",
+            "rotulo": "Desligada"
+          }
+        ],
+        "perfis": {
+          "competitivo": "0,0,0",
+          "equilibrado": null,
+          "economia": null,
+          "resposta": "0,0,0",
+          "internet": null,
+          "fivem": null
+        }
+      },
+      {
+        "id": "mouse-velocidade",
+        "area": "Mouse",
+        "nome": "Velocidade do ponteiro",
+        "explica": "No 10, o Windows não multiplica nem descarta o movimento do mouse.",
+        "risco": "Risco baixo.",
+        "reinicia": false,
+        "impedimento": null,
+        "valor": "10",
+        "rotulo": "10 (padrão)",
+        "opcoes": [
+          {
+            "valor": "1",
+            "rotulo": "1"
+          },
+          {
+            "valor": "2",
+            "rotulo": "2"
+          },
+          {
+            "valor": "3",
+            "rotulo": "3"
+          },
+          {
+            "valor": "4",
+            "rotulo": "4"
+          },
+          {
+            "valor": "5",
+            "rotulo": "5"
+          },
+          {
+            "valor": "6",
+            "rotulo": "6"
+          },
+          {
+            "valor": "7",
+            "rotulo": "7"
+          },
+          {
+            "valor": "8",
+            "rotulo": "8"
+          },
+          {
+            "valor": "9",
+            "rotulo": "9"
+          },
+          {
+            "valor": "10",
+            "rotulo": "10 (padrão)"
+          },
+          {
+            "valor": "11",
+            "rotulo": "11"
+          },
+          {
+            "valor": "12",
+            "rotulo": "12"
+          },
+          {
+            "valor": "13",
+            "rotulo": "13"
+          },
+          {
+            "valor": "14",
+            "rotulo": "14"
+          },
+          {
+            "valor": "15",
+            "rotulo": "15"
+          },
+          {
+            "valor": "16",
+            "rotulo": "16"
+          },
+          {
+            "valor": "17",
+            "rotulo": "17"
+          },
+          {
+            "valor": "18",
+            "rotulo": "18"
+          },
+          {
+            "valor": "19",
+            "rotulo": "19"
+          },
+          {
+            "valor": "20",
+            "rotulo": "20"
+          }
+        ],
+        "perfis": {
+          "competitivo": null,
+          "equilibrado": null,
+          "economia": null,
+          "resposta": null,
+          "internet": null,
+          "fivem": null
+        }
+      },
+      {
+        "id": "teclado-atraso",
+        "area": "Teclado",
+        "nome": "Atraso da repetição",
+        "explica": "Tempo segurando a tecla até ela começar a repetir. Não muda o tempo de resposta nos jogos.",
+        "risco": "Risco baixo.",
+        "reinicia": false,
+        "impedimento": null,
+        "valor": "1",
+        "rotulo": "Médio (padrão)",
+        "opcoes": [
+          {
+            "valor": "0",
+            "rotulo": "Curto"
+          },
+          {
+            "valor": "1",
+            "rotulo": "Médio (padrão)"
+          },
+          {
+            "valor": "2",
+            "rotulo": "Longo"
+          },
+          {
+            "valor": "3",
+            "rotulo": "Muito longo"
+          }
+        ],
+        "perfis": {
+          "competitivo": null,
+          "equilibrado": null,
+          "economia": null,
+          "resposta": null,
+          "internet": null,
+          "fivem": null
+        }
+      },
+      {
+        "id": "teclado-velocidade",
+        "area": "Teclado",
+        "nome": "Velocidade da repetição",
+        "explica": "Quantas vezes a letra repete por segundo com a tecla presa.",
+        "risco": "Risco baixo.",
+        "reinicia": false,
+        "impedimento": null,
+        "valor": "31",
+        "rotulo": "31 (máxima)",
+        "opcoes": [
+          {
+            "valor": "0",
+            "rotulo": "0"
+          },
+          {
+            "valor": "1",
+            "rotulo": "1"
+          },
+          {
+            "valor": "2",
+            "rotulo": "2"
+          },
+          {
+            "valor": "3",
+            "rotulo": "3"
+          },
+          {
+            "valor": "4",
+            "rotulo": "4"
+          },
+          {
+            "valor": "5",
+            "rotulo": "5"
+          },
+          {
+            "valor": "6",
+            "rotulo": "6"
+          },
+          {
+            "valor": "7",
+            "rotulo": "7"
+          },
+          {
+            "valor": "8",
+            "rotulo": "8"
+          },
+          {
+            "valor": "9",
+            "rotulo": "9"
+          },
+          {
+            "valor": "10",
+            "rotulo": "10"
+          },
+          {
+            "valor": "11",
+            "rotulo": "11"
+          },
+          {
+            "valor": "12",
+            "rotulo": "12"
+          },
+          {
+            "valor": "13",
+            "rotulo": "13"
+          },
+          {
+            "valor": "14",
+            "rotulo": "14"
+          },
+          {
+            "valor": "15",
+            "rotulo": "15"
+          },
+          {
+            "valor": "16",
+            "rotulo": "16"
+          },
+          {
+            "valor": "17",
+            "rotulo": "17"
+          },
+          {
+            "valor": "18",
+            "rotulo": "18"
+          },
+          {
+            "valor": "19",
+            "rotulo": "19"
+          },
+          {
+            "valor": "20",
+            "rotulo": "20"
+          },
+          {
+            "valor": "21",
+            "rotulo": "21"
+          },
+          {
+            "valor": "22",
+            "rotulo": "22"
+          },
+          {
+            "valor": "23",
+            "rotulo": "23"
+          },
+          {
+            "valor": "24",
+            "rotulo": "24"
+          },
+          {
+            "valor": "25",
+            "rotulo": "25"
+          },
+          {
+            "valor": "26",
+            "rotulo": "26"
+          },
+          {
+            "valor": "27",
+            "rotulo": "27"
+          },
+          {
+            "valor": "28",
+            "rotulo": "28"
+          },
+          {
+            "valor": "29",
+            "rotulo": "29"
+          },
+          {
+            "valor": "30",
+            "rotulo": "30"
+          },
+          {
+            "valor": "31",
+            "rotulo": "31 (máxima)"
+          }
+        ],
+        "perfis": {
+          "competitivo": null,
+          "equilibrado": null,
+          "economia": null,
+          "resposta": null,
+          "internet": null,
+          "fivem": null
+        }
+      },
+      {
+        "id": "teclas-aderencia",
+        "area": "Teclado",
+        "nome": "Atalho das Teclas de Aderência",
+        "explica": "Abre uma janela quando você aperta Shift cinco vezes, às vezes no meio do jogo.",
+        "risco": "Risco baixo.",
+        "reinicia": false,
+        "impedimento": null,
+        "valor": "1",
+        "rotulo": "Ligado",
+        "opcoes": [
+          {
+            "valor": "1",
+            "rotulo": "Ligado"
+          },
+          {
+            "valor": "0",
+            "rotulo": "Desligado"
+          }
+        ],
+        "perfis": {
+          "competitivo": "0",
+          "equilibrado": "0",
+          "economia": null,
+          "resposta": "0",
+          "internet": null,
+          "fivem": null
+        }
+      },
+      {
+        "id": "teclas-filtro",
+        "area": "Teclado",
+        "nome": "Atalho das Teclas de Filtro",
+        "explica": "Muda o teclado quando você segura o Shift direito por oito segundos, às vezes no meio do jogo.",
+        "risco": "Risco baixo.",
+        "reinicia": false,
+        "impedimento": null,
+        "valor": "1",
+        "rotulo": "Ligado",
+        "opcoes": [
+          {
+            "valor": "1",
+            "rotulo": "Ligado"
+          },
+          {
+            "valor": "0",
+            "rotulo": "Desligado"
+          }
+        ],
+        "perfis": {
+          "competitivo": "0",
+          "equilibrado": "0",
+          "economia": null,
+          "resposta": "0",
+          "internet": null,
+          "fivem": null
+        }
+      },
+      {
+        "id": "nv-energia",
+        "area": "Placa de vídeo",
+        "nome": "Energia da placa de vídeo",
+        "explica": "Mantém a placa acelerada enquanto o jogo está aberto. Ajuda em jogos leves, em que a velocidade dela fica oscilando.",
+        "risco": "Gasta mais energia e esquenta um pouco mais, também em alguns programas fora do jogo.",
+        "reinicia": false,
+        "impedimento": null,
+        "valor": "1",
+        "rotulo": "Desempenho máximo",
+        "opcoes": [
+          {
+            "valor": "1",
+            "rotulo": "Desempenho máximo"
+          },
+          {
+            "valor": "5",
+            "rotulo": "Automática"
+          }
+        ],
+        "perfis": {
+          "competitivo": "1",
+          "equilibrado": null,
+          "economia": null,
+          "resposta": "1",
+          "internet": null,
+          "fivem": null
+        }
+      },
+      {
+        "id": "nv-fila",
+        "area": "Placa de vídeo",
+        "nome": "Fila de quadros",
+        "explica": "O jogo prepara um quadro por vez em vez de vários, e o comando aparece antes na tela. Vale para jogos em DirectX 9 e 11 sem NVIDIA Reflex.",
+        "risco": "Pode tirar um pouco de FPS quando o processador é o limite.",
+        "reinicia": false,
+        "impedimento": null,
+        "valor": "1",
+        "rotulo": "Curta",
+        "opcoes": [
+          {
+            "valor": "1",
+            "rotulo": "Curta"
+          },
+          {
+            "valor": "0",
+            "rotulo": "O jogo decide"
+          }
+        ],
+        "perfis": {
+          "competitivo": "1",
+          "equilibrado": null,
+          "economia": null,
+          "resposta": "1",
+          "internet": null,
+          "fivem": null
+        }
+      },
+      {
+        "id": "nv-vsync",
+        "area": "Placa de vídeo",
+        "nome": "Sincronia vertical",
+        "explica": "Desligada, o quadro vai para a tela assim que fica pronto, sem esperar a vez.",
+        "risco": "A imagem pode aparecer cortada em movimentos rápidos.",
+        "reinicia": false,
+        "impedimento": null,
+        "valor": "138504007",
+        "rotulo": "Desligada em tudo",
+        "opcoes": [
+          {
+            "valor": "138504007",
+            "rotulo": "Desligada em tudo"
+          },
+          {
+            "valor": "1620202130",
+            "rotulo": "O jogo decide"
+          }
+        ],
+        "perfis": {
+          "competitivo": null,
+          "equilibrado": null,
+          "economia": null,
+          "resposta": "138504007",
+          "internet": null,
+          "fivem": null
+        }
+      },
+      {
+        "id": "nv-texturas",
+        "area": "Placa de vídeo",
+        "nome": "Filtro de texturas",
+        "explica": "Troca um pouco de nitidez em chão e paredes distantes por alguns quadros a mais. O ganho costuma ser pequeno.",
+        "risco": "Texturas inclinadas ficam um pouco menos nítidas.",
+        "reinicia": false,
+        "impedimento": null,
+        "valor": "0",
+        "rotulo": "Qualidade",
+        "opcoes": [
+          {
+            "valor": "20",
+            "rotulo": "Mais desempenho"
+          },
+          {
+            "valor": "0",
+            "rotulo": "Qualidade"
+          }
+        ],
+        "perfis": {
+          "competitivo": "20",
+          "equilibrado": null,
+          "economia": null,
+          "resposta": null,
+          "internet": null,
+          "fivem": null
+        }
+      },
+      {
+        "id": "nv-cache",
+        "area": "Placa de vídeo",
+        "nome": "Espaço para preparar gráficos",
+        "explica": "Guarda mais trabalho pronto no disco. Diminui as travadinhas de quem joga muitos jogos.",
+        "risco": "Pode ocupar mais espaço no disco com o tempo.",
+        "reinicia": false,
+        "impedimento": null,
+        "valor": "16384",
+        "rotulo": "Padrão da NVIDIA",
+        "opcoes": [
+          {
+            "valor": "102400",
+            "rotulo": "Até 100 GB"
+          },
+          {
+            "valor": "16384",
+            "rotulo": "Padrão da NVIDIA"
+          },
+          {
+            "valor": "10240",
+            "rotulo": "Até 10 GB"
+          }
+        ],
+        "perfis": {
+          "competitivo": null,
+          "equilibrado": null,
+          "economia": null,
+          "resposta": null,
+          "internet": null,
+          "fivem": null
+        }
+      },
+      {
+        "id": "tela-hz",
+        "area": "Tela",
+        "nome": "Frequência da tela no máximo",
+        "explica": "Mais imagens por segundo: movimento mais nítido e comando aparecendo antes.",
+        "risco": "Se a tela apagar, espere 15 segundos: ela volta sozinha.",
+        "reinicia": false,
+        "impedimento": null,
+        "valor": "1-320,2-75,3-144",
+        "rotulo": "No máximo",
+        "opcoes": [
+          {
+            "valor": "1-320,2-75,3-144",
+            "rotulo": "No máximo"
+          }
+        ],
+        "perfis": {
+          "competitivo": "1-320,2-75,3-144",
+          "equilibrado": "1-320,2-75,3-144",
+          "economia": null,
+          "resposta": "1-320,2-75,3-144",
+          "internet": null,
+          "fivem": null
+        }
+      },
+      {
+        "id": "tela-vrr",
+        "area": "Tela",
+        "nome": "Frequência variável em mais jogos",
+        "explica": "Em telas com G-SYNC ou FreeSync, jogos antigos de loja também acompanham o ritmo da placa de vídeo.",
+        "risco": "Só faz diferença se a tela tiver o recurso.",
+        "reinicia": false,
+        "impedimento": null,
+        "valor": "0",
+        "rotulo": "Desligado",
+        "opcoes": [
+          {
+            "valor": "1",
+            "rotulo": "Ligado"
+          },
+          {
+            "valor": "0",
+            "rotulo": "Desligado"
+          }
+        ],
+        "perfis": {
+          "competitivo": null,
+          "equilibrado": null,
+          "economia": null,
+          "resposta": null,
+          "internet": null,
+          "fivem": null
+        }
+      },
+      {
+        "id": "widgets",
+        "area": "PC mais leve",
+        "nome": "Painel de widgets",
+        "explica": "Notícias e clima que ficam abertos atrás da barra de tarefas, ocupando memória.",
+        "risco": "O botão de widgets some da barra de tarefas.",
+        "reinicia": true,
+        "impedimento": null,
+        "valor": "0",
+        "rotulo": "Desligado",
+        "opcoes": [
+          {
+            "valor": "1",
+            "rotulo": "Ligado"
+          },
+          {
+            "valor": "0",
+            "rotulo": "Desligado"
+          }
+        ],
+        "perfis": {
+          "competitivo": "0",
+          "equilibrado": null,
+          "economia": null,
+          "resposta": null,
+          "internet": null,
+          "fivem": null
+        }
+      },
+      {
+        "id": "edge-pronto",
+        "area": "PC mais leve",
+        "nome": "Edge aberto junto com o Windows",
+        "explica": "O navegador Edge fica carregado na memória mesmo sem você abrir.",
+        "risco": "O Edge abre um instante mais devagar e avisa que é gerenciado.",
+        "reinicia": false,
+        "impedimento": null,
+        "valor": "0",
+        "rotulo": "Desligado",
+        "opcoes": [
+          {
+            "valor": "1",
+            "rotulo": "Ligado"
+          },
+          {
+            "valor": "0",
+            "rotulo": "Desligado"
+          }
+        ],
+        "perfis": {
+          "competitivo": "0",
+          "equilibrado": "0",
+          "economia": "0",
+          "resposta": null,
+          "internet": null,
+          "fivem": null
+        }
+      },
+      {
+        "id": "edge-fundo",
+        "area": "PC mais leve",
+        "nome": "Edge funcionando depois de fechado",
+        "explica": "O navegador Edge continua rodando depois que você fecha a janela.",
+        "risco": "Avisos de sites no Edge só chegam com ele aberto.",
+        "reinicia": false,
+        "impedimento": null,
+        "valor": "0",
+        "rotulo": "Desligado",
+        "opcoes": [
+          {
+            "valor": "1",
+            "rotulo": "Ligado"
+          },
+          {
+            "valor": "0",
+            "rotulo": "Desligado"
+          }
+        ],
+        "perfis": {
+          "competitivo": "0",
+          "equilibrado": "0",
+          "economia": "0",
+          "resposta": null,
+          "internet": null,
+          "fivem": null
+        }
+      },
+      {
+        "id": "chrome-fundo",
+        "area": "PC mais leve",
+        "nome": "Chrome funcionando depois de fechado",
+        "explica": "O navegador Chrome continua rodando depois que você fecha a janela.",
+        "risco": "Avisos de sites só chegam com ele aberto, e o Chrome avisa que é gerenciado.",
+        "reinicia": false,
+        "impedimento": null,
+        "valor": "1",
+        "rotulo": "Ligado",
+        "opcoes": [
+          {
+            "valor": "1",
+            "rotulo": "Ligado"
+          },
+          {
+            "valor": "0",
+            "rotulo": "Desligado"
+          }
+        ],
+        "perfis": {
+          "competitivo": "0",
+          "equilibrado": "0",
+          "economia": "0",
+          "resposta": null,
+          "internet": null,
+          "fivem": null
+        }
+      },
+      {
+        "id": "transparencia",
+        "area": "PC mais leve",
+        "nome": "Transparência do Windows",
+        "explica": "O efeito de vidro da barra de tarefas e do menu Iniciar usa um pouco da placa de vídeo.",
+        "risco": "Só muda a aparência.",
+        "reinicia": false,
+        "impedimento": null,
+        "valor": "0",
+        "rotulo": "Desligado",
+        "opcoes": [
+          {
+            "valor": "1",
+            "rotulo": "Ligado"
+          },
+          {
+            "valor": "0",
+            "rotulo": "Desligado"
+          }
+        ],
+        "perfis": {
+          "competitivo": "0",
+          "equilibrado": null,
+          "economia": "0",
+          "resposta": null,
+          "internet": null,
+          "fivem": null
+        }
+      },
+      {
+        "id": "animacoes",
+        "area": "PC mais leve",
+        "nome": "Animações do Windows",
+        "explica": "Sem elas, janelas e menus abrem na hora. Não muda o FPS.",
+        "risco": "Só muda a aparência.",
+        "reinicia": false,
+        "impedimento": null,
+        "valor": "0",
+        "rotulo": "Desligado",
+        "opcoes": [
+          {
+            "valor": "1",
+            "rotulo": "Ligado"
+          },
+          {
+            "valor": "0",
+            "rotulo": "Desligado"
+          }
+        ],
+        "perfis": {
+          "competitivo": null,
+          "equilibrado": null,
+          "economia": null,
+          "resposta": null,
+          "internet": null,
+          "fivem": null
+        }
+      },
+      {
+        "id": "rede-janela",
+        "area": "Internet",
+        "nome": "Velocidade máxima de download",
+        "explica": "O Windows ajusta sozinho quanto recebe por vez. Alguns programas de otimização travam isso e limitam a internet rápida.",
+        "risco": "Risco baixo.",
+        "reinicia": false,
+        "impedimento": null,
+        "valor": "3",
+        "rotulo": "Livre (padrão)",
+        "opcoes": [
+          {
+            "valor": "3",
+            "rotulo": "Livre (padrão)"
+          },
+          {
+            "valor": "4",
+            "rotulo": "Experimental"
+          },
+          {
+            "valor": "2",
+            "rotulo": "Restrita"
+          },
+          {
+            "valor": "1",
+            "rotulo": "Muito restrita"
+          },
+          {
+            "valor": "0",
+            "rotulo": "Travada"
+          }
+        ],
+        "perfis": {
+          "competitivo": "3",
+          "equilibrado": "3",
+          "economia": null,
+          "resposta": null,
+          "internet": "3",
+          "fivem": null
+        }
+      },
+      {
+        "id": "entrega",
+        "area": "Internet",
+        "nome": "Mandar atualizações para outros PCs",
+        "explica": "O Windows pode usar a sua internet para enviar atualizações a outros computadores.",
+        "risco": "As atualizações do Windows continuam normais, direto da Microsoft.",
+        "reinicia": false,
+        "impedimento": null,
+        "valor": "0",
+        "rotulo": "Desligado",
+        "opcoes": [
+          {
+            "valor": "1",
+            "rotulo": "Só na sua rede (padrão)"
+          },
+          {
+            "valor": "3",
+            "rotulo": "Também pela internet"
+          },
+          {
+            "valor": "0",
+            "rotulo": "Desligado"
+          }
+        ],
+        "perfis": {
+          "competitivo": "0",
+          "equilibrado": null,
+          "economia": null,
+          "resposta": null,
+          "internet": "0",
+          "fivem": null
+        }
+      },
+      {
+        "id": "rede-economia",
+        "area": "Internet",
+        "nome": "Economia de energia do cabo de rede",
+        "explica": "A placa de rede cochila entre um pacote e outro, e acordar leva um instante.",
+        "risco": "Risco baixo.",
+        "reinicia": true,
+        "impedimento": "Sua placa de rede não tem essa opção.",
+        "valor": "ausente",
+        "rotulo": "Personalizado",
+        "opcoes": [
+          {
+            "valor": "1",
+            "rotulo": "Ligado"
+          },
+          {
+            "valor": "0",
+            "rotulo": "Desligado"
+          }
+        ],
+        "perfis": {
+          "competitivo": "0",
+          "equilibrado": null,
+          "economia": null,
+          "resposta": null,
+          "internet": "0",
+          "fivem": null
+        }
+      },
+      {
+        "id": "rede-moderacao",
+        "area": "Internet",
+        "nome": "Avisos da placa de rede em grupo",
+        "explica": "A placa junta pacotes antes de avisar o processador. Desligado, cada pacote chega um pouquinho antes. O ganho é de milésimos de milissegundo.",
+        "risco": "O processador trabalha mais durante downloads grandes.",
+        "reinicia": true,
+        "impedimento": null,
+        "valor": "1",
+        "rotulo": "Ligado",
+        "opcoes": [
+          {
+            "valor": "1",
+            "rotulo": "Ligado"
+          },
+          {
+            "valor": "0",
+            "rotulo": "Desligado"
+          }
+        ],
+        "perfis": {
+          "competitivo": null,
+          "equilibrado": null,
+          "economia": null,
+          "resposta": null,
+          "internet": null,
+          "fivem": null
+        }
+      },
+      {
+        "id": "rede-dns",
+        "area": "Internet",
+        "nome": "Servidor que encontra os sites",
+        "explica": "Um servidor de DNS mais rápido abre páginas antes. Não aumenta a velocidade nem muda o ping do jogo.",
+        "risco": "A empresa escolhida passa a ver o nome dos sites que você abre, no lugar da operadora.",
+        "reinicia": false,
+        "impedimento": null,
+        "valor": "0",
+        "rotulo": "Automático (operadora)",
+        "opcoes": [
+          {
+            "valor": "0",
+            "rotulo": "Automático (operadora)"
+          },
+          {
+            "valor": "1",
+            "rotulo": "Cloudflare"
+          },
+          {
+            "valor": "2",
+            "rotulo": "Google"
+          },
+          {
+            "valor": "3",
+            "rotulo": "Quad9"
+          }
+        ],
+        "perfis": {
+          "competitivo": null,
+          "equilibrado": null,
+          "economia": null,
+          "resposta": null,
+          "internet": null,
+          "fivem": null
+        }
+      },
+      {
+        "id": "fivem-imagem",
+        "area": "FiveM",
+        "nome": "Tamanho da imagem do jogo",
+        "explica": "É o que mais muda o FPS em placa de vídeo simples: menos pontos para desenhar em cada quadro.",
+        "risco": "A imagem fica menos nítida, e o jogo passa a abrir em tela cheia.",
+        "reinicia": false,
+        "impedimento": null,
+        "valor": "1920-1080-2",
+        "rotulo": "Igual ao monitor",
+        "opcoes": [
+          {
+            "valor": "1920-1080-2",
+            "rotulo": "Igual ao monitor"
+          },
+          {
+            "valor": "1920-1080-0",
+            "rotulo": "1920 por 1080"
+          },
+          {
+            "valor": "1600-900-0",
+            "rotulo": "1600 por 900"
+          },
+          {
+            "valor": "1360-768-0",
+            "rotulo": "1360 por 768"
+          },
+          {
+            "valor": "1366-768-0",
+            "rotulo": "1366 por 768"
+          },
+          {
+            "valor": "1280-720-0",
+            "rotulo": "1280 por 720"
+          },
+          {
+            "valor": "1176-664-0",
+            "rotulo": "1176 por 664"
+          }
+        ],
+        "perfis": {
+          "competitivo": null,
+          "equilibrado": null,
+          "economia": null,
+          "resposta": null,
+          "internet": null,
+          "fivem": null
+        }
+      },
+      {
+        "id": "fivem-posfx",
+        "area": "FiveM",
+        "nome": "Efeitos de imagem",
+        "explica": "Brilho, desfoque e luz do sol na câmera. É um dos que mais pesam.",
+        "risco": "A imagem fica mais simples.",
+        "reinicia": false,
+        "impedimento": null,
+        "valor": "0",
+        "rotulo": "Normal",
+        "opcoes": [
+          {
+            "valor": "0",
+            "rotulo": "Normal"
+          },
+          {
+            "valor": "1",
+            "rotulo": "Alta"
+          },
+          {
+            "valor": "2",
+            "rotulo": "Muito alta"
+          },
+          {
+            "valor": "3",
+            "rotulo": "Ultra"
+          }
+        ],
+        "perfis": {
+          "competitivo": null,
+          "equilibrado": null,
+          "economia": null,
+          "resposta": null,
+          "internet": null,
+          "fivem": "0"
+        }
+      },
+      {
+        "id": "fivem-grama",
+        "area": "FiveM",
+        "nome": "Grama",
+        "explica": "Pesa muito fora da cidade, no mato e na montanha.",
+        "risco": "Menos grama no chão.",
+        "reinicia": false,
+        "impedimento": null,
+        "valor": "2",
+        "rotulo": "Muito alta",
+        "opcoes": [
+          {
+            "valor": "0",
+            "rotulo": "Normal"
+          },
+          {
+            "valor": "1",
+            "rotulo": "Alta"
+          },
+          {
+            "valor": "2",
+            "rotulo": "Muito alta"
+          },
+          {
+            "valor": "3",
+            "rotulo": "Ultra"
+          }
+        ],
+        "perfis": {
+          "competitivo": null,
+          "equilibrado": null,
+          "economia": null,
+          "resposta": null,
+          "internet": null,
+          "fivem": "0"
+        }
+      },
+      {
+        "id": "fivem-msaa",
+        "area": "FiveM",
+        "nome": "Suavização MSAA",
+        "explica": "Alisa as bordas dos objetos e custa muitos quadros.",
+        "risco": "As bordas ficam mais serrilhadas.",
+        "reinicia": false,
+        "impedimento": null,
+        "valor": "0",
+        "rotulo": "Desligada",
+        "opcoes": [
+          {
+            "valor": "0",
+            "rotulo": "Desligada"
+          },
+          {
+            "valor": "2",
+            "rotulo": "2x"
+          },
+          {
+            "valor": "4",
+            "rotulo": "4x"
+          },
+          {
+            "valor": "8",
+            "rotulo": "8x"
+          }
+        ],
+        "perfis": {
+          "competitivo": null,
+          "equilibrado": null,
+          "economia": null,
+          "resposta": null,
+          "internet": null,
+          "fivem": "0"
+        }
+      },
+      {
+        "id": "fivem-sombras",
+        "area": "FiveM",
+        "nome": "Sombras",
+        "explica": "Desenhar as sombras dá trabalho para o processador e para a placa de vídeo.",
+        "risco": "O jogo fica sem sombras.",
+        "reinicia": false,
+        "impedimento": null,
+        "valor": "0",
+        "rotulo": "Desligadas",
+        "opcoes": [
+          {
+            "valor": "0",
+            "rotulo": "Desligadas"
+          },
+          {
+            "valor": "1",
+            "rotulo": "Normal"
+          },
+          {
+            "valor": "2",
+            "rotulo": "Alta"
+          },
+          {
+            "valor": "3",
+            "rotulo": "Muito alta"
+          }
+        ],
+        "perfis": {
+          "competitivo": null,
+          "equilibrado": null,
+          "economia": null,
+          "resposta": null,
+          "internet": null,
+          "fivem": "0"
+        }
+      },
+      {
+        "id": "fivem-shaders",
+        "area": "FiveM",
+        "nome": "Detalhe dos materiais",
+        "explica": "Relevo de rua, parede e chão.",
+        "risco": "Rua e paredes ficam mais lisas.",
+        "reinicia": false,
+        "impedimento": null,
+        "valor": "2",
+        "rotulo": "Muito alta",
+        "opcoes": [
+          {
+            "valor": "0",
+            "rotulo": "Normal"
+          },
+          {
+            "valor": "1",
+            "rotulo": "Alta"
+          },
+          {
+            "valor": "2",
+            "rotulo": "Muito alta"
+          }
+        ],
+        "perfis": {
+          "competitivo": null,
+          "equilibrado": null,
+          "economia": null,
+          "resposta": null,
+          "internet": null,
+          "fivem": "0"
+        }
+      },
+      {
+        "id": "fivem-distancia",
+        "area": "FiveM",
+        "nome": "Distância dos detalhes",
+        "explica": "Até onde o jogo desenha objetos com detalhe. Pesa no processador.",
+        "risco": "Objetos distantes aparecem mais perto de você.",
+        "reinicia": false,
+        "impedimento": null,
+        "valor": "1.000000",
+        "rotulo": "Máxima",
+        "opcoes": [
+          {
+            "valor": "0.000000",
+            "rotulo": "Mínima"
+          },
+          {
+            "valor": "0.500000",
+            "rotulo": "Metade"
+          },
+          {
+            "valor": "1.000000",
+            "rotulo": "Máxima"
+          }
+        ],
+        "perfis": {
+          "competitivo": null,
+          "equilibrado": null,
+          "economia": null,
+          "resposta": null,
+          "internet": null,
+          "fivem": "0.000000"
+        }
+      },
+      {
+        "id": "fivem-gente",
+        "area": "FiveM",
+        "nome": "Carros e pessoas na rua",
+        "explica": "Cada carro e pessoa controlada pelo jogo ocupa o processador. Em muitos servidores, quem manda é o servidor.",
+        "risco": "A cidade fica mais vazia.",
+        "reinicia": false,
+        "impedimento": null,
+        "valor": "1.000000",
+        "rotulo": "Máxima",
+        "opcoes": [
+          {
+            "valor": "0.000000",
+            "rotulo": "Mínima"
+          },
+          {
+            "valor": "0.500000",
+            "rotulo": "Metade"
+          },
+          {
+            "valor": "1.000000",
+            "rotulo": "Máxima"
+          }
+        ],
+        "perfis": {
+          "competitivo": null,
+          "equilibrado": null,
+          "economia": null,
+          "resposta": null,
+          "internet": null,
+          "fivem": "0.000000"
+        }
+      },
+      {
+        "id": "fivem-reflexos",
+        "area": "FiveM",
+        "nome": "Reflexos",
+        "explica": "Reflexo em carro, vidro e poça.",
+        "risco": "Os carros refletem menos.",
+        "reinicia": false,
+        "impedimento": null,
+        "valor": "0",
+        "rotulo": "Normal",
+        "opcoes": [
+          {
+            "valor": "0",
+            "rotulo": "Normal"
+          },
+          {
+            "valor": "1",
+            "rotulo": "Alta"
+          },
+          {
+            "valor": "2",
+            "rotulo": "Muito alta"
+          },
+          {
+            "valor": "3",
+            "rotulo": "Ultra"
+          }
+        ],
+        "perfis": {
+          "competitivo": null,
+          "equilibrado": null,
+          "economia": null,
+          "resposta": null,
+          "internet": null,
+          "fivem": "0"
+        }
+      },
+      {
+        "id": "fivem-oclusao",
+        "area": "FiveM",
+        "nome": "Sombra de contato",
+        "explica": "Escurece cantos e encontros de objetos.",
+        "risco": "Os cantos ficam menos escuros.",
+        "reinicia": false,
+        "impedimento": null,
+        "valor": "0",
+        "rotulo": "Desligada",
+        "opcoes": [
+          {
+            "valor": "0",
+            "rotulo": "Desligada"
+          },
+          {
+            "valor": "1",
+            "rotulo": "Normal"
+          },
+          {
+            "valor": "2",
+            "rotulo": "Alta"
+          }
+        ],
+        "perfis": {
+          "competitivo": null,
+          "equilibrado": null,
+          "economia": null,
+          "resposta": null,
+          "internet": null,
+          "fivem": "0"
+        }
+      },
+      {
+        "id": "fivem-particulas",
+        "area": "FiveM",
+        "nome": "Fumaça e explosões",
+        "explica": "Ajuda quando há muito tiro, fumaça e batida na tela.",
+        "risco": "Fumaça e fogo mais simples.",
+        "reinicia": false,
+        "impedimento": null,
+        "valor": "2",
+        "rotulo": "Muito alta",
+        "opcoes": [
+          {
+            "valor": "0",
+            "rotulo": "Normal"
+          },
+          {
+            "valor": "1",
+            "rotulo": "Alta"
+          },
+          {
+            "valor": "2",
+            "rotulo": "Muito alta"
+          }
+        ],
+        "perfis": {
+          "competitivo": null,
+          "equilibrado": null,
+          "economia": null,
+          "resposta": null,
+          "internet": null,
+          "fivem": "0"
+        }
+      },
+      {
+        "id": "fivem-agua",
+        "area": "FiveM",
+        "nome": "Água",
+        "explica": "Só pesa perto de rio, mar e piscina.",
+        "risco": "A água fica mais simples.",
+        "reinicia": false,
+        "impedimento": null,
+        "valor": "0",
+        "rotulo": "Normal",
+        "opcoes": [
+          {
+            "valor": "0",
+            "rotulo": "Normal"
+          },
+          {
+            "valor": "1",
+            "rotulo": "Alta"
+          },
+          {
+            "valor": "2",
+            "rotulo": "Muito alta"
+          }
+        ],
+        "perfis": {
+          "competitivo": null,
+          "equilibrado": null,
+          "economia": null,
+          "resposta": null,
+          "internet": null,
+          "fivem": "0"
+        }
+      },
+      {
+        "id": "fivem-relevo",
+        "area": "FiveM",
+        "nome": "Relevo extra",
+        "explica": "Mais detalhe em árvores e pedras.",
+        "risco": "Árvores e pedras mais simples.",
+        "reinicia": false,
+        "impedimento": null,
+        "valor": "0",
+        "rotulo": "Desligado",
+        "opcoes": [
+          {
+            "valor": "0",
+            "rotulo": "Desligado"
+          },
+          {
+            "valor": "1",
+            "rotulo": "Normal"
+          },
+          {
+            "valor": "2",
+            "rotulo": "Alta"
+          },
+          {
+            "valor": "3",
+            "rotulo": "Muito alta"
+          }
+        ],
+        "perfis": {
+          "competitivo": null,
+          "equilibrado": null,
+          "economia": null,
+          "resposta": null,
+          "internet": null,
+          "fivem": "0"
+        }
+      },
+      {
+        "id": "fivem-vsync",
+        "area": "FiveM",
+        "nome": "Sincronia vertical",
+        "explica": "Prende o FPS na frequência da tela e aumenta o atraso.",
+        "risco": "A imagem pode aparecer cortada em movimentos rápidos.",
+        "reinicia": false,
+        "impedimento": null,
+        "valor": "0",
+        "rotulo": "Desligada",
+        "opcoes": [
+          {
+            "valor": "0",
+            "rotulo": "Desligada"
+          },
+          {
+            "valor": "1",
+            "rotulo": "Ligada"
+          },
+          {
+            "valor": "2",
+            "rotulo": "Pela metade"
+          }
+        ],
+        "perfis": {
+          "competitivo": null,
+          "equilibrado": null,
+          "economia": null,
+          "resposta": null,
+          "internet": null,
+          "fivem": "0"
+        }
+      },
+      {
+        "id": "paginacao",
+        "area": "Consertos",
+        "nome": "Memória de reserva no disco",
+        "explica": "Quando a memória acaba, o Windows usa um pedaço do disco. Sem isso, jogos fecham sozinhos.",
+        "risco": "Ocupa alguns gigas do disco.",
+        "reinicia": true,
+        "impedimento": null,
+        "valor": "1",
+        "rotulo": "Ligada",
+        "opcoes": [
+          {
+            "valor": "1",
+            "rotulo": "Ligada"
+          }
+        ],
+        "perfis": {
+          "competitivo": null,
+          "equilibrado": null,
+          "economia": null,
+          "resposta": null,
+          "internet": null,
+          "fivem": null
+        }
+      },
+      {
+        "id": "processador-teto",
+        "area": "Consertos",
+        "nome": "Força máxima do processador",
+        "explica": "Tutoriais mandam baixar para 99% para esquentar menos. Isso desliga o turbo, e o PC perde velocidade em tudo.",
+        "risco": "Volta a esquentar como saiu de fábrica.",
+        "reinicia": false,
+        "impedimento": null,
+        "valor": "100",
+        "rotulo": "100%",
+        "opcoes": [
+          {
+            "valor": "100",
+            "rotulo": "100%"
+          }
+        ],
+        "perfis": {
+          "competitivo": null,
+          "equilibrado": null,
+          "economia": null,
+          "resposta": null,
+          "internet": null,
+          "fivem": null
+        }
+      },
+      {
+        "id": "nucleos",
+        "area": "Consertos",
+        "nome": "Limite de processador",
+        "explica": "Uma opção de teste do Windows que faz ele usar só uma parte do processador. Muito tutorial manda mexer nela, e o PC fica mais lento.",
+        "risco": "Risco baixo.",
+        "reinicia": true,
+        "impedimento": "Para ver esta opção, abra o app como administrador.",
+        "valor": null,
+        "rotulo": null,
+        "opcoes": [],
+        "perfis": {
+          "competitivo": null,
+          "equilibrado": null,
+          "economia": null,
+          "resposta": null,
+          "internet": null,
+          "fivem": null
+        }
+      },
+      {
+        "id": "memoria-cortada",
+        "area": "Consertos",
+        "nome": "Limite de memória",
+        "explica": "Uma opção de teste do Windows que esconde parte da memória. Muito tutorial manda mexer nela, e o PC fica mais lento.",
+        "risco": "Risco baixo.",
+        "reinicia": true,
+        "impedimento": "Para ver esta opção, abra o app como administrador.",
+        "valor": null,
+        "rotulo": null,
+        "opcoes": [],
+        "perfis": {
+          "competitivo": null,
+          "equilibrado": null,
+          "economia": null,
+          "resposta": null,
+          "internet": null,
+          "fivem": null
+        }
+      },
+      {
+        "id": "memoria-teto",
+        "area": "Consertos",
+        "nome": "Teto de memória",
+        "explica": "Uma opção de teste do Windows que ignora a memória acima de um ponto. Não deveria estar ligada.",
+        "risco": "Risco baixo.",
+        "reinicia": true,
+        "impedimento": "Para ver esta opção, abra o app como administrador.",
+        "valor": null,
+        "rotulo": null,
+        "opcoes": [],
+        "perfis": {
+          "competitivo": null,
+          "equilibrado": null,
+          "economia": null,
+          "resposta": null,
+          "internet": null,
+          "fivem": null
+        }
+      },
+      {
+        "id": "relogio",
+        "area": "Consertos",
+        "nome": "Relógio antigo forçado",
+        "explica": "Sobra de tutoriais da internet que obriga o Windows a usar um relógio mais lento. A Microsoft só recomenda para testes.",
+        "risco": "Risco baixo.",
+        "reinicia": true,
+        "impedimento": "Para ver esta opção, abra o app como administrador.",
+        "valor": null,
+        "rotulo": null,
+        "opcoes": [],
+        "perfis": {
+          "competitivo": null,
+          "equilibrado": null,
+          "economia": null,
+          "resposta": null,
+          "internet": null,
+          "fivem": null
+        }
+      },
+      {
+        "id": "memoria-protegida",
+        "area": "Avançado",
+        "nome": "Integridade de Memória",
+        "explica": "Proteção do Windows contra programas maliciosos no coração do sistema. Desligar costuma render de 3% a 6% de FPS, e até 10% em alguns jogos.",
+        "risco": "Desligar deixa o PC mais exposto. Valorant e outros jogos com anti-cheat podem exigir ligada para abrir.",
+        "reinicia": true,
+        "impedimento": null,
+        "valor": "0",
+        "rotulo": "Desligado",
+        "opcoes": [
+          {
+            "valor": "1",
+            "rotulo": "Ligado"
+          },
+          {
+            "valor": "0",
+            "rotulo": "Desligado"
+          }
+        ],
+        "perfis": {
+          "competitivo": null,
+          "equilibrado": null,
+          "economia": null,
+          "resposta": null,
+          "internet": null,
+          "fivem": null
+        }
+      }
+    ],
+    "disco": {
+      "letra": "C:",
+      "livre": 142317547520,
+      "total": 999034974208
+    },
+    "fraco": []
+  },
+  "limpeza": [
+    {
+      "id": "temporarios",
+      "nome": "Arquivos temporários",
+      "explica": "Sobras de programas e instaladores. Só apaga o que tem mais de um dia.",
+      "marcada": true,
+      "aviso": null,
+      "bytes": 24441,
+      "arquivos": 1,
+      "nota": null
+    },
+    {
+      "id": "relatorios",
+      "nome": "Relatórios de erro antigos",
+      "explica": "Registros de programas que travaram. Servem só para enviar à Microsoft.",
+      "marcada": true,
+      "aviso": null,
+      "bytes": 0,
+      "arquivos": 0,
+      "nota": null
+    },
+    {
+      "id": "navegador",
+      "nome": "Cache dos navegadores",
+      "explica": "Cópias de imagens e páginas. Senhas, logins, histórico e abas ficam intactos.",
+      "marcada": false,
+      "aviso": "Os sites demoram um pouco mais só na primeira visita.",
+      "bytes": 0,
+      "arquivos": 0,
+      "nota": "Chrome está aberto e fica de fora. Feche para incluir."
+    },
+    {
+      "id": "shaders",
+      "nome": "Cache de efeitos dos jogos",
+      "explica": "Efeitos que a placa de vídeo já preparou.",
+      "marcada": false,
+      "aviso": "Só vale limpar se um jogo está com defeito na imagem: na próxima vez ele pode engasgar enquanto refaz tudo.",
+      "bytes": 24504897,
+      "arquivos": 81,
+      "nota": null
+    },
+    {
+      "id": "lixeira",
+      "nome": "Lixeira",
+      "explica": "O que você já apagou e ainda ocupa espaço.",
+      "marcada": false,
+      "aviso": "Depois de esvaziar, não dá para recuperar.",
+      "bytes": 0,
+      "arquivos": 0,
+      "nota": null
+    }
+  ],
+  "inicio": [
+    {
+      "id": "5aeb9dfd97bb",
+      "nome": "Adivinhar o próximo programa (SysMain)",
+      "fabricante": "Microsoft Corporation",
+      "ligado": true,
+      "impacto": null,
+      "aviso": "Em SSD quase não faz falta. Programas grandes podem abrir um instante depois.",
+      "travado": false,
+      "icone": null,
+      "escondido": true,
+      "dispensavel": false
+    },
+    {
+      "id": "998e9f577e4a",
+      "nome": "Discord",
+      "fabricante": "Discord Inc.",
+      "ligado": true,
+      "impacto": null,
+      "aviso": null,
+      "travado": false,
+      "icone": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAARdSURBVFhHxZdNbFRVFMd/974OygzSqUTkQ6F8WBo+pG2ACBKFaBqDjRroNODGmRo32K0JCxdqWCiY4AISE01moguRIW5kIa4wRggkVhJFaGmQEC2Nse0M6aO007nHxbyZvnfnwxEh/pbnf3PPuefee+49ivqJAl2xuLsD6ECxzLMBZIDrCBfTqcgZ4JRn+0eUbahASyzuHkDJXqX0XFushIiZRNTxdCpyCLhi635qBRDujk8cBPq01iFbrAdjTA44ejI1723gtq1TI4CWnoT7FUqts4W7QUQupZOR3cCgrVUKoKMn4X6LUgts4b8gwmg6Ge4E+v12O4CWWK97VnFvnRfxgtjmz4Q/gHAs4V5Q9yjt1fC2Y0vxTOii0BOfOHi/nQMopdZ5hxt8AbQK9M0OK2f+Q7Bzu8P+3hBt60txl2jfoNnfG2LndofG+bZaRh/QQnELuhNuSiv1mj0KIByGN1+fQ/sGjeMUdmxsXBjPCvPCIIDrwsNNiqZoQc/nhZ9+Nhz7dJrbk9aEHmIkmU5FejUQVUiPPaDIq3tCbGpzSs6h4GxVs+bRhZpFCzWrVuiScwDHUWxqc9i3p0b5ULIXiGqgq1qFW7pY8dwzjm2um+efdVi62L5oBTyfXdqr7RV5eVcDWleeoB60Vryyq8E2l4jF3R0aRZstAETCsHXz3a++yNbNDpGwbS3RoYFm2wrQsdFhTii4+vGMcOp0jsuD+YAd4MrVPKdO5xjPSMAeCik6NlZZiGKZ9j2pAda3Bq+aMcJ7h6f4/MQM7x6a5uo1U9KGfjO888F0QTs8hTHBIOy5fESrKsuXBaVMFoZHChOLwOWB2SxcHsgjns+bI8K49ROw5/Kjq30cHlkQTH+0sXArAJSCtWtm07p2jYP2fCxZpGiycmrP5SOjYnG3X2nVbitffPJg2Q3IZIUfzudZtULR+kRwXweG8ly9Znh6S0OgJuBt37437gRsFN6FH7X9PNYi2qh4sbOhzDnAmtUOXZ2hMuc1ES5q7w9Xxph1mv+4afj+3AxTU0G7nzt3hO/OzjDy5+wBxSvdlUinImcUEI0lJobtahhthPi+EE9tclCqsKrBoTwfHptm6WLNY0sUjfML9uwt4fdhYXjE8FbfA6xeWTgQIsLZC3k++zJHJuufHRCZPJGMLGkAMog6jiLh1zNZ+OjjHCubZ3jphRCb2zV/jQnZW5C9Zfh1wD96ltExYfnjwvn+PF9/M8P1G5VXL8JxIFPcsJbu+MQvtT6f8yKQNzBZ5XUrMtfLY61xxkjuZCryJHCleEEHgaPWuAATbu1Ji0xO1jNOHS1+1/1H9v/9kgG308nIbhEZ9dnuKSIy6n3PSz2CXSMH08lI5/0IwnPeafcGdgAA/elkZJuIXLKFu8VL+7ZKRa9SAHiZ2IIxR8RIzhbrxRiTM8Yc8fa8rCuiQmNSidbuhHtAIT12saqGrzl9v5rjIvUEUGS2PS/8opoD7blwA+j/t+353+69pETSv/osAAAAAElFTkSuQmCC",
+      "escondido": false,
+      "dispensavel": true
+    },
+    {
+      "id": "6166604dc189",
+      "nome": "Envio de dados de uso para a Microsoft",
+      "fabricante": "Microsoft Corporation",
+      "ligado": true,
+      "impacto": null,
+      "aviso": "O Windows funciona igual sem ele.",
+      "travado": false,
+      "icone": null,
+      "escondido": true,
+      "dispensavel": false
+    },
+    {
+      "id": "9d58e5164c95",
+      "nome": "Fila de impressão",
+      "fabricante": "Microsoft Corporation",
+      "ligado": true,
+      "impacto": null,
+      "aviso": "Só desligue se você não usa impressora.",
+      "travado": false,
+      "icone": null,
+      "escondido": true,
+      "dispensavel": false
+    },
+    {
+      "id": "741b0bbd9ec2",
+      "nome": "Google Updater (x64)",
+      "fabricante": "Google LLC, GoogleUpdaterInternalService160.0.8193.0",
+      "ligado": true,
+      "impacto": null,
+      "aviso": null,
+      "travado": false,
+      "icone": "data:image/png;base64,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",
+      "escondido": true,
+      "dispensavel": false
+    },
+    {
+      "id": "993ccf413dd6",
+      "nome": "Google Updater (x64)",
+      "fabricante": "Google LLC, GoogleUpdaterService160.0.8193.0",
+      "ligado": true,
+      "impacto": null,
+      "aviso": null,
+      "travado": false,
+      "icone": "data:image/png;base64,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",
+      "escondido": true,
+      "dispensavel": false
+    },
+    {
+      "id": "e5ad0a8c0690",
+      "nome": "Índice da busca do Windows",
+      "fabricante": "Microsoft Corporation",
+      "ligado": true,
+      "impacto": null,
+      "aviso": "A busca do menu Iniciar fica mais lenta para achar arquivos.",
+      "travado": false,
+      "icone": null,
+      "escondido": true,
+      "dispensavel": false
+    },
+    {
+      "id": "91c45d836f9f",
+      "nome": "LGHUB Updater",
+      "fabricante": "Logitech, Inc.",
+      "ligado": true,
+      "impacto": null,
+      "aviso": null,
+      "travado": false,
+      "icone": "data:image/png;base64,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",
+      "escondido": true,
+      "dispensavel": false
+    },
+    {
+      "id": "6f59f91fd649",
+      "nome": "Microsoft Edge Update",
+      "fabricante": "Microsoft Corporation",
+      "ligado": true,
+      "impacto": null,
+      "aviso": null,
+      "travado": false,
+      "icone": "data:image/png;base64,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",
+      "escondido": true,
+      "dispensavel": false
+    },
+    {
+      "id": "909bfe202320",
+      "nome": "Steam",
+      "fabricante": "Valve Corporation",
+      "ligado": true,
+      "impacto": null,
+      "aviso": null,
+      "travado": false,
+      "icone": "data:image/png;base64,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",
+      "escondido": false,
+      "dispensavel": true
+    },
+    {
+      "id": "15921cb02bfb",
+      "nome": "Vanguard Tray",
+      "fabricante": "Riot Games, Inc.",
+      "ligado": true,
+      "impacto": null,
+      "aviso": "Sem ele, o Valorant pede para reiniciar o PC antes de jogar.",
+      "travado": false,
+      "icone": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAS8SURBVFhHlZdrbFNlAIbf9/SyC8i8RUTcSBBInNB1dGyHimlINCGaGBKzGY2JIUEDCYkkeIkXQP8JEoL+NmiEedkSjZrAEkWtmV27rQzKuP5AjRcQgwgCy9r1vP7Yzjj91htPsmTf834937vvrKdfiQocte1lAvZSnCfCMfMSEMIFUs+1JJOHzdCLZQoTAV0E20DMJ9BY5c+9JJZLfNK8nknZAkdCoVkEV5m+emSPxmKzTeulbIFwJnNNwE+mrx72L43Hr5rWS9kCAGDJ6YHwh+krIv1pwfnM1CYVC5xqajou6oDpKyHwwKmmpuOmN6EpipGx7ZjALwE0mFkJLjty1ramUj+YgUnFHQCAq8CgoIoXcxEQHyNTpi9GVQWiyeSYRXZLGjczE0njgrqjyeSYmRWjqgIAYEmHAKRNX4TDNfn8IVOWouoCS5PJfyziEwEyM5fJjJ82Dw1dNLNSFC2QsO260ebmoOlz5NeQTpt+GumM4Hxl6tHm5mDCtutMj1IF6oA1E7MbZjxGIwMDvwL83PQuJL5oTaV+Mb0zZ05nvaxHTY9SBSxwFajtIysefMDMfLJ6AJ0zvYDzIntMf6yj436B20HnITNDsQIJ264TsIzkfbSc146EQrO8+ckF94xCOOh1U/RdCgaPecVwJFLvkK8CWExg2XAkUu/NUaxAnTSXwOLJkZ5Qff0z3ryrtzcvsRvAFddJ+s+S8/HqeHzCOzcQCDwtoXNyDhYFWXe3N0exAj5gMYS5AECyhsDLI9Fo2DtnIp9NQvpxWpD9zthYwjsn09ERkvgKydopdZfjn1jinYNiBRxZLSCm/2MJLrQc542T0egtrmtLp68L2i8gCyBHaH84k7nm5qOx2GzBep3EounrkLWW2OKOXQoKCLBAtHrdJHx8PK91XhN0nG8pHBGQyfv933izfDb7rIi1XgcAIlp7Ojt9XldQIB2J+EjN2BUAAUBbDq9cucIVzUNDF0nto7BveX//367PdHRE4OglAjOeIxKshWfPFly/YNCWTudE7hSQ8XpMbmGTz9G2kVjsVtfla2r2M+D7yB0PRyINDrkV5ILpF04h4Ript9vS6ZzXz/hrwwMDI5bFDZJOmRmANdb4+PPuoDUe/zfU33/JHfv9wfUUHpuePYWk06I2FjugljwPjLRHV9Ny3ie4sDDROUld4VSq32sz0ehK5dULYr7XA/hZDtaHBwe+MzxQbAdcWgcT31PaJOC3woTzSG4djkTudM2obd+uvLaZiwv4neKmUoujXAEAaEmlDgp6QcB5rxf4sN8f3CiAApgHNgB6pHAO/oK4OZRKlD3OlbwFLgKYse2nBL5H4I4bgS6Q6JJjObLUS0w+vKZec1Hi5nAq0c0yH9+opgCmng9HbXsdhV0gp98FEAZFOQRtz/TLgF4MJZN7icrfpMreAhcCzpnGxg9JbJV045xPtHsXl3RVwrbTjY0fVLM4qt0Bl+FIJBAIBDYDfBNA4SebMEbgrexEdrf5Xi9HVTvg0pZO53xXrrwraIf3gDr1+87a2xr23MziuNkCALD0xInsdeAdgrsB5ADkQOy5Ru1Y0tdX8dRsclO3wEuyvX1OrWXtomjlJrJb2tLpy+acavgfNG/fhEptuBEAAAAASUVORK5CYII=",
+      "escondido": false,
+      "dispensavel": false
+    },
+    {
+      "id": "62f519fb71f4",
+      "nome": "EpicGamesLauncher",
+      "fabricante": "Epic Games, Inc.",
+      "ligado": false,
+      "impacto": null,
+      "aviso": null,
+      "travado": false,
+      "icone": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAVUSURBVFhHvZdrTBRXFMd/u7MsAguyuBZwQRTqsz4iKApabZRqtY2k2ijVflLRxFel2A8FbX01Gt+tpqmirX4RbVqjCzY1GgOK8KExStsoVNTWtAqsQFKQleLO6YfdHWZXVm0i/pKbmZx75tz/nHtO7oyBLsYDnwMDAaPO/iJRgb+Az4Ay/YQCFAHyksZxwIzuTUOAfnpFPUxcoAAAg+6+p9HWCrrXO3bs5MqVa5SXV3Dz5m2yst4kN3cp1679Snl5BWVlF9mwYSMAS5Yuo77eid3uSeKpU6e5des2dXW3cThKMZtDAqI/SS/gR/0+ORwlIiJy7169iIjMnp0tW7ZsFRGRmprfxelsEhGRjAkZkp//sYiIxMTESEFBoYiIVFf/Jlev/iIiInv3fhFYA+WAhadloP3hQwASE/thMBhwOE6jqioAQ4cOZvDgVwEYNnw4TmcDAM3NzQwYMACA0aNHMGbMKABSUlK8UZ8kqACDwbNNJpNJs1ksFgDMZjMPvQKNRgOdnY81n+4IDQ0NNGkEFSDea0fHv5qts7MTAEUxoShdwrq8n0RVoa2tNdCsEVyAeILu3LmLgweLUBQT7e3tALhc7bhcnnsAo1HR7rvwZFBRDMyZMydwUiOoALwCli9fSW7uEsaPT8ftdgOwfftOjh//DoCGhkbCw8P8HgUwGoOH1hPUy1cDKSlJKEoIlZWVmM1mABYvXszcue9RU3OTkhIHkZHRAU+DqnrE7t79Jbm5ywKnNZ4poLGxEVX1FFl4eDgA6eljCQkxMmzYYACioqJ0T/qTl7eKlStXBZo1ggrw4Ws9D55tcbke6Wz+ndIdTmdjoEkjqADVWwODBg3BZusDQGtrGzylrYxGg1a8FkukZlfV4F0SVEBfmw2A2toanM4H5OV9RGSkJ6jVavXztXl94+PtVFVVAdDa+o8m5tKlS37+eoLm7mDRQcrKL9LW1orNZqOkpBSbrQ9hYaHcufOHn+/Jk9+jqm6ampwcOfItimIiLS0VMFJdfZUDB7728++OJ86CHh7PPgteFk8VkJ+/lmPHisnImAhAUtJA1q//FIDo6GjWrVsPwKxZb5ORkcn06TPYs2cv+/btJyoqkkWLlnDo0Dekp0/wi6snqID9+79i5luzuFxRQUxMbwC2bdvKpk0biYiwEBcXx+bNm1i9eg1nzpSSnZ1NTs58YmNfoaamBrs9kcOHi6ivv4/b3XWeBBJUQGZmJgWFn9DmcrEmby0AkyZNxuEopaCggIaGRu7e/ZsFCxZy7twFmpqacDqbsVptxMfHc+PGdQoLC8nImMi8eTmB4TV8p4gJmA8M8k243W4OHCiif4Kd8PAwYmNjSUlJ5vz586xYsYq6upskJvZnypRJGI1GRo4cSUyMleTkgRgMCi0tLby/8ANiontjs/Xl6NEjXavCn8AxQEtNt11gt9slLW2sABId3VuzJyYmiKKESFJSfwHEbDZLVFSU9OrVS0aMeE1SU1MFkAR7oqSPGxfYAX5doBdwphvHnhplgW34GHigV9TDNAOerxsdk4FKoL0bxS9qPAJ+Bmb4FtX/CxiAvsAbQA7wOtDH52MymZg6NYtRo0bhdj+mublZ+0KKiIjA2seKyRhCbe11zp49T0eHyxdXgBagCigGLgD1XntQwoEJwC6g1psuCQsLk2nTpkpx8QnRo6oix4tPSFbWdLFYInxv2wnUAfu8L+NXdM+L4v1ZXe4tnFZ9SpOTB0pCgj0wzW3AZeBDb1sHPfD+DwbACswEjnr/cN26Rd3AfW+KZ+u37lk8l1MAocAQ4F3gHW8n/QT8AFz3Ftpz8x/uqVILPzAUywAAAABJRU5ErkJggg==",
+      "escondido": false,
+      "dispensavel": true
+    },
+    {
+      "id": "73a0bb593d16",
+      "nome": "Microsoft Edge",
+      "fabricante": "Microsoft Corporation",
+      "ligado": false,
+      "impacto": null,
+      "aviso": null,
+      "travado": false,
+      "icone": "data:image/png;base64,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",
+      "escondido": false,
+      "dispensavel": true
+    },
+    {
+      "id": "194df501d098",
+      "nome": "Riot Client",
+      "fabricante": "Riot Games, Inc.",
+      "ligado": false,
+      "impacto": null,
+      "aviso": null,
+      "travado": false,
+      "icone": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAPBSURBVFhHzZdNaFxVFIC/8yaxWkLtJJ2XH2Iao5I3tUqEmlWVKEGyCKhZCWKrOwXBohsXbsQiLg0UBIVqwYWIuFJwVdKx7aJ0msTWzhuqNrioyaSTaUOiNtO5x8X833nzk5ig32bm/HDv4bzDuecIrdMJTKbwxgQdURgUnDCAYjICCyBzEfwZ4DtgxT4gCLEVAXgpht8V5CWQXbYxGL2j6FcuyY8A37ZW0iiAjiW84wJvChKyja1g0Bxwohv/PWDNttMgAC+F960gUduwFQya6MafCspGUACHUkR/EOiyDf8GhbRLYgK4WKm3A/BSDJ8VnG29vIhi0i7Jw5WZqAygI4V3YbvSXo/C5xgt1oRTNOQLbmcvB3CQ6BLe8aJczICXwruyqWof7CN07GWcqXF0PomJxdFYHI0n4G7O9q5C0ZyLfxDwBSDF8BeCc9R2DEIeexjn7VdwpsaRttp4de1P9Px8PqAzcfRSwnaBfD2cckm+KkBnCu+GNGkyMnaI0DtHkGeeRMSu3WD07w2yXU/b6gJ6J4Lf5wCTdS93BHl+jLbYSdq/P4Hz7GjLlzdHdgGTsox3EuQ128wD3bSf/gzpc21LyzTOAIB+7oCO2GoAllZg7x5b25DcB5/aqmaMOAqDthaAjSx6bs7WltDEdUwsXqUz5+er5GYoOugIErYNRcyZctc0Z2fRm7dKsq6tY2KXSjIAt1bRjWy1rgGCEy41oiD09IXy/1kfnS2/JbIvjF75pSQD0Hk/mrherWuCo2jGVhbRn66hK7fzQiSM/vxr2djThV6tkAFxO6t9mqCYjJOfZOqgiv6YT7O4nVUXyn33wmIaXf+r7B8Jo4nfynITBFlwFKlfaYCZKdRBJIxetQ7fF0aT5fila2/ps2jOwOLNCudaFOYEOLJM9JRtLDHUzz2Xv0GX0mSjL9CemkHaQujqOnefex156glkqB/9/Q/03Dx6+Rp07IaV2yACqvaJJSIkjrbUikPvv4EupjGffI08+hB6Yxkyq3ljx27k8UeQgV4Y6EH29yL7+5CBHoiEyfaO28cVyLfiTT9GNjJ6kLYvP4S+SE2bbtQJKx8jtvQc2+zpQKIPIgeGkOhQ/neon+yBF23P2ueY/EDysYO8Ve26U+h0BP8Y/6uRDFhz8acUk67QbSuKSRfG89KOYLdi3yU5sRNBFCbiCXs3sAMAuOiSPGzQ4FlqCxg0URjHq3YC6gQA4Hfjjxp0urBebQmD5gw6XfjmNVsRAYtJEP/ZcmpTs55TmiU0I7CgyJy7yfX8H3Dhf2fnNkGoAAAAAElFTkSuQmCC",
+      "escondido": false,
+      "dispensavel": true
+    },
+    {
+      "id": "8e41164c3c51",
+      "nome": "Spotify",
+      "fabricante": "Spotify Ltd",
+      "ligado": false,
+      "impacto": null,
+      "aviso": null,
+      "travado": false,
+      "icone": "data:image/png;base64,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",
+      "escondido": false,
+      "dispensavel": true
+    }
+  ],
+  "apps": [
+    {
+      "id": "Clipchamp.Clipchamp",
+      "nome": "Clipchamp",
+      "explica": "Editor de vídeo"
+    },
+    {
+      "id": "Microsoft.PowerAutomateDesktop",
+      "nome": "Power Automate",
+      "explica": "Automação de tarefas de escritório"
+    }
+  ],
+  "entrada": [
+    {
+      "tipo": "teclado",
+      "nome": "X68HE",
+      "ms": 0.125
+    },
+    {
+      "tipo": "mouse",
+      "nome": "Wireless mouse 8k dongle-L",
+      "ms": 0.125
+    }
+  ],
+  "desempenho": {
+    "programas": [
+      {
+        "id": "5fea49019479",
+        "nome": "Google Chrome",
+        "memoria": 1045884928,
+        "reservada": 1609261056,
+        "cpu": 9.355185784546045,
+        "processos": 19,
+        "protegido": null,
+        "escolha": "nada",
+        "icone": "data:image/png;base64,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"
+      },
+      {
+        "id": "1e56291f279f",
+        "nome": "Claude",
+        "memoria": 580935680,
+        "reservada": 969125888,
+        "cpu": 0,
+        "processos": 8,
+        "protegido": null,
+        "escolha": "nada",
+        "icone": "data:image/png;base64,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"
+      },
+      {
+        "id": "587c8132f2d6",
+        "nome": "VBCSCompiler",
+        "memoria": 269152256,
+        "reservada": 302952448,
+        "cpu": 0,
+        "processos": 1,
+        "protegido": null,
+        "escolha": "nada",
+        "icone": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAIdSURBVFhH7VWxihRBEH1zKhgsHggiBncGl5mY+RMiGE4qTO7JiXcryCGCYHRrZDKp0B/jB5gYaaAgJm7a9S6o6p7ucfe2PLhJ7h7M7nR1U/36veoa4AqXHc388OAEaPbHE9OAi60pNn/85OnKf6DZb+aHL/n23fti+XQ4fvMaW+Pg1LheDkIIWC6XAIDZbIa2bQEAjz7/xI+/EQBBAvYDEHWsGO/cuoYvz3bPzAstws0W3Pv0PScHAZI6QRqZxElsneLXi71hsAJ+C0RAETDqAxEwRh1bHDGCQh2LQGIcZ1kJlwUUPek/8pMmTFJGNFFSa0NeeC24u/g28lvflVTyfiCXiP6eP6jyjOG2IEtr8qsFaaxzahNznGJqbIDPguRnVmGwQOOElCqkuGFdXngtuPPhKwCr/mLTqiZMKZsECPw5fphSrMR/WGBVLyZ5VLkhArCwg8kqXeNBRSCEgL7v0fc9Qgg5rjWgG4ookUQoX8V8HQuyDlQE2rZF13Xouq7ySQtM7z3icNdLJfQ9qWSPAz4LYszVTtopMwltQGB9A86lwHoLrLMVkiOdPF/RgqTViQcuC1RmQlIbzicXwKyhWVORdMBlQfZUBJIl1lMqKWb/cw2cR4G1FkSB2Ka1DcPmZZwiwxdzA1wW7GzfsOovqjyTSl9Fa1K27/3bN4fEZ8DVCS8K7k54kWiOXh0smqZ5Pp6YAiQ+jmNXuHw4Bep1gAfarmECAAAAAElFTkSuQmCC"
+      }
+    ],
+    "ganhos": [
+      {
+        "id": "cpu-5fea49019479",
+        "tamanho": "medio",
+        "titulo": "Google Chrome ocupa 9% do processador",
+        "texto": "Esse trabalho disputa com o jogo. Veja na lista abaixo se dá para fechar ou frear.",
+        "link": null,
+        "tela": null
+      },
+      {
+        "id": "driver-rede",
+        "tamanho": "pequeno",
+        "titulo": "O driver da rede é bem antigo",
+        "texto": "É de 08/2017. Só vale trocar se a internet cair ou engasgar.",
+        "link": "realtek",
+        "tela": null
+      },
+      {
+        "id": "disco-cheio",
+        "tamanho": "pequeno",
+        "titulo": "O disco C: só tem 14% livre",
+        "texto": "SSD quase cheio grava mais devagar, e jogos e atualizações precisam de folga.",
+        "link": null,
+        "tela": "limpeza"
+      }
+    ],
+    "fps": [],
+    "valorant": [
+      {
+        "nome": "NVIDIA Reflex",
+        "agora": "Ligado + Boost",
+        "ideal": "Ligado + Boost",
+        "certo": true,
+        "onde": "Vídeo, Geral"
+      },
+      {
+        "nome": "Materiais",
+        "agora": "Baixo",
+        "ideal": "Baixo",
+        "certo": true,
+        "onde": "Vídeo, Qualidade gráfica"
+      },
+      {
+        "nome": "Detalhes",
+        "agora": "Baixo",
+        "ideal": "Baixo",
+        "certo": true,
+        "onde": "Vídeo, Qualidade gráfica"
+      },
+      {
+        "nome": "Texturas",
+        "agora": "Baixo",
+        "ideal": "Baixo",
+        "certo": true,
+        "onde": "Vídeo, Qualidade gráfica"
+      },
+      {
+        "nome": "Interface",
+        "agora": "Baixo",
+        "ideal": "Baixo",
+        "certo": true,
+        "onde": "Vídeo, Qualidade gráfica"
+      },
+      {
+        "nome": "Suavização de bordas",
+        "agora": "Desligado",
+        "ideal": "Desligado",
+        "certo": true,
+        "onde": "Vídeo, Qualidade gráfica"
+      },
+      {
+        "nome": "Brilho",
+        "agora": "Desligado",
+        "ideal": "Desligado",
+        "certo": true,
+        "onde": "Vídeo, Qualidade gráfica"
+      },
+      {
+        "nome": "Vinheta",
+        "agora": "Desligado",
+        "ideal": "Desligado",
+        "certo": true,
+        "onde": "Vídeo, Qualidade gráfica"
+      },
+      {
+        "nome": "Sombras em primeira pessoa",
+        "agora": "Desligado",
+        "ideal": "Desligado",
+        "certo": true,
+        "onde": "Vídeo, Qualidade gráfica"
+      }
+    ]
+  },
+  "plano": {
+    "programas": [
+      {
+        "id": "5fea49019479",
+        "nome": "Google Chrome",
+        "memoria": 1047109632,
+        "processos": 19,
+        "protegido": null,
+        "manter": false,
+        "icone": "data:image/png;base64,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"
+      },
+      {
+        "id": "1e56291f279f",
+        "nome": "Claude",
+        "memoria": 791207936,
+        "processos": 17,
+        "protegido": null,
+        "manter": false,
+        "icone": "data:image/png;base64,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"
+      },
+      {
+        "id": "520ac8acdd8d",
+        "nome": "Discord",
+        "memoria": 115404800,
+        "processos": 4,
+        "protegido": null,
+        "manter": false,
+        "icone": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAARdSURBVFhHxZdNbFRVFMd/974OygzSqUTkQ6F8WBo+pG2ACBKFaBqDjRroNODGmRo32K0JCxdqWCiY4AISE01moguRIW5kIa4wRggkVhJFaGmQEC2Nse0M6aO007nHxbyZvnfnwxEh/pbnf3PPuefee+49ivqJAl2xuLsD6ECxzLMBZIDrCBfTqcgZ4JRn+0eUbahASyzuHkDJXqX0XFushIiZRNTxdCpyCLhi635qBRDujk8cBPq01iFbrAdjTA44ejI1723gtq1TI4CWnoT7FUqts4W7QUQupZOR3cCgrVUKoKMn4X6LUgts4b8gwmg6Ge4E+v12O4CWWK97VnFvnRfxgtjmz4Q/gHAs4V5Q9yjt1fC2Y0vxTOii0BOfOHi/nQMopdZ5hxt8AbQK9M0OK2f+Q7Bzu8P+3hBt60txl2jfoNnfG2LndofG+bZaRh/QQnELuhNuSiv1mj0KIByGN1+fQ/sGjeMUdmxsXBjPCvPCIIDrwsNNiqZoQc/nhZ9+Nhz7dJrbk9aEHmIkmU5FejUQVUiPPaDIq3tCbGpzSs6h4GxVs+bRhZpFCzWrVuiScwDHUWxqc9i3p0b5ULIXiGqgq1qFW7pY8dwzjm2um+efdVi62L5oBTyfXdqr7RV5eVcDWleeoB60Vryyq8E2l4jF3R0aRZstAETCsHXz3a++yNbNDpGwbS3RoYFm2wrQsdFhTii4+vGMcOp0jsuD+YAd4MrVPKdO5xjPSMAeCik6NlZZiGKZ9j2pAda3Bq+aMcJ7h6f4/MQM7x6a5uo1U9KGfjO888F0QTs8hTHBIOy5fESrKsuXBaVMFoZHChOLwOWB2SxcHsgjns+bI8K49ROw5/Kjq30cHlkQTH+0sXArAJSCtWtm07p2jYP2fCxZpGiycmrP5SOjYnG3X2nVbitffPJg2Q3IZIUfzudZtULR+kRwXweG8ly9Znh6S0OgJuBt37437gRsFN6FH7X9PNYi2qh4sbOhzDnAmtUOXZ2hMuc1ES5q7w9Xxph1mv+4afj+3AxTU0G7nzt3hO/OzjDy5+wBxSvdlUinImcUEI0lJobtahhthPi+EE9tclCqsKrBoTwfHptm6WLNY0sUjfML9uwt4fdhYXjE8FbfA6xeWTgQIsLZC3k++zJHJuufHRCZPJGMLGkAMog6jiLh1zNZ+OjjHCubZ3jphRCb2zV/jQnZW5C9Zfh1wD96ltExYfnjwvn+PF9/M8P1G5VXL8JxIFPcsJbu+MQvtT6f8yKQNzBZ5XUrMtfLY61xxkjuZCryJHCleEEHgaPWuAATbu1Ji0xO1jNOHS1+1/1H9v/9kgG308nIbhEZ9dnuKSIy6n3PSz2CXSMH08lI5/0IwnPeafcGdgAA/elkZJuIXLKFu8VL+7ZKRa9SAHiZ2IIxR8RIzhbrxRiTM8Yc8fa8rCuiQmNSidbuhHtAIT12saqGrzl9v5rjIvUEUGS2PS/8opoD7blwA+j/t+353+69pETSv/osAAAAAElFTkSuQmCC"
+      },
+      {
+        "id": "4cee57f2a02b",
+        "nome": "Windows Explorer",
+        "memoria": 55611392,
+        "processos": 1,
+        "protegido": "Faz parte do Windows.",
+        "manter": false,
+        "icone": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAOcSURBVFhH5ZZNix9FEMZ/PRtdl41ucBUlN030JuYD+IKrF0UkIoJ6ELyIIH4NDx7Eg0IOwoJgTgruzZPEk3oImGMgkF0NLoiHff+/ddfjYbpnenpm/9nsNQVDd1d1Vz1d9UzNwP0u7vY6lxxcA1ZK44D8Krj81EfslIbTSnUPwQFednDt9jrnSsNppbqH4Emed/BVqTytuM11JJXq04lzpaYVCRCIONYxN9ytb1EwsBOCWF59mieeXePBpUeBABhYMeLbuQLI6r3KH+NwZxv325dofwRmDapBefz8BS4+9xIrq09C2INwBPL1dbDaAemaFoNbPJ2cRzBNOoT7749PtXr+mbg5d1agxsAfwexfsFm7Nzlr8lroO/YcZD06bX4uptt9B5bmoUVv48JxdNgDcQJgUe908xNhkxZd7+AcfU+X5nPOFPqKMC5qFse7zhOI4+ypjHPsMqpBw5CuN0/sLu0D+qHzCkiBqmc4MYgsAx17LMFxvmRNcMxHAOWmoYO9eXHTxp7e/9JXvV8peJOBoc2Djsv5cTdNJMz2KiALSB7k47wGEUuQGkQZZI7uLjdtAmc3pglcd0pZAnBSRnd0AzdNetrgWJvutM5BxRIMMHdo3tENZS0Gy1IseWQx9R1QHsnjdOOyOs0jNgpJmAwLhqJNqTsONRUZijonIRlVZVQIRwSZ9mXAnW68pSZ4dGZmTGfG7sGMvYMpIVj7zc4CJsBqCBlHZyw4OLvkeHgZFs+IBZe6Xx08gXD6881OBmRiPA3c3Drgx6PX+X78LvthqY5t9TdCMmTqrbEaqKxeP1Id8PFjP/DZxZ9ZXhRnqpSpBNgSCVtGBwvs7k/57uAdrhx+yH5Yqp2GgIJhcRxaWwjIh2gL7EwW+eLOB3xz61Vms4AlbljLh14fCD5wOJrx0/SNmguN8+Gg3ae0GfKBr/9+m8nUY9kbgfm8D8S6mGEyZrPA3uyh6Gz4aW39oJ2smLE7WcR7X+uzLijzOF1/TYmhMjGaBDb/GfHinattnSXc77/AZNT+Is0RPbDI6MKlhguSsfXK+5xbdixU3dfZ6fpa8xZIYjQObG6PeGHrauOgzk5LrnzdkrBPRNIZib/W3mPlLBkRcxLmPFBAKtKYEaub/m4p6vVwKVD906rYgFJHLL6GGUsbB6HmRl5nX7I/I10xNvvyb0LWESsUNuqU5gTJGT7gzIpg/risxMes+cFV/Aghj5nfKPlz/8n/gOvmdYD9lZEAAAAASUVORK5CYII="
+      },
+      {
+        "id": "735d8a0c24a3",
+        "nome": "Steam Client WebHelper",
+        "memoria": 48939008,
+        "processos": 6,
+        "protegido": "O jogo pode precisar dele para abrir.",
+        "manter": false,
+        "icone": "data:image/png;base64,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"
+      },
+      {
+        "id": "18701b7f4097",
+        "nome": "WhatsApp.Root",
+        "memoria": 36732928,
+        "processos": 1,
+        "protegido": null,
+        "manter": false,
+        "icone": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAIdSURBVFhH7VWxihRBEH1zKhgsHggiBncGl5mY+RMiGE4qTO7JiXcryCGCYHRrZDKp0B/jB5gYaaAgJm7a9S6o6p7ucfe2PLhJ7h7M7nR1U/36veoa4AqXHc388OAEaPbHE9OAi60pNn/85OnKf6DZb+aHL/n23fti+XQ4fvMaW+Pg1LheDkIIWC6XAIDZbIa2bQEAjz7/xI+/EQBBAvYDEHWsGO/cuoYvz3bPzAstws0W3Pv0PScHAZI6QRqZxElsneLXi71hsAJ+C0RAETDqAxEwRh1bHDGCQh2LQGIcZ1kJlwUUPek/8pMmTFJGNFFSa0NeeC24u/g28lvflVTyfiCXiP6eP6jyjOG2IEtr8qsFaaxzahNznGJqbIDPguRnVmGwQOOElCqkuGFdXngtuPPhKwCr/mLTqiZMKZsECPw5fphSrMR/WGBVLyZ5VLkhArCwg8kqXeNBRSCEgL7v0fc9Qgg5rjWgG4ookUQoX8V8HQuyDlQE2rZF13Xouq7ySQtM7z3icNdLJfQ9qWSPAz4LYszVTtopMwltQGB9A86lwHoLrLMVkiOdPF/RgqTViQcuC1RmQlIbzicXwKyhWVORdMBlQfZUBJIl1lMqKWb/cw2cR4G1FkSB2Ka1DcPmZZwiwxdzA1wW7GzfsOovqjyTSl9Fa1K27/3bN4fEZ8DVCS8K7k54kWiOXh0smqZ5Pp6YAiQ+jmNXuHw4Bep1gAfarmECAAAAAElFTkSuQmCC"
+      },
+      {
+        "id": "00ed07f48d7d",
+        "nome": "SearchHost",
+        "memoria": 25374720,
+        "processos": 7,
+        "protegido": "Faz parte do Windows.",
+        "manter": false,
+        "icone": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAIdSURBVFhH7VWxihRBEH1zKhgsHggiBncGl5mY+RMiGE4qTO7JiXcryCGCYHRrZDKp0B/jB5gYaaAgJm7a9S6o6p7ucfe2PLhJ7h7M7nR1U/36veoa4AqXHc388OAEaPbHE9OAi60pNn/85OnKf6DZb+aHL/n23fti+XQ4fvMaW+Pg1LheDkIIWC6XAIDZbIa2bQEAjz7/xI+/EQBBAvYDEHWsGO/cuoYvz3bPzAstws0W3Pv0PScHAZI6QRqZxElsneLXi71hsAJ+C0RAETDqAxEwRh1bHDGCQh2LQGIcZ1kJlwUUPek/8pMmTFJGNFFSa0NeeC24u/g28lvflVTyfiCXiP6eP6jyjOG2IEtr8qsFaaxzahNznGJqbIDPguRnVmGwQOOElCqkuGFdXngtuPPhKwCr/mLTqiZMKZsECPw5fphSrMR/WGBVLyZ5VLkhArCwg8kqXeNBRSCEgL7v0fc9Qgg5rjWgG4ookUQoX8V8HQuyDlQE2rZF13Xouq7ySQtM7z3icNdLJfQ9qWSPAz4LYszVTtopMwltQGB9A86lwHoLrLMVkiOdPF/RgqTViQcuC1RmQlIbzicXwKyhWVORdMBlQfZUBJIl1lMqKWb/cw2cR4G1FkSB2Ka1DcPmZZwiwxdzA1wW7GzfsOovqjyTSl9Fa1K27/3bN4fEZ8DVCS8K7k54kWiOXh0smqZ5Pp6YAiQ+jmNXuHw4Bep1gAfarmECAAAAAElFTkSuQmCC"
+      },
+      {
+        "id": "20be46f90fbc",
+        "nome": "nvcontainer",
+        "memoria": 21204992,
+        "processos": 2,
+        "protegido": "Cuida de uma peça do PC.",
+        "manter": false,
+        "icone": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAM8SURBVFhH7ZVNbNtkGMd/b9I4Tuwu300rdUm70mXtQNOgrC0DcWDhY7tNAgFimkCbQOLACSFx4oY4TBy4AdoBTVMvCGkcEQN6YYK2+2iZBCgSTfo55avu4jqOHe9QWNukgxYJJkR+Nz+yn/f3/v34tUgkEg73EVdj4d+mJdASaAmI3Z4DL36SbSztmLGzicbSfyQB4XaI9VUJ95o4dXAcUKM20QcMQokaQjQ+sT3bJfCnAnLA5kBao/doBasqyGe8rMx5MHUXxVmJ4m8S7Z0Wg89p9IxUEH+R544FhMth4FmNweMa+YyXmUsB8hkJxxG89OnGDGhLbVz/PMjcVT+xfoPRMwWUiL2l12Z2JKBELY6+nie412TyYojMuEooUSOV1uh6yOC7D2MUZyWC3TUGT2gkhnR+/VZl6mIISa3z5Fu3CCdrm1veZTsBdyAQeO+Pi2C3ybF3llFjFt9/HGX2B4XDz5c5crpIIeNlaizEgadXcUuwfNNHdsKPEA4Dz6ziVevkJhVyE356RnU8clOwzHwZaCxt/QrMNRceXx2AUtZDe9xi/7FVFqZ9TFwIU85JJId1Rl4rEB9YY09njeSwjlOHpZsyAHuHdOTAvV9DI1sE9EIbmXEVIWDwuMbKgofFGZnOAQN/1Lp7nxBw5HSR9LtLKGGLK+cjzF31k0prDL1Som7Dwg0ZpzmEJprm9sYXQSoFN72PVejYbzBxIYy5Jnj8jTxedWNnSsSmetvN5XNx5q/5GHm1wOEXyhiai2/OxRn/qIOv3o+Tz0hb+jfSNIQAoWSVp96+Rc0QfP1BHOGC0bN5lIjNL5fbES6HUlZicdpH98M6h06WUSI289d9/PhZGENzA+Bqczh0skwqvQr3GMJtBQBi/QZPvJmnbsOV8xGWfpLpSFWJ9Vd/P4gsuh408AVtSlkP05cCzF/zI8T6wj0jFQ6eWEGJbqS2KwEAJWIxdKpI10GD5Z+9zE36eeTlEgC5SR+lnMTijI/SrAeAyD6TxKM6yeEKcvv6MG9m1wKwfuxG+6okhytE+6pMjYUp5zx41TpqzCLQbRLdZ9KRMpD3NC+6mb8l0Mj/82/4T3LfE2gJtARaAncABSA1Xk6TcVQAAAAASUVORK5CYII="
+      },
+      {
+        "id": "fbe61334938e",
+        "nome": "Windows Shell Experience Host",
+        "memoria": 20103168,
+        "processos": 1,
+        "protegido": "Faz parte do Windows.",
+        "manter": false,
+        "icone": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAIdSURBVFhH7VWxihRBEH1zKhgsHggiBncGl5mY+RMiGE4qTO7JiXcryCGCYHRrZDKp0B/jB5gYaaAgJm7a9S6o6p7ucfe2PLhJ7h7M7nR1U/36veoa4AqXHc388OAEaPbHE9OAi60pNn/85OnKf6DZb+aHL/n23fti+XQ4fvMaW+Pg1LheDkIIWC6XAIDZbIa2bQEAjz7/xI+/EQBBAvYDEHWsGO/cuoYvz3bPzAstws0W3Pv0PScHAZI6QRqZxElsneLXi71hsAJ+C0RAETDqAxEwRh1bHDGCQh2LQGIcZ1kJlwUUPek/8pMmTFJGNFFSa0NeeC24u/g28lvflVTyfiCXiP6eP6jyjOG2IEtr8qsFaaxzahNznGJqbIDPguRnVmGwQOOElCqkuGFdXngtuPPhKwCr/mLTqiZMKZsECPw5fphSrMR/WGBVLyZ5VLkhArCwg8kqXeNBRSCEgL7v0fc9Qgg5rjWgG4ookUQoX8V8HQuyDlQE2rZF13Xouq7ySQtM7z3icNdLJfQ9qWSPAz4LYszVTtopMwltQGB9A86lwHoLrLMVkiOdPF/RgqTViQcuC1RmQlIbzicXwKyhWVORdMBlQfZUBJIl1lMqKWb/cw2cR4G1FkSB2Ka1DcPmZZwiwxdzA1wW7GzfsOovqjyTSl9Fa1K27/3bN4fEZ8DVCS8K7k54kWiOXh0smqZ5Pp6YAiQ+jmNXuHw4Bep1gAfarmECAAAAAElFTkSuQmCC"
+      },
+      {
+        "id": "3201a28fcf51",
+        "nome": "svchost",
+        "memoria": 15273984,
+        "processos": 8,
+        "protegido": "Faz parte do Windows.",
+        "manter": false,
+        "icone": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAIdSURBVFhH7VWxihRBEH1zKhgsHggiBncGl5mY+RMiGE4qTO7JiXcryCGCYHRrZDKp0B/jB5gYaaAgJm7a9S6o6p7ucfe2PLhJ7h7M7nR1U/36veoa4AqXHc388OAEaPbHE9OAi60pNn/85OnKf6DZb+aHL/n23fti+XQ4fvMaW+Pg1LheDkIIWC6XAIDZbIa2bQEAjz7/xI+/EQBBAvYDEHWsGO/cuoYvz3bPzAstws0W3Pv0PScHAZI6QRqZxElsneLXi71hsAJ+C0RAETDqAxEwRh1bHDGCQh2LQGIcZ1kJlwUUPek/8pMmTFJGNFFSa0NeeC24u/g28lvflVTyfiCXiP6eP6jyjOG2IEtr8qsFaaxzahNznGJqbIDPguRnVmGwQOOElCqkuGFdXngtuPPhKwCr/mLTqiZMKZsECPw5fphSrMR/WGBVLyZ5VLkhArCwg8kqXeNBRSCEgL7v0fc9Qgg5rjWgG4ookUQoX8V8HQuyDlQE2rZF13Xouq7ySQtM7z3icNdLJfQ9qWSPAz4LYszVTtopMwltQGB9A86lwHoLrLMVkiOdPF/RgqTViQcuC1RmQlIbzicXwKyhWVORdMBlQfZUBJIl1lMqKWb/cw2cR4G1FkSB2Ka1DcPmZZwiwxdzA1wW7GzfsOovqjyTSl9Fa1K27/3bN4fEZ8DVCS8K7k54kWiOXh0smqZ5Pp6YAiQ+jmNXuHw4Bep1gAfarmECAAAAAElFTkSuQmCC"
+      },
+      {
+        "id": "e48903aeb0fd",
+        "nome": "Windows Start Experience Host",
+        "memoria": 11624448,
+        "processos": 1,
+        "protegido": "Faz parte do Windows.",
+        "manter": false,
+        "icone": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAIdSURBVFhH7VWxihRBEH1zKhgsHggiBncGl5mY+RMiGE4qTO7JiXcryCGCYHRrZDKp0B/jB5gYaaAgJm7a9S6o6p7ucfe2PLhJ7h7M7nR1U/36veoa4AqXHc388OAEaPbHE9OAi60pNn/85OnKf6DZb+aHL/n23fti+XQ4fvMaW+Pg1LheDkIIWC6XAIDZbIa2bQEAjz7/xI+/EQBBAvYDEHWsGO/cuoYvz3bPzAstws0W3Pv0PScHAZI6QRqZxElsneLXi71hsAJ+C0RAETDqAxEwRh1bHDGCQh2LQGIcZ1kJlwUUPek/8pMmTFJGNFFSa0NeeC24u/g28lvflVTyfiCXiP6eP6jyjOG2IEtr8qsFaaxzahNznGJqbIDPguRnVmGwQOOElCqkuGFdXngtuPPhKwCr/mLTqiZMKZsECPw5fphSrMR/WGBVLyZ5VLkhArCwg8kqXeNBRSCEgL7v0fc9Qgg5rjWgG4ookUQoX8V8HQuyDlQE2rZF13Xouq7ySQtM7z3icNdLJfQ9qWSPAz4LYszVTtopMwltQGB9A86lwHoLrLMVkiOdPF/RgqTViQcuC1RmQlIbzicXwKyhWVORdMBlQfZUBJIl1lMqKWb/cw2cR4G1FkSB2Ka1DcPmZZwiwxdzA1wW7GzfsOovqjyTSl9Fa1K27/3bN4fEZ8DVCS8K7k54kWiOXh0smqZ5Pp6YAiQ+jmNXuHw4Bep1gAfarmECAAAAAElFTkSuQmCC"
+      },
+      {
+        "id": "1f6d1891eab1",
+        "nome": "TextInputHost",
+        "memoria": 9809920,
+        "processos": 1,
+        "protegido": "Faz parte do Windows.",
+        "manter": false,
+        "icone": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAIdSURBVFhH7VWxihRBEH1zKhgsHggiBncGl5mY+RMiGE4qTO7JiXcryCGCYHRrZDKp0B/jB5gYaaAgJm7a9S6o6p7ucfe2PLhJ7h7M7nR1U/36veoa4AqXHc388OAEaPbHE9OAi60pNn/85OnKf6DZb+aHL/n23fti+XQ4fvMaW+Pg1LheDkIIWC6XAIDZbIa2bQEAjz7/xI+/EQBBAvYDEHWsGO/cuoYvz3bPzAstws0W3Pv0PScHAZI6QRqZxElsneLXi71hsAJ+C0RAETDqAxEwRh1bHDGCQh2LQGIcZ1kJlwUUPek/8pMmTFJGNFFSa0NeeC24u/g28lvflVTyfiCXiP6eP6jyjOG2IEtr8qsFaaxzahNznGJqbIDPguRnVmGwQOOElCqkuGFdXngtuPPhKwCr/mLTqiZMKZsECPw5fphSrMR/WGBVLyZ5VLkhArCwg8kqXeNBRSCEgL7v0fc9Qgg5rjWgG4ookUQoX8V8HQuyDlQE2rZF13Xouq7ySQtM7z3icNdLJfQ9qWSPAz4LYszVTtopMwltQGB9A86lwHoLrLMVkiOdPF/RgqTViQcuC1RmQlIbzicXwKyhWVORdMBlQfZUBJIl1lMqKWb/cw2cR4G1FkSB2Ka1DcPmZZwiwxdzA1wW7GzfsOovqjyTSl9Fa1K27/3bN4fEZ8DVCS8K7k54kWiOXh0smqZ5Pp6YAiQ+jmNXuHw4Bep1gAfarmECAAAAAElFTkSuQmCC"
+      },
+      {
+        "id": "ede24431cbdd",
+        "nome": "Steam",
+        "memoria": 9650176,
+        "processos": 1,
+        "protegido": "O jogo pode precisar dele para abrir.",
+        "manter": false,
+        "icone": "data:image/png;base64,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"
+      },
+      {
+        "id": "794dc461de44",
+        "nome": "Runtime Broker",
+        "memoria": 9613312,
+        "processos": 5,
+        "protegido": "Faz parte do Windows.",
+        "manter": false,
+        "icone": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAIdSURBVFhH7VWxihRBEH1zKhgsHggiBncGl5mY+RMiGE4qTO7JiXcryCGCYHRrZDKp0B/jB5gYaaAgJm7a9S6o6p7ucfe2PLhJ7h7M7nR1U/36veoa4AqXHc388OAEaPbHE9OAi60pNn/85OnKf6DZb+aHL/n23fti+XQ4fvMaW+Pg1LheDkIIWC6XAIDZbIa2bQEAjz7/xI+/EQBBAvYDEHWsGO/cuoYvz3bPzAstws0W3Pv0PScHAZI6QRqZxElsneLXi71hsAJ+C0RAETDqAxEwRh1bHDGCQh2LQGIcZ1kJlwUUPek/8pMmTFJGNFFSa0NeeC24u/g28lvflVTyfiCXiP6eP6jyjOG2IEtr8qsFaaxzahNznGJqbIDPguRnVmGwQOOElCqkuGFdXngtuPPhKwCr/mLTqiZMKZsECPw5fphSrMR/WGBVLyZ5VLkhArCwg8kqXeNBRSCEgL7v0fc9Qgg5rjWgG4ookUQoX8V8HQuyDlQE2rZF13Xouq7ySQtM7z3icNdLJfQ9qWSPAz4LYszVTtopMwltQGB9A86lwHoLrLMVkiOdPF/RgqTViQcuC1RmQlIbzicXwKyhWVORdMBlQfZUBJIl1lMqKWb/cw2cR4G1FkSB2Ka1DcPmZZwiwxdzA1wW7GzfsOovqjyTSl9Fa1K27/3bN4fEZ8DVCS8K7k54kWiOXh0smqZ5Pp6YAiQ+jmNXuHw4Bep1gAfarmECAAAAAElFTkSuQmCC"
+      },
+      {
+        "id": "4726847c8595",
+        "nome": "Xbox App",
+        "memoria": 4517888,
+        "processos": 1,
+        "protegido": null,
+        "manter": false,
+        "icone": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAALSSURBVFhHrZfhddowEMd/p362RTcgE9SZIMkEZYMmG2SDkAlSJgidIM0EhAlCJsAbBMrncv1gCcQhE4fye8/vwVnWne6k/9lCR7zSAwYKF0Cl0BfoASgsBGpgpjB18HspLOwcR+GVfqk8FMp7qegnrkev9O18FrGGlLhqmlVWhNXbcYYX4E1gFv8vhdqMOR6v9AtlWCrzuNpCeS+UYQj4/4gOuqSvUIZdHHulKpTbD+cM9d6srGsd2/BKr1Qek0zNW+cLg1PnHz90AK9UB+bbZMzFHwp3sO9IoL+GV6/NZuyCVwZrmByY7zb536ReYb4zMoPC9Ur4Ze0pXhkoPFm7ReBsKdSO7eoPorBwMLX2DDPlYxHSkAXxSk/h3Q6wKNyshLG15/DKtcKjtaeEBZ25v3Bpb2YYdXUOsGzGjqw9RaC3hoFz8N3eTFGo/8h203RFYMhWDbMIVC63U1McXFkbW814LZXX3DFdCguBG2s3XLig8VkU7nM6Hk7NJPSFag2TliBmCvfWHlHoSamovUFI/Uo4s3avVOGY7ThUqB1c5QIulbkdH9kIUYa9yL02q81NFgRm4nU/o4dK4VrO7Nju+pD2p/gSkiME8WTLsRReQpveIRzF/ZSJWX1S872VW5JM7Iy1cwZb7QTejH2c1jEIVSfnkSSITbZasjBzYozCrtYHRevsPCI0JTO2nSwoTPFKL77vFc1u3VAqd7adfvYqdFfE0hbtlb4LgvFME+FzHBhqOEwfPgaBB687ch99jDfdMMgmaTlC3U+CwkP8vQ4+YjkczQapQ/NYELrZMXU/QFU0c/Kl8TGKG30jRCELC5qIfyQPnwTZzrmIGQ/2fcoWef4fFBYr4au1t0nxnjidgJzi5gOQpgWfLIjYqKydtgCWQi1w/tFbTUdGDs5zXbIT4cVjbAXm0BWE7aftBzmymzBH8nl+CXxr+Tyfho/Szp/n/wDLLJJ0cHpVmQAAAABJRU5ErkJggg=="
+      },
+      {
+        "id": "bbc09f2c9593",
+        "nome": "Shell Infrastructure Host",
+        "memoria": 4489216,
+        "processos": 1,
+        "protegido": "Faz parte do Windows.",
+        "manter": false,
+        "icone": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAIdSURBVFhH7VWxihRBEH1zKhgsHggiBncGl5mY+RMiGE4qTO7JiXcryCGCYHRrZDKp0B/jB5gYaaAgJm7a9S6o6p7ucfe2PLhJ7h7M7nR1U/36veoa4AqXHc388OAEaPbHE9OAi60pNn/85OnKf6DZb+aHL/n23fti+XQ4fvMaW+Pg1LheDkIIWC6XAIDZbIa2bQEAjz7/xI+/EQBBAvYDEHWsGO/cuoYvz3bPzAstws0W3Pv0PScHAZI6QRqZxElsneLXi71hsAJ+C0RAETDqAxEwRh1bHDGCQh2LQGIcZ1kJlwUUPek/8pMmTFJGNFFSa0NeeC24u/g28lvflVTyfiCXiP6eP6jyjOG2IEtr8qsFaaxzahNznGJqbIDPguRnVmGwQOOElCqkuGFdXngtuPPhKwCr/mLTqiZMKZsECPw5fphSrMR/WGBVLyZ5VLkhArCwg8kqXeNBRSCEgL7v0fc9Qgg5rjWgG4ookUQoX8V8HQuyDlQE2rZF13Xouq7ySQtM7z3icNdLJfQ9qWSPAz4LYszVTtopMwltQGB9A86lwHoLrLMVkiOdPF/RgqTViQcuC1RmQlIbzicXwKyhWVORdMBlQfZUBJIl1lMqKWb/cw2cR4G1FkSB2Ka1DcPmZZwiwxdzA1wW7GzfsOovqjyTSl9Fa1K27/3bN4fEZ8DVCS8K7k54kWiOXh0smqZ5Pp6YAiQ+jmNXuHw4Bep1gAfarmECAAAAAElFTkSuQmCC"
+      },
+      {
+        "id": "aab7f3b5e297",
+        "nome": "AMD Software: Host Application",
+        "memoria": 4116480,
+        "processos": 1,
+        "protegido": "Cuida de uma peça do PC.",
+        "manter": false,
+        "icone": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAJkSURBVFhH7ZW7btNQHIe/c47ttE3ThCFcMpUpjEUkgrEIiQ3EG9As0BdghIDEA3SGgZZHaNkpUwdgDQiJi1CLohSGxpGhuR2GxlZt7Ni5CCTU3xLp7yN9n8/5nVh85KLmH0YGB387JwInAv+3QA9Nj+G3XMT9D+TXH5G5fSM4ThTbttlZuMx5UihE8DEk2YH9lSr2xlZwnDhtNLu0I3ciVoAJJIQQGAg6aOp06AcXJBVgTAkhBBJQCPpovodIxHYgmN7qLQ5MMJWBpQwMKbGUgakU2WtXSF8te2sdx2EnXcYAJAKFIIUgh+E1YiQBa6nI7PIlPqxtcEgfC0kKgYXEQnD64Sqnqne99Y7j8Dpd9uASMBCYCOYHtUx8BNZSkcL2U2QuwxlMFjB8cDOk5UdH4IfLwbpD+uikAh48O+/NcijmhsAZCAThatAJAfTR8QJhcDcpZCScYyUMwt1fOZCLjLFYiIQniXsNw+DuLgwVMBcLY8PxdSAcTtwtmF0uce7lE9/s16u3/Nx+45sBtPZ/MGOY5NfuebNOp0PNKkXCGUcgLAd7dd5dv4OsfaH47DHZlZsAdLtd3pulSDhxR5AkLrxf+4xG86lyn+b6Jni3IBrOpALH4S5IA18rD2iub3rXMApOnEBPa2zbxrbt4KNQuFs4gG+VKq3nL4bCieuAzGVoXCjQ7LZRQqLcNxISvddA7zb+gA8rXFiGCrip06FFD4XwfVgmhRN3BG7OYpJFTR1OUgGAPCYZ1FThjCIAkMMgjZwanFEFADIoZpBTgTOOAMAckpRPYjw44woAWBx96SaBA/wGD46wbtmL17sAAAAASUVORK5CYII="
+      },
+      {
+        "id": "16ec83f6d098",
+        "nome": "GameInput",
+        "memoria": 3522560,
+        "processos": 1,
+        "protegido": "Cuida de uma peça do PC.",
+        "manter": false,
+        "icone": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAIdSURBVFhH7VWxihRBEH1zKhgsHggiBncGl5mY+RMiGE4qTO7JiXcryCGCYHRrZDKp0B/jB5gYaaAgJm7a9S6o6p7ucfe2PLhJ7h7M7nR1U/36veoa4AqXHc388OAEaPbHE9OAi60pNn/85OnKf6DZb+aHL/n23fti+XQ4fvMaW+Pg1LheDkIIWC6XAIDZbIa2bQEAjz7/xI+/EQBBAvYDEHWsGO/cuoYvz3bPzAstws0W3Pv0PScHAZI6QRqZxElsneLXi71hsAJ+C0RAETDqAxEwRh1bHDGCQh2LQGIcZ1kJlwUUPek/8pMmTFJGNFFSa0NeeC24u/g28lvflVTyfiCXiP6eP6jyjOG2IEtr8qsFaaxzahNznGJqbIDPguRnVmGwQOOElCqkuGFdXngtuPPhKwCr/mLTqiZMKZsECPw5fphSrMR/WGBVLyZ5VLkhArCwg8kqXeNBRSCEgL7v0fc9Qgg5rjWgG4ookUQoX8V8HQuyDlQE2rZF13Xouq7ySQtM7z3icNdLJfQ9qWSPAz4LYszVTtopMwltQGB9A86lwHoLrLMVkiOdPF/RgqTViQcuC1RmQlIbzicXwKyhWVORdMBlQfZUBJIl1lMqKWb/cw2cR4G1FkSB2Ka1DcPmZZwiwxdzA1wW7GzfsOovqjyTSl9Fa1K27/3bN4fEZ8DVCS8K7k54kWiOXh0smqZ5Pp6YAiQ+jmNXuHw4Bep1gAfarmECAAAAAElFTkSuQmCC"
+      },
+      {
+        "id": "9e15e1305e3f",
+        "nome": "Background Task Host",
+        "memoria": 3399680,
+        "processos": 1,
+        "protegido": "Faz parte do Windows.",
+        "manter": false,
+        "icone": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAIdSURBVFhH7VWxihRBEH1zKhgsHggiBncGl5mY+RMiGE4qTO7JiXcryCGCYHRrZDKp0B/jB5gYaaAgJm7a9S6o6p7ucfe2PLhJ7h7M7nR1U/36veoa4AqXHc388OAEaPbHE9OAi60pNn/85OnKf6DZb+aHL/n23fti+XQ4fvMaW+Pg1LheDkIIWC6XAIDZbIa2bQEAjz7/xI+/EQBBAvYDEHWsGO/cuoYvz3bPzAstws0W3Pv0PScHAZI6QRqZxElsneLXi71hsAJ+C0RAETDqAxEwRh1bHDGCQh2LQGIcZ1kJlwUUPek/8pMmTFJGNFFSa0NeeC24u/g28lvflVTyfiCXiP6eP6jyjOG2IEtr8qsFaaxzahNznGJqbIDPguRnVmGwQOOElCqkuGFdXngtuPPhKwCr/mLTqiZMKZsECPw5fphSrMR/WGBVLyZ5VLkhArCwg8kqXeNBRSCEgL7v0fc9Qgg5rjWgG4ookUQoX8V8HQuyDlQE2rZF13Xouq7ySQtM7z3icNdLJfQ9qWSPAz4LYszVTtopMwltQGB9A86lwHoLrLMVkiOdPF/RgqTViQcuC1RmQlIbzicXwKyhWVORdMBlQfZUBJIl1lMqKWb/cw2cR4G1FkSB2Ka1DcPmZZwiwxdzA1wW7GzfsOovqjyTSl9Fa1K27/3bN4fEZ8DVCS8K7k54kWiOXh0smqZ5Pp6YAiQ+jmNXuHw4Bep1gAfarmECAAAAAElFTkSuQmCC"
+      },
+      {
+        "id": "25193318e83d",
+        "nome": "Host da Janela do Console",
+        "memoria": 2854912,
+        "processos": 12,
+        "protegido": "Faz parte do Windows.",
+        "manter": false,
+        "icone": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAJZSURBVFhH7ZbPSxtBFMc/M2tbEQq59R8I9K8oLZ5ErIceeiq99x8QKQGxtWKVYiltvfTUY6FQVGTb0kAOIYHc1KNGwUODCGYb2cl2d2Z7iK5mYgLWJkLJBx47833zmLfz4zHQ54oRLxfeZOqB/9x2dBNHymeZpxMvgEjMzs2bBw8fiSAIgNgeeymWPq7w5PH9lu+Xz5+YykzeAqpi8fVbdffencEkKm6XRsNx6ouJjztSCIQQIBpaw+IWO+Hb9x9MZSbTQEW8X/qgvrorg3AaZIw517TWTe2Tvq0bYwjDkCAICIIA3/dRSiUJTM/MMZWZvA38lO3+t1fIs0tzFciYWNji6uoqa2trtpyQz+dt6a+RtrC8vMzY2Bijo6O4rpvo2Wy2ady/QmpjbtjiCSMjI0l7eHi4yVcsFpO21hqlFEop6vU6SilqtRq+7xNFEcaYptiztKxAJ8IwxPM80uk0AKVSifX1dTY3N9na2qJcLrO7u8ve3h4HBwdUq1U8z6NRY86nYwKu63J0dMTOzg7ZbJZCocDGxgbb29uNew9EUWSHXYiWWzA+Pp4cwlQqRaFQoFwuJxO2wy46trVDxqbZWalUGBoaQgiB53lNPpuzSYnjatjO2pFsgVKKYrFIqVRqqlrdRgIcHh6Sy+XY39+3/V1H1ut18vl8x5PaTeTvMERrbes9o+M17AX9BPoJ9BMQM7Pz00EYTgw4zunL+AJIKXEcieM4GANGR2itO740f3nVd68W5haBigCuAyngJuDYg7uEBmpAVRxvwwBwrYdbYoAQuNxj4r/gD6W5aTBd0eiUAAAAAElFTkSuQmCC"
+      },
+      {
+        "id": "dc64727b50f9",
+        "nome": "Carregador CTF",
+        "memoria": 2842624,
+        "processos": 1,
+        "protegido": "Faz parte do Windows.",
+        "manter": false,
+        "icone": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAIdSURBVFhH7VWxihRBEH1zKhgsHggiBncGl5mY+RMiGE4qTO7JiXcryCGCYHRrZDKp0B/jB5gYaaAgJm7a9S6o6p7ucfe2PLhJ7h7M7nR1U/36veoa4AqXHc388OAEaPbHE9OAi60pNn/85OnKf6DZb+aHL/n23fti+XQ4fvMaW+Pg1LheDkIIWC6XAIDZbIa2bQEAjz7/xI+/EQBBAvYDEHWsGO/cuoYvz3bPzAstws0W3Pv0PScHAZI6QRqZxElsneLXi71hsAJ+C0RAETDqAxEwRh1bHDGCQh2LQGIcZ1kJlwUUPek/8pMmTFJGNFFSa0NeeC24u/g28lvflVTyfiCXiP6eP6jyjOG2IEtr8qsFaaxzahNznGJqbIDPguRnVmGwQOOElCqkuGFdXngtuPPhKwCr/mLTqiZMKZsECPw5fphSrMR/WGBVLyZ5VLkhArCwg8kqXeNBRSCEgL7v0fc9Qgg5rjWgG4ookUQoX8V8HQuyDlQE2rZF13Xouq7ySQtM7z3icNdLJfQ9qWSPAz4LYszVTtopMwltQGB9A86lwHoLrLMVkiOdPF/RgqTViQcuC1RmQlIbzicXwKyhWVORdMBlQfZUBJIl1lMqKWb/cw2cR4G1FkSB2Ka1DcPmZZwiwxdzA1wW7GzfsOovqjyTSl9Fa1K27/3bN4fEZ8DVCS8K7k54kWiOXh0smqZ5Pp6YAiQ+jmNXuHw4Bep1gAfarmECAAAAAElFTkSuQmCC"
+      },
+      {
+        "id": "1a7dc87d886d",
+        "nome": "ShellHost",
+        "memoria": 2322432,
+        "processos": 1,
+        "protegido": "Faz parte do Windows.",
+        "manter": false,
+        "icone": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAIdSURBVFhH7VWxihRBEH1zKhgsHggiBncGl5mY+RMiGE4qTO7JiXcryCGCYHRrZDKp0B/jB5gYaaAgJm7a9S6o6p7ucfe2PLhJ7h7M7nR1U/36veoa4AqXHc388OAEaPbHE9OAi60pNn/85OnKf6DZb+aHL/n23fti+XQ4fvMaW+Pg1LheDkIIWC6XAIDZbIa2bQEAjz7/xI+/EQBBAvYDEHWsGO/cuoYvz3bPzAstws0W3Pv0PScHAZI6QRqZxElsneLXi71hsAJ+C0RAETDqAxEwRh1bHDGCQh2LQGIcZ1kJlwUUPek/8pMmTFJGNFFSa0NeeC24u/g28lvflVTyfiCXiP6eP6jyjOG2IEtr8qsFaaxzahNznGJqbIDPguRnVmGwQOOElCqkuGFdXngtuPPhKwCr/mLTqiZMKZsECPw5fphSrMR/WGBVLyZ5VLkhArCwg8kqXeNBRSCEgL7v0fc9Qgg5rjWgG4ookUQoX8V8HQuyDlQE2rZF13Xouq7ySQtM7z3icNdLJfQ9qWSPAz4LYszVTtopMwltQGB9A86lwHoLrLMVkiOdPF/RgqTViQcuC1RmQlIbzicXwKyhWVORdMBlQfZUBJIl1lMqKWb/cw2cR4G1FkSB2Ka1DcPmZZwiwxdzA1wW7GzfsOovqjyTSl9Fa1K27/3bN4fEZ8DVCS8K7k54kWiOXh0smqZ5Pp6YAiQ+jmNXuHw4Bep1gAfarmECAAAAAElFTkSuQmCC"
+      },
+      {
+        "id": "00071c9535f0",
+        "nome": "Radeon Settings: Source Extension",
+        "memoria": 2142208,
+        "processos": 1,
+        "protegido": "Cuida de uma peça do PC.",
+        "manter": false,
+        "icone": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAIdSURBVFhH7VWxihRBEH1zKhgsHggiBncGl5mY+RMiGE4qTO7JiXcryCGCYHRrZDKp0B/jB5gYaaAgJm7a9S6o6p7ucfe2PLhJ7h7M7nR1U/36veoa4AqXHc388OAEaPbHE9OAi60pNn/85OnKf6DZb+aHL/n23fti+XQ4fvMaW+Pg1LheDkIIWC6XAIDZbIa2bQEAjz7/xI+/EQBBAvYDEHWsGO/cuoYvz3bPzAstws0W3Pv0PScHAZI6QRqZxElsneLXi71hsAJ+C0RAETDqAxEwRh1bHDGCQh2LQGIcZ1kJlwUUPek/8pMmTFJGNFFSa0NeeC24u/g28lvflVTyfiCXiP6eP6jyjOG2IEtr8qsFaaxzahNznGJqbIDPguRnVmGwQOOElCqkuGFdXngtuPPhKwCr/mLTqiZMKZsECPw5fphSrMR/WGBVLyZ5VLkhArCwg8kqXeNBRSCEgL7v0fc9Qgg5rjWgG4ookUQoX8V8HQuyDlQE2rZF13Xouq7ySQtM7z3icNdLJfQ9qWSPAz4LYszVTtopMwltQGB9A86lwHoLrLMVkiOdPF/RgqTViQcuC1RmQlIbzicXwKyhWVORdMBlQfZUBJIl1lMqKWb/cw2cR4G1FkSB2Ka1DcPmZZwiwxdzA1wW7GzfsOovqjyTSl9Fa1K27/3bN4fEZ8DVCS8K7k54kWiOXh0smqZ5Pp6YAiQ+jmNXuHw4Bep1gAfarmECAAAAAElFTkSuQmCC"
+      },
+      {
+        "id": "5f718bfa7b25",
+        "nome": "Discord System Helper",
+        "memoria": 1978368,
+        "processos": 2,
+        "protegido": null,
+        "manter": false,
+        "icone": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAARdSURBVFhHxZdNbFRVFMd/974OygzSqUTkQ6F8WBo+pG2ACBKFaBqDjRroNODGmRo32K0JCxdqWCiY4AISE01moguRIW5kIa4wRggkVhJFaGmQEC2Nse0M6aO007nHxbyZvnfnwxEh/pbnf3PPuefee+49ivqJAl2xuLsD6ECxzLMBZIDrCBfTqcgZ4JRn+0eUbahASyzuHkDJXqX0XFushIiZRNTxdCpyCLhi635qBRDujk8cBPq01iFbrAdjTA44ejI1723gtq1TI4CWnoT7FUqts4W7QUQupZOR3cCgrVUKoKMn4X6LUgts4b8gwmg6Ge4E+v12O4CWWK97VnFvnRfxgtjmz4Q/gHAs4V5Q9yjt1fC2Y0vxTOii0BOfOHi/nQMopdZ5hxt8AbQK9M0OK2f+Q7Bzu8P+3hBt60txl2jfoNnfG2LndofG+bZaRh/QQnELuhNuSiv1mj0KIByGN1+fQ/sGjeMUdmxsXBjPCvPCIIDrwsNNiqZoQc/nhZ9+Nhz7dJrbk9aEHmIkmU5FejUQVUiPPaDIq3tCbGpzSs6h4GxVs+bRhZpFCzWrVuiScwDHUWxqc9i3p0b5ULIXiGqgq1qFW7pY8dwzjm2um+efdVi62L5oBTyfXdqr7RV5eVcDWleeoB60Vryyq8E2l4jF3R0aRZstAETCsHXz3a++yNbNDpGwbS3RoYFm2wrQsdFhTii4+vGMcOp0jsuD+YAd4MrVPKdO5xjPSMAeCik6NlZZiGKZ9j2pAda3Bq+aMcJ7h6f4/MQM7x6a5uo1U9KGfjO888F0QTs8hTHBIOy5fESrKsuXBaVMFoZHChOLwOWB2SxcHsgjns+bI8K49ROw5/Kjq30cHlkQTH+0sXArAJSCtWtm07p2jYP2fCxZpGiycmrP5SOjYnG3X2nVbitffPJg2Q3IZIUfzudZtULR+kRwXweG8ly9Znh6S0OgJuBt37437gRsFN6FH7X9PNYi2qh4sbOhzDnAmtUOXZ2hMuc1ES5q7w9Xxph1mv+4afj+3AxTU0G7nzt3hO/OzjDy5+wBxSvdlUinImcUEI0lJobtahhthPi+EE9tclCqsKrBoTwfHptm6WLNY0sUjfML9uwt4fdhYXjE8FbfA6xeWTgQIsLZC3k++zJHJuufHRCZPJGMLGkAMog6jiLh1zNZ+OjjHCubZ3jphRCb2zV/jQnZW5C9Zfh1wD96ltExYfnjwvn+PF9/M8P1G5VXL8JxIFPcsJbu+MQvtT6f8yKQNzBZ5XUrMtfLY61xxkjuZCryJHCleEEHgaPWuAATbu1Ji0xO1jNOHS1+1/1H9v/9kgG308nIbhEZ9dnuKSIy6n3PSz2CXSMH08lI5/0IwnPeafcGdgAA/elkZJuIXLKFu8VL+7ZKRa9SAHiZ2IIxR8RIzhbrxRiTM8Yc8fa8rCuiQmNSidbuhHtAIT12saqGrzl9v5rjIvUEUGS2PS/8opoD7blwA+j/t+353+69pETSv/osAAAAAElFTkSuQmCC"
+      },
+      {
+        "id": "05f9dacb2f1b",
+        "nome": "Application Frame Host",
+        "memoria": 1683456,
+        "processos": 1,
+        "protegido": "Faz parte do Windows.",
+        "manter": false,
+        "icone": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAIdSURBVFhH7VWxihRBEH1zKhgsHggiBncGl5mY+RMiGE4qTO7JiXcryCGCYHRrZDKp0B/jB5gYaaAgJm7a9S6o6p7ucfe2PLhJ7h7M7nR1U/36veoa4AqXHc388OAEaPbHE9OAi60pNn/85OnKf6DZb+aHL/n23fti+XQ4fvMaW+Pg1LheDkIIWC6XAIDZbIa2bQEAjz7/xI+/EQBBAvYDEHWsGO/cuoYvz3bPzAstws0W3Pv0PScHAZI6QRqZxElsneLXi71hsAJ+C0RAETDqAxEwRh1bHDGCQh2LQGIcZ1kJlwUUPek/8pMmTFJGNFFSa0NeeC24u/g28lvflVTyfiCXiP6eP6jyjOG2IEtr8qsFaaxzahNznGJqbIDPguRnVmGwQOOElCqkuGFdXngtuPPhKwCr/mLTqiZMKZsECPw5fphSrMR/WGBVLyZ5VLkhArCwg8kqXeNBRSCEgL7v0fc9Qgg5rjWgG4ookUQoX8V8HQuyDlQE2rZF13Xouq7ySQtM7z3icNdLJfQ9qWSPAz4LYszVTtopMwltQGB9A86lwHoLrLMVkiOdPF/RgqTViQcuC1RmQlIbzicXwKyhWVORdMBlQfZUBJIl1lMqKWb/cw2cR4G1FkSB2Ka1DcPmZZwiwxdzA1wW7GzfsOovqjyTSl9Fa1K27/3bN4fEZ8DVCS8K7k54kWiOXh0smqZ5Pp6YAiQ+jmNXuHw4Bep1gAfarmECAAAAAElFTkSuQmCC"
+      },
+      {
+        "id": "1122b899455b",
+        "nome": "Processo de Host para Tarefas do Windows",
+        "memoria": 1662976,
+        "processos": 1,
+        "protegido": "Faz parte do Windows.",
+        "manter": false,
+        "icone": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAIdSURBVFhH7VWxihRBEH1zKhgsHggiBncGl5mY+RMiGE4qTO7JiXcryCGCYHRrZDKp0B/jB5gYaaAgJm7a9S6o6p7ucfe2PLhJ7h7M7nR1U/36veoa4AqXHc388OAEaPbHE9OAi60pNn/85OnKf6DZb+aHL/n23fti+XQ4fvMaW+Pg1LheDkIIWC6XAIDZbIa2bQEAjz7/xI+/EQBBAvYDEHWsGO/cuoYvz3bPzAstws0W3Pv0PScHAZI6QRqZxElsneLXi71hsAJ+C0RAETDqAxEwRh1bHDGCQh2LQGIcZ1kJlwUUPek/8pMmTFJGNFFSa0NeeC24u/g28lvflVTyfiCXiP6eP6jyjOG2IEtr8qsFaaxzahNznGJqbIDPguRnVmGwQOOElCqkuGFdXngtuPPhKwCr/mLTqiZMKZsECPw5fphSrMR/WGBVLyZ5VLkhArCwg8kqXeNBRSCEgL7v0fc9Qgg5rjWgG4ookUQoX8V8HQuyDlQE2rZF13Xouq7ySQtM7z3icNdLJfQ9qWSPAz4LYszVTtopMwltQGB9A86lwHoLrLMVkiOdPF/RgqTViQcuC1RmQlIbzicXwKyhWVORdMBlQfZUBJIl1lMqKWb/cw2cR4G1FkSB2Ka1DcPmZZwiwxdzA1wW7GzfsOovqjyTSl9Fa1K27/3bN4fEZ8DVCS8K7k54kWiOXh0smqZ5Pp6YAiQ+jmNXuHw4Bep1gAfarmECAAAAAElFTkSuQmCC"
+      },
+      {
+        "id": "221a53bb629e",
+        "nome": "CrossDeviceResume",
+        "memoria": 1544192,
+        "processos": 1,
+        "protegido": "Faz parte do Windows.",
+        "manter": false,
+        "icone": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAIdSURBVFhH7VWxihRBEH1zKhgsHggiBncGl5mY+RMiGE4qTO7JiXcryCGCYHRrZDKp0B/jB5gYaaAgJm7a9S6o6p7ucfe2PLhJ7h7M7nR1U/36veoa4AqXHc388OAEaPbHE9OAi60pNn/85OnKf6DZb+aHL/n23fti+XQ4fvMaW+Pg1LheDkIIWC6XAIDZbIa2bQEAjz7/xI+/EQBBAvYDEHWsGO/cuoYvz3bPzAstws0W3Pv0PScHAZI6QRqZxElsneLXi71hsAJ+C0RAETDqAxEwRh1bHDGCQh2LQGIcZ1kJlwUUPek/8pMmTFJGNFFSa0NeeC24u/g28lvflVTyfiCXiP6eP6jyjOG2IEtr8qsFaaxzahNznGJqbIDPguRnVmGwQOOElCqkuGFdXngtuPPhKwCr/mLTqiZMKZsECPw5fphSrMR/WGBVLyZ5VLkhArCwg8kqXeNBRSCEgL7v0fc9Qgg5rjWgG4ookUQoX8V8HQuyDlQE2rZF13Xouq7ySQtM7z3icNdLJfQ9qWSPAz4LYszVTtopMwltQGB9A86lwHoLrLMVkiOdPF/RgqTViQcuC1RmQlIbzicXwKyhWVORdMBlQfZUBJIl1lMqKWb/cw2cR4G1FkSB2Ka1DcPmZZwiwxdzA1wW7GzfsOovqjyTSl9Fa1K27/3bN4fEZ8DVCS8K7k54kWiOXh0smqZ5Pp6YAiQ+jmNXuHw4Bep1gAfarmECAAAAAElFTkSuQmCC"
+      },
+      {
+        "id": "d29e7578d65b",
+        "nome": "Radeon Settings: Host Service",
+        "memoria": 1155072,
+        "processos": 1,
+        "protegido": "Cuida de uma peça do PC.",
+        "manter": false,
+        "icone": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAIdSURBVFhH7VWxihRBEH1zKhgsHggiBncGl5mY+RMiGE4qTO7JiXcryCGCYHRrZDKp0B/jB5gYaaAgJm7a9S6o6p7ucfe2PLhJ7h7M7nR1U/36veoa4AqXHc388OAEaPbHE9OAi60pNn/85OnKf6DZb+aHL/n23fti+XQ4fvMaW+Pg1LheDkIIWC6XAIDZbIa2bQEAjz7/xI+/EQBBAvYDEHWsGO/cuoYvz3bPzAstws0W3Pv0PScHAZI6QRqZxElsneLXi71hsAJ+C0RAETDqAxEwRh1bHDGCQh2LQGIcZ1kJlwUUPek/8pMmTFJGNFFSa0NeeC24u/g28lvflVTyfiCXiP6eP6jyjOG2IEtr8qsFaaxzahNznGJqbIDPguRnVmGwQOOElCqkuGFdXngtuPPhKwCr/mLTqiZMKZsECPw5fphSrMR/WGBVLyZ5VLkhArCwg8kqXeNBRSCEgL7v0fc9Qgg5rjWgG4ookUQoX8V8HQuyDlQE2rZF13Xouq7ySQtM7z3icNdLJfQ9qWSPAz4LYszVTtopMwltQGB9A86lwHoLrLMVkiOdPF/RgqTViQcuC1RmQlIbzicXwKyhWVORdMBlQfZUBJIl1lMqKWb/cw2cR4G1FkSB2Ka1DcPmZZwiwxdzA1wW7GzfsOovqjyTSl9Fa1K27/3bN4fEZ8DVCS8K7k54kWiOXh0smqZ5Pp6YAiQ+jmNXuHw4Bep1gAfarmECAAAAAElFTkSuQmCC"
+      },
+      {
+        "id": "81c324ed7883",
+        "nome": "Configurações",
+        "memoria": 1114112,
+        "processos": 1,
+        "protegido": "Faz parte do Windows.",
+        "manter": false,
+        "icone": "data:image/png;base64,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"
+      },
+      {
+        "id": "94eb4534dee5",
+        "nome": "GameInput",
+        "memoria": 913408,
+        "processos": 1,
+        "protegido": "Cuida de uma peça do PC.",
+        "manter": false,
+        "icone": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAIdSURBVFhH7VWxihRBEH1zKhgsHggiBncGl5mY+RMiGE4qTO7JiXcryCGCYHRrZDKp0B/jB5gYaaAgJm7a9S6o6p7ucfe2PLhJ7h7M7nR1U/36veoa4AqXHc388OAEaPbHE9OAi60pNn/85OnKf6DZb+aHL/n23fti+XQ4fvMaW+Pg1LheDkIIWC6XAIDZbIa2bQEAjz7/xI+/EQBBAvYDEHWsGO/cuoYvz3bPzAstws0W3Pv0PScHAZI6QRqZxElsneLXi71hsAJ+C0RAETDqAxEwRh1bHDGCQh2LQGIcZ1kJlwUUPek/8pMmTFJGNFFSa0NeeC24u/g28lvflVTyfiCXiP6eP6jyjOG2IEtr8qsFaaxzahNznGJqbIDPguRnVmGwQOOElCqkuGFdXngtuPPhKwCr/mLTqiZMKZsECPw5fphSrMR/WGBVLyZ5VLkhArCwg8kqXeNBRSCEgL7v0fc9Qgg5rjWgG4ookUQoX8V8HQuyDlQE2rZF13Xouq7ySQtM7z3icNdLJfQ9qWSPAz4LYszVTtopMwltQGB9A86lwHoLrLMVkiOdPF/RgqTViQcuC1RmQlIbzicXwKyhWVORdMBlQfZUBJIl1lMqKWb/cw2cR4G1FkSB2Ka1DcPmZZwiwxdzA1wW7GzfsOovqjyTSl9Fa1K27/3bN4fEZ8DVCS8K7k54kWiOXh0smqZ5Pp6YAiQ+jmNXuHw4Bep1gAfarmECAAAAAElFTkSuQmCC"
+      },
+      {
+        "id": "aff50af76ffb",
+        "nome": "Processador de comandos do Windows",
+        "memoria": 692224,
+        "processos": 10,
+        "protegido": "Faz parte do Windows.",
+        "manter": false,
+        "icone": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAJZSURBVFhH7ZbPSxtBFMc/M2tbEQq59R8I9K8oLZ5ErIceeiq99x8QKQGxtWKVYiltvfTUY6FQVGTb0kAOIYHc1KNGwUODCGYb2cl2d2Z7iK5mYgLWJkLJBx47833zmLfz4zHQ54oRLxfeZOqB/9x2dBNHymeZpxMvgEjMzs2bBw8fiSAIgNgeeymWPq7w5PH9lu+Xz5+YykzeAqpi8fVbdffencEkKm6XRsNx6ouJjztSCIQQIBpaw+IWO+Hb9x9MZSbTQEW8X/qgvrorg3AaZIw517TWTe2Tvq0bYwjDkCAICIIA3/dRSiUJTM/MMZWZvA38lO3+t1fIs0tzFciYWNji6uoqa2trtpyQz+dt6a+RtrC8vMzY2Bijo6O4rpvo2Wy2ady/QmpjbtjiCSMjI0l7eHi4yVcsFpO21hqlFEop6vU6SilqtRq+7xNFEcaYptiztKxAJ8IwxPM80uk0AKVSifX1dTY3N9na2qJcLrO7u8ve3h4HBwdUq1U8z6NRY86nYwKu63J0dMTOzg7ZbJZCocDGxgbb29uNew9EUWSHXYiWWzA+Pp4cwlQqRaFQoFwuJxO2wy46trVDxqbZWalUGBoaQgiB53lNPpuzSYnjatjO2pFsgVKKYrFIqVRqqlrdRgIcHh6Sy+XY39+3/V1H1ut18vl8x5PaTeTvMERrbes9o+M17AX9BPoJ9BMQM7Pz00EYTgw4zunL+AJIKXEcieM4GANGR2itO740f3nVd68W5haBigCuAyngJuDYg7uEBmpAVRxvwwBwrYdbYoAQuNxj4r/gD6W5aTBd0eiUAAAAAElFTkSuQmCC"
+      },
+      {
+        "id": "3dc0d7e72ce9",
+        "nome": "Vanguard Tray",
+        "memoria": 552960,
+        "processos": 1,
+        "protegido": "É a proteção de um jogo.",
+        "manter": false,
+        "icone": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAS8SURBVFhHlZdrbFNlAIbf9/SyC8i8RUTcSBBInNB1dGyHimlINCGaGBKzGY2JIUEDCYkkeIkXQP8JEoL+NmiEedkSjZrAEkWtmV27rQzKuP5AjRcQgwgCy9r1vP7Yzjj91htPsmTf834937vvrKdfiQocte1lAvZSnCfCMfMSEMIFUs+1JJOHzdCLZQoTAV0E20DMJ9BY5c+9JJZLfNK8nknZAkdCoVkEV5m+emSPxmKzTeulbIFwJnNNwE+mrx72L43Hr5rWS9kCAGDJ6YHwh+krIv1pwfnM1CYVC5xqajou6oDpKyHwwKmmpuOmN6EpipGx7ZjALwE0mFkJLjty1ramUj+YgUnFHQCAq8CgoIoXcxEQHyNTpi9GVQWiyeSYRXZLGjczE0njgrqjyeSYmRWjqgIAYEmHAKRNX4TDNfn8IVOWouoCS5PJfyziEwEyM5fJjJ82Dw1dNLNSFC2QsO260ebmoOlz5NeQTpt+GumM4Hxl6tHm5mDCtutMj1IF6oA1E7MbZjxGIwMDvwL83PQuJL5oTaV+Mb0zZ05nvaxHTY9SBSxwFajtIysefMDMfLJ6AJ0zvYDzIntMf6yj436B20HnITNDsQIJ264TsIzkfbSc146EQrO8+ckF94xCOOh1U/RdCgaPecVwJFLvkK8CWExg2XAkUu/NUaxAnTSXwOLJkZ5Qff0z3ryrtzcvsRvAFddJ+s+S8/HqeHzCOzcQCDwtoXNyDhYFWXe3N0exAj5gMYS5AECyhsDLI9Fo2DtnIp9NQvpxWpD9zthYwjsn09ERkvgKydopdZfjn1jinYNiBRxZLSCm/2MJLrQc542T0egtrmtLp68L2i8gCyBHaH84k7nm5qOx2GzBep3EounrkLWW2OKOXQoKCLBAtHrdJHx8PK91XhN0nG8pHBGQyfv933izfDb7rIi1XgcAIlp7Ojt9XldQIB2J+EjN2BUAAUBbDq9cucIVzUNDF0nto7BveX//367PdHRE4OglAjOeIxKshWfPFly/YNCWTudE7hSQ8XpMbmGTz9G2kVjsVtfla2r2M+D7yB0PRyINDrkV5ILpF04h4Ript9vS6ZzXz/hrwwMDI5bFDZJOmRmANdb4+PPuoDUe/zfU33/JHfv9wfUUHpuePYWk06I2FjugljwPjLRHV9Ny3ie4sDDROUld4VSq32sz0ehK5dULYr7XA/hZDtaHBwe+MzxQbAdcWgcT31PaJOC3woTzSG4djkTudM2obd+uvLaZiwv4neKmUoujXAEAaEmlDgp6QcB5rxf4sN8f3CiAApgHNgB6pHAO/oK4OZRKlD3OlbwFLgKYse2nBL5H4I4bgS6Q6JJjObLUS0w+vKZec1Hi5nAq0c0yH9+opgCmng9HbXsdhV0gp98FEAZFOQRtz/TLgF4MJZN7icrfpMreAhcCzpnGxg9JbJV045xPtHsXl3RVwrbTjY0fVLM4qt0Bl+FIJBAIBDYDfBNA4SebMEbgrexEdrf5Xi9HVTvg0pZO53xXrrwraIf3gDr1+87a2xr23MziuNkCALD0xInsdeAdgrsB5ADkQOy5Ru1Y0tdX8dRsclO3wEuyvX1OrWXtomjlJrJb2tLpy+acavgfNG/fhEptuBEAAAAASUVORK5CYII="
+      },
+      {
+        "id": "2d561ef5ebae",
+        "nome": "Microsoft Defender Session Helper",
+        "memoria": 245760,
+        "processos": 1,
+        "protegido": "É a proteção do Windows.",
+        "manter": false,
+        "icone": "data:image/png;base64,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"
+      },
+      {
+        "id": "cfef83d46ea5",
+        "nome": "Node.js JavaScript Runtime",
+        "memoria": 151552,
+        "processos": 8,
+        "protegido": null,
+        "manter": false,
+        "icone": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAVUSURBVFhHrZdNaB1VFMf/59x5SdNoWij9CrQBP8BSKsUWqWiJBYuuXIipK0ErpK5SbF0KJVtplRREm0XrQkETURBEbIVairgp4qJuFCpttR9p2piX997M3I9zXMz7mDfvJU2Kf0jezNw79/8759y5c4fwgHpnaqRPff8zife4eyf9ZfrodFzssxxR8cL9dOzYMa49eXUniA9roJdT61Cr2G8DZGLoxrbfxsfHpXjPUloRwJFvXtvCUc+oUXMQYgYlEIIXVGspvPU3wDgdDCY/Pfjl9eK9i2lZAKPnRtascni1pNFYpNEO0og0MMQDIgrrAuKaBRQK0stgnmDvvpo8ND1fHKuoJQFGpkZ6Ngwkw4bMUYPSvkiiHpYSSAwyAIKIIoggiS2cC2AiEJEF4TyUPpgbsD9NH5i2xbEb6g6goLfP7t9OhscilA4YjdawlGAkQjtAloEQFD4EJLGDqoKZGiDzAKYgdPKTtz77HQQtWnUAjH7/4uaohDfBOEREW1kMjJTQHaCegSAIIrDWw9kAZgIRNX8Jek0Jp8TgzOTrn9/M+zUBdp0aLe3cfP2Vnn55l1ifIhADhBZA1ATpABDJIILAph4qCuIWABMBDCHFr8Q4MbMq/bpRFm4ADMX/7I/v8SQBuzPzhjqStKiICBwxFApVhUr9VxVQMDHtrqZ2cu6v2Rca9zSNjDGPu4oZsBUueDbKtgRIrrLMBGKCKup/DQggBMFsZf5h6+3jzf6NA4USQIjvRVDfHG9F0jpJBqCQurEqAFUsJDEqSQwlbkbTBGADECtcTEgXTDNgWirynClyOSIiKLXSr6pwIeButYyg7Q9Cq9YMgBUgRTzHEJdZ5w06tXibkCKoNNO/kNQQW9sRTg5AMgAGvCUk5UZT45ZuZsXh2uU1IIjCBY9yUgOoM6MtAIPswWMFWJGUGcFSbu3obkbZqEAXxKACKw4Vm8CLwBBni1Qh8a2jujmxInig+m/noJ0q9Gg7VSTeIvYpmAiGGYYYhk2zR2sS5qIHAwrBzM0EcVXqES6BUm+i5r+WpD7pDDOYGMyMKLfK5DIQ6tFnIHFqUa16zN6y0CXf8HnHLmWiDIKIYNhkZehaArRK4ENAtepABMzPOVQWPIi6DA4tZGaxLCm8ZG9KZgNjugEYyRZgVlSrDiFkYXuvmLkdI4Rug7dDdevRkAsBoo2J2A2gbm7TgLjWWgqJgHLZYX4+LfqtSKqKxLvsfYEuk9BwtugslB1E2mORoLg9U4P3gvZKaJaFZYARAT54uOAWy4BoXPVI49C81BARUKlY3J0rbnzbnZfBgdhZ2GCbETYB4mr4c2HOlxcrpCowc6eC1PqckWZL9XLmYV0hhIU4ja80zlsluHL7R2d1FMAlAB0PHhFQSxxm7lVyHvWFNb8SLpIGBUSBS2R0dF0y+0Pjekf34feHN2kIBxU0SoqhYntvT4RtQ4PoK63q2BGJCELIzlPvkDqLxDskzl11wU06F85cfO9i9y1ZmxQ0fHx4u3oZU9EDRLSm1QQMrluLoQ3rs23ZUgA2nU+Cn/LqTn53+NzyNqV57Tq1q9Q/1/88RI4CtA9ADwBExuCJLYN4qHd10zADqB97sdbb86mEE+FWdGF6fKXb8oJemnh6oBr3jpBiDIIdCqX1awbwyKZNUKEWQBANKpe96ATb/+HDpKi9x/duIaujUDpoDA8+tnkzBvr661GHG171NJyd/HgFn2atJWkZunb2WvmN565d+Lt36LwX6fMShgZW9ycETAXjD6//49Evjh/56L5R57WiDOS158Sevv7Q++zWjRuxtk9//vDAg32e/weSwjTG6kAWFQAAAABJRU5ErkJggg=="
+      },
+      {
+        "id": "e8173586cc7b",
+        "nome": "GameInputRawInputProxy",
+        "memoria": 65536,
+        "processos": 1,
+        "protegido": "Cuida de uma peça do PC.",
+        "manter": false,
+        "icone": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAIdSURBVFhH7VWxihRBEH1zKhgsHggiBncGl5mY+RMiGE4qTO7JiXcryCGCYHRrZDKp0B/jB5gYaaAgJm7a9S6o6p7ucfe2PLhJ7h7M7nR1U/36veoa4AqXHc388OAEaPbHE9OAi60pNn/85OnKf6DZb+aHL/n23fti+XQ4fvMaW+Pg1LheDkIIWC6XAIDZbIa2bQEAjz7/xI+/EQBBAvYDEHWsGO/cuoYvz3bPzAstws0W3Pv0PScHAZI6QRqZxElsneLXi71hsAJ+C0RAETDqAxEwRh1bHDGCQh2LQGIcZ1kJlwUUPek/8pMmTFJGNFFSa0NeeC24u/g28lvflVTyfiCXiP6eP6jyjOG2IEtr8qsFaaxzahNznGJqbIDPguRnVmGwQOOElCqkuGFdXngtuPPhKwCr/mLTqiZMKZsECPw5fphSrMR/WGBVLyZ5VLkhArCwg8kqXeNBRSCEgL7v0fc9Qgg5rjWgG4ookUQoX8V8HQuyDlQE2rZF13Xouq7ySQtM7z3icNdLJfQ9qWSPAz4LYszVTtopMwltQGB9A86lwHoLrLMVkiOdPF/RgqTViQcuC1RmQlIbzicXwKyhWVORdMBlQfZUBJIl1lMqKWb/cw2cR4G1FkSB2Ka1DcPmZZwiwxdzA1wW7GzfsOovqjyTSl9Fa1K27/3bN4fEZ8DVCS8K7k54kWiOXh0smqZ5Pp6YAiQ+jmNXuHw4Bep1gAfarmECAAAAAElFTkSuQmCC"
+      },
+      {
+        "id": "4541811f9e9e",
+        "nome": "AMD Software Command Line Interface",
+        "memoria": 16384,
+        "processos": 1,
+        "protegido": "Cuida de uma peça do PC.",
+        "manter": false,
+        "icone": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAIdSURBVFhH7VWxihRBEH1zKhgsHggiBncGl5mY+RMiGE4qTO7JiXcryCGCYHRrZDKp0B/jB5gYaaAgJm7a9S6o6p7ucfe2PLhJ7h7M7nR1U/36veoa4AqXHc388OAEaPbHE9OAi60pNn/85OnKf6DZb+aHL/n23fti+XQ4fvMaW+Pg1LheDkIIWC6XAIDZbIa2bQEAjz7/xI+/EQBBAvYDEHWsGO/cuoYvz3bPzAstws0W3Pv0PScHAZI6QRqZxElsneLXi71hsAJ+C0RAETDqAxEwRh1bHDGCQh2LQGIcZ1kJlwUUPek/8pMmTFJGNFFSa0NeeC24u/g28lvflVTyfiCXiP6eP6jyjOG2IEtr8qsFaaxzahNznGJqbIDPguRnVmGwQOOElCqkuGFdXngtuPPhKwCr/mLTqiZMKZsECPw5fphSrMR/WGBVLyZ5VLkhArCwg8kqXeNBRSCEgL7v0fc9Qgg5rjWgG4ookUQoX8V8HQuyDlQE2rZF13Xouq7ySQtM7z3icNdLJfQ9qWSPAz4LYszVTtopMwltQGB9A86lwHoLrLMVkiOdPF/RgqTViQcuC1RmQlIbzicXwKyhWVORdMBlQfZUBJIl1lMqKWb/cw2cR4G1FkSB2Ka1DcPmZZwiwxdzA1wW7GzfsOovqjyTSl9Fa1K27/3bN4fEZ8DVCS8K7k54kWiOXh0smqZ5Pp6YAiQ+jmNXuHw4Bep1gAfarmECAAAAAElFTkSuQmCC"
+      },
+      {
+        "id": "6873c185ea77",
+        "nome": "chrome-native-host",
+        "memoria": 16384,
+        "processos": 1,
+        "protegido": null,
+        "manter": false,
+        "icone": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAIdSURBVFhH7VWxihRBEH1zKhgsHggiBncGl5mY+RMiGE4qTO7JiXcryCGCYHRrZDKp0B/jB5gYaaAgJm7a9S6o6p7ucfe2PLhJ7h7M7nR1U/36veoa4AqXHc388OAEaPbHE9OAi60pNn/85OnKf6DZb+aHL/n23fti+XQ4fvMaW+Pg1LheDkIIWC6XAIDZbIa2bQEAjz7/xI+/EQBBAvYDEHWsGO/cuoYvz3bPzAstws0W3Pv0PScHAZI6QRqZxElsneLXi71hsAJ+C0RAETDqAxEwRh1bHDGCQh2LQGIcZ1kJlwUUPek/8pMmTFJGNFFSa0NeeC24u/g28lvflVTyfiCXiP6eP6jyjOG2IEtr8qsFaaxzahNznGJqbIDPguRnVmGwQOOElCqkuGFdXngtuPPhKwCr/mLTqiZMKZsECPw5fphSrMR/WGBVLyZ5VLkhArCwg8kqXeNBRSCEgL7v0fc9Qgg5rjWgG4ookUQoX8V8HQuyDlQE2rZF13Xouq7ySQtM7z3icNdLJfQ9qWSPAz4LYszVTtopMwltQGB9A86lwHoLrLMVkiOdPF/RgqTViQcuC1RmQlIbzicXwKyhWVORdMBlQfZUBJIl1lMqKWb/cw2cR4G1FkSB2Ka1DcPmZZwiwxdzA1wW7GzfsOovqjyTSl9Fa1K27/3bN4fEZ8DVCS8K7k54kWiOXh0smqZ5Pp6YAiQ+jmNXuHw4Bep1gAfarmECAAAAAElFTkSuQmCC"
+      },
+      {
+        "id": "e01198ca39da",
+        "nome": "Radeon Settings: CPU Metrics Server",
+        "memoria": 0,
+        "processos": 1,
+        "protegido": "Cuida de uma peça do PC.",
+        "manter": false,
+        "icone": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAIdSURBVFhH7VWxihRBEH1zKhgsHggiBncGl5mY+RMiGE4qTO7JiXcryCGCYHRrZDKp0B/jB5gYaaAgJm7a9S6o6p7ucfe2PLhJ7h7M7nR1U/36veoa4AqXHc388OAEaPbHE9OAi60pNn/85OnKf6DZb+aHL/n23fti+XQ4fvMaW+Pg1LheDkIIWC6XAIDZbIa2bQEAjz7/xI+/EQBBAvYDEHWsGO/cuoYvz3bPzAstws0W3Pv0PScHAZI6QRqZxElsneLXi71hsAJ+C0RAETDqAxEwRh1bHDGCQh2LQGIcZ1kJlwUUPek/8pMmTFJGNFFSa0NeeC24u/g28lvflVTyfiCXiP6eP6jyjOG2IEtr8qsFaaxzahNznGJqbIDPguRnVmGwQOOElCqkuGFdXngtuPPhKwCr/mLTqiZMKZsECPw5fphSrMR/WGBVLyZ5VLkhArCwg8kqXeNBRSCEgL7v0fc9Qgg5rjWgG4ookUQoX8V8HQuyDlQE2rZF13Xouq7ySQtM7z3icNdLJfQ9qWSPAz4LYszVTtopMwltQGB9A86lwHoLrLMVkiOdPF/RgqTViQcuC1RmQlIbzicXwKyhWVORdMBlQfZUBJIl1lMqKWb/cw2cR4G1FkSB2Ka1DcPmZZwiwxdzA1wW7GzfsOovqjyTSl9Fa1K27/3bN4fEZ8DVCS8K7k54kWiOXh0smqZ5Pp6YAiQ+jmNXuHw4Bep1gAfarmECAAAAAElFTkSuQmCC"
+      },
+      {
+        "id": "54d752571c23",
+        "nome": "Radeon Settings: Desktop Overlay",
+        "memoria": 0,
+        "processos": 1,
+        "protegido": "Cuida de uma peça do PC.",
+        "manter": false,
+        "icone": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAIdSURBVFhH7VWxihRBEH1zKhgsHggiBncGl5mY+RMiGE4qTO7JiXcryCGCYHRrZDKp0B/jB5gYaaAgJm7a9S6o6p7ucfe2PLhJ7h7M7nR1U/36veoa4AqXHc388OAEaPbHE9OAi60pNn/85OnKf6DZb+aHL/n23fti+XQ4fvMaW+Pg1LheDkIIWC6XAIDZbIa2bQEAjz7/xI+/EQBBAvYDEHWsGO/cuoYvz3bPzAstws0W3Pv0PScHAZI6QRqZxElsneLXi71hsAJ+C0RAETDqAxEwRh1bHDGCQh2LQGIcZ1kJlwUUPek/8pMmTFJGNFFSa0NeeC24u/g28lvflVTyfiCXiP6eP6jyjOG2IEtr8qsFaaxzahNznGJqbIDPguRnVmGwQOOElCqkuGFdXngtuPPhKwCr/mLTqiZMKZsECPw5fphSrMR/WGBVLyZ5VLkhArCwg8kqXeNBRSCEgL7v0fc9Qgg5rjWgG4ookUQoX8V8HQuyDlQE2rZF13Xouq7ySQtM7z3icNdLJfQ9qWSPAz4LYszVTtopMwltQGB9A86lwHoLrLMVkiOdPF/RgqTViQcuC1RmQlIbzicXwKyhWVORdMBlQfZUBJIl1lMqKWb/cw2cR4G1FkSB2Ka1DcPmZZwiwxdzA1wW7GzfsOovqjyTSl9Fa1K27/3bN4fEZ8DVCS8K7k54kWiOXh0smqZ5Pp6YAiQ+jmNXuHw4Bep1gAfarmECAAAAAElFTkSuQmCC"
+      }
+    ],
+    "telas": 2,
+    "papel": true,
+    "servicos": [
+      "Envio de dados de uso para a Microsoft",
+      "Adivinhar o próximo programa (SysMain)",
+      "Índice da busca do Windows",
+      "Fila de impressão",
+      "LGHUBUpdaterService"
+    ],
+    "jogos": [
+      "valorant",
+      "fivem"
+    ],
+    "defender": false
+  },
+  "tempos": {
+    "hardware": 75,
+    "sistema": 97,
+    "exame": 1244,
+    "limpeza": 6914,
+    "inicio": 225,
+    "apps": 42,
+    "entrada": 4,
+    "desempenho": 1938,
+    "plano": 1359
+  },
+  "rede": {
+    "quando": "2026-12-25T04:32:56-03:00",
+    "placa": {
+      "nome": "Realtek",
+      "semFio": false,
+      "mbps": 1000
+    },
+    "roteador": {
+      "ms": 0.7379,
+      "oscila": 0.3,
+      "perdidos": 0,
+      "enviados": 25
+    },
+    "internet": {
+      "ms": 3.352,
+      "oscila": 0.78,
+      "perdidos": 0,
+      "enviados": 25
+    },
+    "desce": 715.0,
+    "sobe": 361.96,
+    "descendo": {
+      "ms": 12.6,
+      "oscila": 2.02,
+      "perdidos": 0,
+      "enviados": 30
+    },
+    "subindo": {
+      "ms": 2.38,
+      "oscila": 0.25,
+      "perdidos": 0,
+      "enviados": 39
+    },
+    "usadoMb": 983,
+    "dns": [
+      {
+        "valor": "0",
+        "nome": "Automático (seu roteador)",
+        "ms": 0.776,
+        "atual": true
+      },
+      {
+        "valor": "1",
+        "nome": "Cloudflare",
+        "ms": 4.46,
+        "atual": false
+      },
+      {
+        "valor": "2",
+        "nome": "Google",
+        "ms": 5.81,
+        "atual": false
+      },
+      {
+        "valor": "3",
+        "nome": "Quad9",
+        "ms": 5.09,
+        "atual": false
+      }
+    ]
+  }
+}
