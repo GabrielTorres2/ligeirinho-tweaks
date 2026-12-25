@@ -26,7 +26,12 @@ public partial class App : Application
             return;
         }
 
-        _unica = new Mutex(true, "Tempera.InstanciaUnica", out var primeira);
+#if DEBUG
+        const string nome = "Tempera.InstanciaUnica.Dev";   // não disputa com o app de quem está usando o PC
+#else
+        const string nome = "Tempera.InstanciaUnica";
+#endif
+        _unica = new Mutex(true, nome, out var primeira);
         if (!primeira) { MessageBox.Show("O Ligeirinho Tweaks já está aberto.", "Ligeirinho Tweaks"); Shutdown(); return; }
         new MainWindow().Show();
     }
@@ -47,12 +52,13 @@ public partial class App : Application
         using var s = new Sensores();
         s.Ler();
         Thread.Sleep(1500);   // uso e fan precisam de duas amostras
+        object LerPlaca() { try { return new { margem = Placa.Margem(), agora = Placa.Ler(), olhada = Placa.Olhar() }; } catch (Exception e) when (Motor.DoSistema(e)) { return e.Message; } }
         var tempos = new Dictionary<string, long>();
         T Medir<T>(string nome, Func<T> f) { var r = System.Diagnostics.Stopwatch.StartNew(); var v = f(); tempos[nome] = r.ElapsedMilliseconds; return v; }
         var tudo = new { hardware = Medir("hardware", Hardware.Detectar), sistema = Medir("sistema", EstadoWindows.Ler), leitura = s.Ler(),
             exame = Medir("exame", Exame.Fazer), limpeza = Medir("limpeza", Limpeza.Medir), inicio = Medir("inicio", Inicio.Ler), apps = Medir("apps", Apps.Instalados),
             entrada = Medir("entrada", Entrada.Ler), desempenho = Medir("desempenho", () => { var p = Programas.Ler(new(Preferencias.PastaPadrao)); return new { programas = p, ganhos = Ganhos.Avaliar(Ganhos.Colher(p)), fps = Fps.Historico(), valorant = Valorant.Ver() }; }),
-            plano = Medir("plano", () => Max.Ver(new(Preferencias.PastaPadrao))), tempos };
+            placa = Medir("placa", LerPlaca), plano = Medir("plano", () => Max.Ver(new(Preferencias.PastaPadrao))), tempos };
         File.WriteAllText(Path.Combine(Preferencias.PastaPadrao, "diagnostico.json"), JsonSerializer.Serialize(tudo, Tempera.MainWindow.Json));
         File.WriteAllText(Path.Combine(Preferencias.PastaPadrao, "sensores.txt"), s.Despejar());
     }

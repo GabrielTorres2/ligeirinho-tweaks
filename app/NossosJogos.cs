@@ -89,6 +89,13 @@ public static partial class Fivem
     /// <summary>O jogo roda como FiveM_b3258_GTAProcess; o número muda conforme o servidor.</summary>
     public static bool Aberto() { var l = Process.GetProcesses(); try { return l.Any(p => p.ProcessName.StartsWith("FiveM", StringComparison.OrdinalIgnoreCase)); } finally { foreach (var p in l) p.Dispose(); } }
 
+    /// <summary>O jogo de verdade, um para cada versão que os servidores já pediram.</summary>
+    public static string[] Executaveis()
+    {
+        var pasta = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), @"FiveM\FiveM.app\data\cache\subprocess");
+        return Directory.Exists(pasta) ? [.. Directory.EnumerateFiles(pasta, "FiveM_*GTAProcess.exe").Select(f => Path.GetFileName(f)).Order()] : [];
+    }
+
     static double Numero(string v) => double.TryParse(v, System.Globalization.CultureInfo.InvariantCulture, out var n) ? n : double.NaN;
     static Regex Marca(string marca) => new($@"(<{Regex.Escape(marca)} value="")([^""]*)("" ?/>)");
     internal static string? Valor(string xml, string marca) => Marca(marca).Match(xml) is { Success: true } m && Valido().IsMatch(m.Groups[2].Value) ? m.Groups[2].Value : null;

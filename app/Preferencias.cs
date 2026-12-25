@@ -19,10 +19,14 @@ public class Preferencias(string pasta)
     /// <summary>Muda a cada troca, para a interface não usar a imagem antiga do cache.</summary>
     public long? VersaoFundo => File.Exists(ArquivoFundo) ? File.GetLastWriteTimeUtc(ArquivoFundo).Ticks : null;
 
-    /// <summary>O app começa em simulação: só passa a alterar o PC depois que a pessoa escolhe, e a escolha fica guardada.</summary>
+    /// <summary>Só existe no desenvolvimento, para clicar em tudo sem mexer no PC. Na versão final, o que a pessoa clica vale.</summary>
     public bool Simulacao
     {
+#if DEBUG
         get => !File.Exists(Path.Combine(pasta, "valendo"));
+#else
+        get => false;
+#endif
         set { if (value) File.Delete(Path.Combine(pasta, "valendo")); else Disco.Gravar(Path.Combine(pasta, "valendo"), _ => { }); }
     }
 

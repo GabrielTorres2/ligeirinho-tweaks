@@ -10,7 +10,7 @@ public class MaxTestes : IDisposable
     readonly string _pasta = Directory.CreateTempSubdirectory("tempera-max").FullName;
     readonly List<string> _feito = [];
     readonly Dictionary<string, string> _pc = new() { ["transparencia"] = "1", ["gravacao"] = "1" };
-    bool _telas = true, _papel = true, _aberto, _telaTeima;
+    bool _telas = true, _papel = true, _aberto, _telaTeima, _semMesa, _mesa = true;
     readonly HashSet<string> _servicos = ["SysMain", "WSearch"];
 
     public void Dispose()
@@ -29,6 +29,7 @@ public class MaxTestes : IDisposable
             Papel = () => _papel, AcenderPapel = v => { _papel = v; return true; },
             Servicos = () => [.. _servicos], Parar = _servicos.Remove, Iniciar = s => { _servicos.Add(s); return true; },
             Fechar = c => { _feito.AddRange(c); return (c, [], 100); }, Aberto = _ => _aberto,
+            QuerSemMesa = () => _semMesa, FecharMesa = () => { Assert.Contains("\"Mesa\":true", File.ReadAllText(Path.Combine(_pasta, "max.json"))); _mesa = false; return true; }, AbrirMesa = () => _mesa = true,
         }), d);
     }
 
@@ -44,6 +45,18 @@ public class MaxTestes : IDisposable
         m.Olhar(t.AddSeconds(71));
         Assert.Equal((true, true, 2, "1", "1", (string?)null), (_telas, _papel, _servicos.Count, _pc["transparencia"], _pc["gravacao"], m.Estado.Fase));
         Assert.False(File.Exists(Path.Combine(_pasta, "max.json"))); Assert.DoesNotContain(d.Itens, i => i.Ativa);
+    }
+
+    [Fact] public void AreaDeTrabalhoSoFechaComOJogoNaTelaEVoltaLogo()
+    {
+        var (m, _) = Novo(); var t = DateTime.UtcNow; _semMesa = true;
+        m.Ligar("fivem", [], false); m.Olhar(t); Assert.True(_mesa);        // é ela que abre o jogo
+        _aberto = true; m.Olhar(t); Assert.False(_mesa);
+        _aberto = false; m.Olhar(t.AddSeconds(3)); Assert.True(_mesa && m.Ativo);   // volta antes da folga de 30 segundos
+        m.Olhar(t.AddSeconds(40)); Assert.False(m.Ativo);
+        // O app morre no meio do jogo: a próxima abertura devolve.
+        m.Ligar("fivem", [], false); _aberto = true; m.Olhar(t); Assert.False(_mesa);
+        Assert.Equal([], Novo().Item1.Recuperar()!); Assert.True(_mesa);
     }
 
     [Fact] public void SimulacaoNaoTocaEmNada()

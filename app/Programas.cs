@@ -219,7 +219,7 @@ public static unsafe partial class Programas
 
     public static (string?, int) JogoEmFoco() { GetWindowThreadProcessId(GetForegroundWindow(), out var id); return id != 0 && Caminho((int)id) is { } c && Jogos.EhJogo(c) ? (c, (int)id) : (null, 0); }
 
-    [StructLayout(LayoutKind.Sequential)] struct PROCESS_POWER_THROTTLING_STATE { public uint Version, ControlMask, StateMask; }
+    [StructLayout(LayoutKind.Sequential)] internal struct PROCESS_POWER_THROTTLING_STATE { public uint Version, ControlMask, StateMask; }
     delegate bool Visita(nint h, nint p);
     [DllImport("user32")] static extern bool EnumWindows(Visita v, nint p);
     // 14 = janela que existe mas o Windows não mostra, como a de um app da loja suspenso.
@@ -232,7 +232,7 @@ public static unsafe partial class Programas
     [LibraryImport("kernel32")] [return: MarshalAs(UnmanagedType.Bool)] private static partial bool CloseHandle(nint h);
     [LibraryImport("kernel32")] [return: MarshalAs(UnmanagedType.Bool)] private static partial bool QueryFullProcessImageNameW(nint h, uint o, char* nome, ref uint n);
     [LibraryImport("kernel32")] [return: MarshalAs(UnmanagedType.Bool)] private static partial bool K32GetProcessMemoryInfo(nint h, void* m, uint tam);
-    [LibraryImport("kernel32")] [return: MarshalAs(UnmanagedType.Bool)] private static partial bool SetProcessInformation(nint h, int classe, void* d, uint tam);
+    [LibraryImport("kernel32")] [return: MarshalAs(UnmanagedType.Bool)] internal static partial bool SetProcessInformation(nint h, int classe, void* d, uint tam);
     [LibraryImport("kernel32")] [return: MarshalAs(UnmanagedType.Bool)] private static partial bool SetPriorityClass(nint h, uint c);
     [LibraryImport("kernel32")] private static partial uint GetPriorityClass(nint h);
     [LibraryImport("ntdll")] private static partial int NtQueryInformationProcess(nint h, int classe, void* d, uint tam, nint n);

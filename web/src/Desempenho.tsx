@@ -3,13 +3,14 @@ import { useEffect, useRef, useState, type CSSProperties } from 'react'
 import { concluir, enviar, irPara, pedir, useApp } from './estado.ts'
 import { avaliarRede, compararFps, dnsMelhor, esperaMedia, planejar } from './regras.ts'
 import { BotaoFirme, Chave, Controle, Numero, Peca, useSimulacao, Voz } from './Telas.tsx'
+import { Testes, TestesLente } from './Testes.tsx'
 import { num, plural, quando, tam } from './texto.ts'
 import type { Area, Escolha, Ganho, Objetivo, Programa } from './tipos.ts'
 
 const ms = (v: number) => `${num(v, v < 10 ? 1 : 0)} ms`
 
 /** O botão único de uma tela: aplica só o que ainda não está no melhor valor. */
-function useObjetivo(objetivo: Objetivo) {
+export function useObjetivo(objetivo: Objetivo) {
   const ajustes = useApp(e => e.exame?.ajustes) ?? [], { itens, certos } = planejar(ajustes, [], objetivo, {})
   return { itens, certos, aplicar: () => pedir('otimizar', { perfil: objetivo, restauracao: false, ajustes: itens.map(i => i.id), limpeza: [] }, itens) }
 }
@@ -36,7 +37,7 @@ function Aberto({ p }: { p: Programa }) {
 
 const Abas = () => {
   const aba = useApp(e => e.abaJogo), ocupado = useApp(e => e.ocupado)
-  return <div className="abas"><div className="trilho">{([['geral', 'Este PC'], ['fivem', 'FiveM'], ['valorant', 'Valorant']] as const).map(([id, nome]) =>
+  return <div className="abas"><div className="trilho">{([['geral', 'Este PC'], ['fivem', 'FiveM'], ['valorant', 'Valorant'], ['testes', 'Testes']] as const).map(([id, nome]) =>
     <label key={id}><input type="radio" name="abaJogo" checked={aba === id} disabled={ocupado} onChange={() => { concluir(); useApp.setState({ abaJogo: id }) }} /><span>{nome}</span></label>)}</div><button className="principal max" onClick={() => irPara('max')}>Modo MAX</button></div>
 }
 
@@ -84,8 +85,8 @@ function ValorantLente() {
   )
 }
 
-export const Jogos = () => { const aba = useApp(e => e.abaJogo); return <><Abas />{aba === 'fivem' ? <Fivem /> : aba === 'valorant' ? <ValorantAba /> : <EstePc />}</> }
-export const JogosLente = () => { const aba = useApp(e => e.abaJogo); return aba === 'fivem' ? <FivemLente /> : aba === 'valorant' ? <ValorantLente /> : <EstePcLente /> }
+export const Jogos = () => { const aba = useApp(e => e.abaJogo); return <><Abas />{aba === 'fivem' ? <Fivem /> : aba === 'valorant' ? <ValorantAba /> : aba === 'testes' ? <Testes /> : <EstePc />}</> }
+export const JogosLente = () => { const aba = useApp(e => e.abaJogo); return aba === 'fivem' ? <FivemLente /> : aba === 'valorant' ? <ValorantLente /> : aba === 'testes' ? <TestesLente /> : <EstePcLente /> }
 
 function EstePc() {
   const ganhos = useApp(e => e.ganhos), programas = useApp(e => e.programas)
@@ -105,9 +106,16 @@ function EstePc() {
   )
 }
 
+export function Medindo() {
+  const fase = useApp(e => e.fase)
+  return <><h2>{fase?.fase === 'espera' ? 'Abra o jogo' : `Medindo ${fase?.nome}`}</h2><p>{fase?.fase === 'espera' ? 'A medição começa sozinha quando ele estiver na frente.' : 'Continue jogando por 30 segundos.'}</p>
+    <div className="pe"><button className="principal" onClick={() => enviar('medida.parar')}>Cancelar</button></div></>
+}
+
 function EstePcLente() {
   const jogo = useApp(e => e.jogo), fps = useApp(e => e.fps), fase = useApp(e => e.fase), admin = useApp(e => e.hardware?.admin), n = useApp(e => e.programas)?.filter(p => p.escolha !== 'nada').length ?? 0
   const [ultima] = fps, anterior = fps.slice(1).find(f => f.jogo === ultima?.jogo), medindo = fase?.medida === 'fps', compara = ultima && compararFps(ultima, anterior)
+  if (medindo) return <Voz><Medindo /></Voz>
   return (
     <Voz>
       <section className="modo dentro">
@@ -115,8 +123,7 @@ function EstePcLente() {
         <p>{jogo?.jogo ? <><b>{jogo.jogo}</b> aberto. {[jogo.fechados.length && plural(jogo.fechados.length, 'programa fechado', 'programas fechados'), jogo.freados.length && plural(jogo.freados.length, 'freado', 'freados')].filter(Boolean).join(' e ') || 'Nada para mexer'}{jogo.simulacao && ', só na simulação'}.</>
           : n ? `Quando um jogo abrir, cuida de ${plural(n, 'programa', 'programas')} e devolve tudo no fim.` : 'Na lista ao lado, escolha o que frear ou fechar quando um jogo abrir.'}</p>
       </section>
-      {medindo ? <><h2>{fase.fase === 'espera' ? 'Abra o jogo' : `Medindo ${fase.nome}`}</h2><p>{fase.fase === 'espera' ? 'A medição começa sozinha quando ele estiver na frente.' : 'Continue jogando por 30 segundos.'}</p></>
-        : ultima ? <><Numero valor={num(ultima.fps)!} un="FPS" /><p>em {ultima.jogo}, {quando(ultima.quando)}.</p>
+      {ultima ? <><Numero valor={num(ultima.fps)!} un="FPS" /><p>em {ultima.jogo}, {quando(ultima.quando)}.</p>
           <ul className="fatos">
             <li><span>Nos piores momentos</span><b>{num(ultima.baixo)} FPS</b></li>
             <li><span>Do comando à imagem</span><b>{ultima.resposta === null ? 'não disponível' : ms(ultima.resposta)}</b></li>
@@ -124,7 +131,7 @@ function EstePcLente() {
           {compara && <p>{compara}</p>}{ultima.compondo && <p>Este jogo passa pela área de trabalho do Windows. Use tela cheia para responder antes.</p>}
             {ultima.forca !== null && ultima.forca < 90 && <p><b>O processador foi segurado.</b> Ele só pôde usar até {ultima.forca}% da força. Costuma ser calor: limpe a poeira. Em notebook, deixe na tomada e em cima de algo firme.</p>}</>
           : <><h2>Meça antes e depois</h2><p>O app mede o FPS do seu jogo por 30 segundos. Meça, otimize e meça de novo na mesma cena.</p></>}
-      <div className="pe">{medindo ? <button className="principal" onClick={() => enviar('medida.parar')}>Cancelar</button> : <button className="principal" disabled={!admin} onClick={() => enviar('fps.medir')}>Medir FPS</button>}
+      <div className="pe"><button className="principal" disabled={!admin} onClick={() => enviar('fps.medir')}>Medir FPS</button>
         {(admin === false || !ultima) && <small>{admin === false ? 'Para medir FPS, abra o app como administrador.' : 'O medidor é da Intel e só escuta o Windows. Não entra no jogo.'}</small>}</div>
     </Voz>
   )

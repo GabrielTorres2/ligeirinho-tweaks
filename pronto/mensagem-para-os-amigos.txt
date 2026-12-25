@@ -4,7 +4,9 @@
    Se o navegador reclamar, escolhe "Manter".
 2. Abre o arquivo. Se aparecer uma tela azul do Windows, clica em "Mais informações" e depois em "Executar assim mesmo". Aparece porque o app é novo e não tem assinatura paga.
 3. Clica em "Sim".
-4. Clica em "Otimizar" e depois em "Aplicar de verdade".
+4. Clica em "Otimizar". Vale na hora, e a lista do que muda está na mesma tela.
 5. Se aparecer "Reiniciar agora", salva o que estiver aberto e clica.
+
+Tem placa NVIDIA? Na aba "Overclock" o app acha sozinho até onde ela aguenta. Fecha os jogos, salva tudo e deixa uns 5 minutos no "Forte". Até agora só foi testado de verdade numa RTX 4060. Se um jogo fechar sozinho depois, clica em "Voltar ao normal".
 
 Não gostou de alguma coisa? Aba "Desfazer", botão "Desfazer tudo". Só arquivo limpo e app removido não voltam.

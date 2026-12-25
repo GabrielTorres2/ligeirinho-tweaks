@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { contraste, destaqueVisivel, diagnosticar, luminancia, manchete, opacidadeMinima, planejar, avaliarRede, compararFps, dnsMelhor, esperaMedia } from './regras.ts'
+import { contraste, destaqueVisivel, diagnosticar, luminancia, manchete, opacidadeMinima, placar, planejar, avaliarRede, compararFps, dnsMelhor, esperaMedia } from './regras.ts'
 import { tam } from './texto.ts'
 import type { Leitura, Demora, MedidaFps, MedidaRede } from './tipos.ts'
 
@@ -32,7 +32,7 @@ test('texto escuro sobre vidro claro também garante AA, até sobre fundo preto'
 
 const ajuste = (id: string, valor: string, quer: string | null, impedimento: string | null = null) => ({
   id, area: '', nome: id, explica: '', risco: '', reinicia: false, impedimento, valor, rotulo: valor, opcoes: [{ valor: '1', rotulo: 'Ligado' }, { valor: '0', rotulo: 'Desligado' }],
-  perfis: { competitivo: quer, equilibrado: null, economia: null, resposta: null, internet: null, fivem: null },
+  perfis: { competitivo: quer, equilibrado: null, economia: null, resposta: null, internet: null, fivem: null, testes: null },
 })
 const medida = (id: string, bytes: number, marcada: boolean) => ({ id, nome: id, explica: '', marcada, aviso: null, bytes, arquivos: 1, nota: null })
 
@@ -73,6 +73,18 @@ test('variação pequena de FPS não vira ganho', () => {
   assert.match(compararFps(fps(102, 51), fps(100, 50))!, /^Igual/)
   assert.equal(compararFps(fps(110, 50), fps(100, 50)), '10% a mais de FPS que na medida anterior.')
   assert.equal(compararFps(fps(100, 40), fps(100, 50)), '20% a menos nos momentos mais pesados que na medida anterior.')
+})
+
+test('o placar só vê diferença quando as medidas não se misturam', () => {
+  const m = (f: number, b: number, testes: string[] | null, jogo = 'x'): MedidaFps => ({ ...fps(f, b), testes, jogo })
+  const sem = [m(100, 50, []), m(103, 52, []), m(98, 49, [])]
+  assert.equal(placar([]), null); assert.equal(placar([m(1, 1, null)]), null)   // medida antiga, de antes dos testes
+  const v = (...com: [number, number][]) => placar([...com.map(([f, b]) => m(f, b, ['B', 'A'])), ...sem, m(500, 500, [], 'outro jogo'), m(500, 500, null)])!
+  assert.deepEqual([v([110, 50]).base.n, v([110, 50]).grupos[0].veredito, v([110, 50]).grupos[0].nomes], [3, 'falta', ['A', 'B']])
+  assert.equal(v([110, 50], [112, 51], [102, 50]).grupos[0].veredito, 'igual')   // uma delas caiu no meio das outras
+  assert.equal(v([110, 50], [112, 51], [109, 50]).grupos[0].veredito, 'melhor'); assert.equal(v([110, 50], [112, 51], [109, 50]).grupos[0].d, 10)
+  assert.equal(v([100, 40], [101, 41], [99, 42]).grupos[0].veredito, 'pior')     // o FPS médio é igual, mas engasga mais
+  assert.equal(v([110, 40], [112, 41], [109, 42]).grupos[0].veredito, 'igual')   // ganhou de um lado e perdeu do outro
 })
 
 const d = (ms: number | null, oscila = 1, perdidos = 0): Demora => ({ ms, oscila, perdidos, enviados: 25 })

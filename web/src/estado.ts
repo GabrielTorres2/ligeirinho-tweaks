@@ -1,6 +1,6 @@
 import { create } from 'zustand'
 import type { Item } from './regras.ts'
-import type { AppExtra, AppInicio, Aparencia, Area, Diario, EstadoJogo, EstadoMax, Exame, Fase, Ganho, Hardware, ItemDoJogo, JogoMax, Leitura, Medida, MedidaFps, MedidaRede, Perfil, Periferico, PlanoMax, Programa, Resultado, Sistema } from './tipos.ts'
+import type { Achado, Andamento, AppExtra, AppInicio, Aparencia, Area, Diario, EstadoJogo, EstadoMax, Exame, Fase, Ganho, Hardware, ItemDoJogo, JogoMax, Leitura, Medida, MedidaFps, MedidaRede, Perfil, Periferico, Placa, PlanoMax, Programa, Resultado, Sistema } from './tipos.ts'
 
 interface Estado {
   conectado: boolean
@@ -8,13 +8,14 @@ interface Estado {
   exame: Exame | null; limpeza: Medida[] | null; inicio: AppInicio[] | null; apps: AppExtra[] | null; diario: Diario | null
   programas: Programa[] | null; ganhos: Ganho[] | null; jogo: EstadoJogo | null; fps: MedidaFps[]; rede: MedidaRede | null; fase: Fase | null; entrada: Periferico[] | null; mouse: { agora: number; maximo: number } | null; tela: number
   plano: PlanoMax | null; max: EstadoMax | null; valorant: ItemDoJogo[]
+  placa: Placa | null; andamento: Andamento | null; achado: Achado | null; nivel: 'forte' | 'insano'
   aparencia: Aparencia
   janela: { foco: boolean; minimizada: boolean; maximizada: boolean }
   erro: string | null
   area: Area
   // Escolhas da pessoa antes de apertar o botão
   perfil: Perfil; fora: Record<string, boolean>; limpar: Record<string, boolean>; restaurar: boolean; remover: Record<string, boolean>
-  aba: 'abrem' | 'escondidos' | 'vieram'; abaJogo: 'geral' | 'fivem' | 'valorant'; jogoMax: JogoMax | null; foco: string | null
+  aba: 'abrem' | 'escondidos' | 'vieram'; abaJogo: 'geral' | 'fivem' | 'valorant' | 'testes'; jogoMax: JogoMax | null; foco: string | null
   // Tarefa em andamento: o pedido fica guardado para poder repetir "de verdade" depois da simulação
   pedido: { id: Id; p?: object; itens: Item[] } | null
   ocupado: boolean
@@ -27,6 +28,7 @@ export const PADRAO: Aparencia = { intensidade: 70, desfoque: 6, transparencia: 
 export const useApp = create<Estado>(() => ({
   conectado: false, hardware: null, sistema: null, leitura: null, historico: [], exame: null, limpeza: null, inicio: null, apps: null, diario: null,
   programas: null, ganhos: null, jogo: null, fps: [], rede: null, fase: null, entrada: null, mouse: null, tela: 0, plano: null, max: null, valorant: [],
+  placa: null, andamento: null, achado: null, nivel: 'forte',
   aparencia: PADRAO, janela: { foco: true, minimizada: false, maximizada: false }, erro: null, area: 'inicio',
   perfil: 'equilibrado', fora: {}, limpar: {}, restaurar: true, remover: {}, aba: 'abrem', abaJogo: 'geral', jogoMax: null, foco: null, pedido: null, ocupado: false, passos: {}, retorno: null,
 }))
@@ -43,7 +45,7 @@ export function irPara(area: Area) {
 // ---- Ponte com o Windows. Só IDs da lista fixa; o outro lado recusa qualquer outra coisa. ----
 type Id = 'app.pronto' | 'janela.minimizar' | 'janela.maximizar' | 'janela.fechar' | 'aparencia.salvar' | 'aparencia.escolherFundo' | 'aparencia.removerFundo' | 'link.abrir'
   | 'exame.fazer' | 'otimizar' | 'ajuste.mudar' | 'limpeza.executar' | 'inicio.ler' | 'inicio.mudar' | 'apps.ler' | 'apps.remover' | 'tempo.desfazer' | 'tempo.desfazerTudo' | 'modo.simulacao'
-  | 'desempenho.ler' | 'programa.fechar' | 'jogo.escolher' | 'jogo.automatico' | 'fps.medir' | 'rede.medir' | 'medida.parar' | 'mouse.medir' | 'tela.confirmar' | 'max.ver' | 'max.manter' | 'max.ligar' | 'max.desligar' | 'pc.reiniciar'
+  | 'desempenho.ler' | 'programa.fechar' | 'jogo.escolher' | 'jogo.automatico' | 'fps.medir' | 'rede.medir' | 'medida.parar' | 'mouse.medir' | 'tela.confirmar' | 'max.ver' | 'max.manter' | 'max.ligar' | 'max.desligar' | 'pc.reiniciar' | 'tempo.desfazerTestes' | 'memoria.esvaziar' | 'servicos.parar' | 'placa.buscar' | 'pc.bios'
 interface WebView { postMessage(m: string): void; addEventListener(t: 'message', f: (e: MessageEvent) => void): void }
 const webview = (window as unknown as { chrome?: { webview?: WebView } }).chrome?.webview
 
@@ -69,6 +71,8 @@ function receber({ tipo, dados }: { tipo: string; dados: any }) {
   else if (tipo === 'passo') por(s => ({ passos: { ...s.passos, [dados.id]: dados.resultado } }))
   else if (tipo === 'resultado') por({ retorno: dados, ocupado: false })
   else if (tipo === 'erro') { por({ erro: dados, ocupado: false }); clearTimeout(sumir); sumir = window.setTimeout(() => por({ erro: null }), 8000) }
+  // A ordem fica a da primeira leitura: a linha não pode fugir de baixo do ponteiro quando muda de lado.
+  else if (tipo === 'inicio') por(s => { const pos = new Map(s.inicio?.map((p, i) => [p.id, i])); return { inicio: [...dados as AppInicio[]].sort((a, b) => (pos.get(a.id) ?? 1e3) - (pos.get(b.id) ?? 1e3)) } })
   else if (tipo === 'desempenho') por(dados)
   else if (tipo === 'fps') { por({ fps: dados.itens }); if (dados.erro) receber({ tipo: 'erro', dados: dados.erro }) }
   else if (tipo === 'max') por(s => ({
@@ -79,7 +83,7 @@ function receber({ tipo, dados }: { tipo: string; dados: any }) {
   else if (tipo === 'exame') por(s => ({ exame: dados, ...(!s.exame && dados.fraco.length && s.perfil === 'equilibrado' && { perfil: 'competitivo' as const }) }))   // PC apertado já começa no perfil mais forte
   else if (tipo === 'fase') por({ fase: dados.fase ? dados : null })
   else if (tipo === 'tela') por({ tela: dados.espera })
-  else if (['jogo', 'plano', 'rede', 'entrada', 'mouse', 'hardware', 'sistema', 'aparencia', 'janela', 'limpeza', 'inicio', 'apps', 'diario'].includes(tipo)) por({ [tipo]: dados })
+  else if (['jogo', 'plano', 'rede', 'entrada', 'mouse', 'hardware', 'sistema', 'aparencia', 'janela', 'limpeza', 'apps', 'diario', 'placa', 'andamento', 'achado'].includes(tipo)) por({ [tipo]: dados })
 }
 
 let salvar = 0
@@ -97,7 +101,7 @@ export async function conectar() {
   } else if (import.meta.env.DEV) {
     // Só no servidor de desenvolvimento: uma captura real do `--diagnostico`. Não entra no aplicativo.
     const c = (await import('../dev/captura.json')).default as any
-    por({ conectado: true, hardware: c.hardware, sistema: c.sistema, exame: c.exame, limpeza: c.limpeza, inicio: c.inicio, apps: c.apps, diario: { simulacao: true, ilegivel: false, itens: [] }, ...c.desempenho, plano: c.plano, entrada: c.entrada, rede: c.rede, jogo: { automatico: false, jogo: null, freados: [], fechados: [], memoria: 0, simulacao: true } })
+    por({ conectado: true, hardware: c.hardware, sistema: c.sistema, exame: c.exame, limpeza: c.limpeza, inicio: c.inicio, apps: c.apps, diario: { simulacao: true, ilegivel: false, testes: [], itens: [] }, ...c.desempenho, plano: c.plano, placa: { impedimento: null, ativo: null, numero: null }, entrada: c.entrada, rede: c.rede, jogo: { automatico: false, jogo: null, freados: [], fechados: [], memoria: 0, simulacao: true } })
     receber({ tipo: 'leitura', dados: c.leitura })
     ;(window as any).app = useApp
   }

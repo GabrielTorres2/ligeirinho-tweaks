@@ -12,6 +12,8 @@ public record MedidaFps(DateTimeOffset Quando, string Jogo, double Fps, double B
 {
     /// <summary>Quanto da força o Windows deixou o processador usar durante a medida (o melhor momento, em %). Abaixo de 90 é calor, energia ou ajuste segurando. Nulo: não informado.</summary>
     public int? Forca { get; init; }
+    /// <summary>Os testes que valiam na hora. Nulo: não dava para saber, então a medida não entra na comparação.</summary>
+    public string[]? Testes { get; init; }
 }
 
 /// <summary>Mede com o PresentMon, da Intel: ele escuta os eventos do próprio Windows e não entra no jogo.</summary>
@@ -95,5 +97,5 @@ public static class Fps
         try { return JsonSerializer.Deserialize<MedidaFps[]>(File.ReadAllText(Arquivo)) ?? []; }
         catch (Exception e) when (e is IOException or JsonException or UnauthorizedAccessException) { return []; }
     }
-    public static void Guardar(MedidaFps m) => Disco.Gravar(Arquivo, f => JsonSerializer.Serialize(f, (MedidaFps[])[m, .. Historico().Take(19)]));
+    public static void Guardar(MedidaFps m) => Disco.Gravar(Arquivo, f => JsonSerializer.Serialize(f, (MedidaFps[])[m, .. Historico().Take(59)]));
 }

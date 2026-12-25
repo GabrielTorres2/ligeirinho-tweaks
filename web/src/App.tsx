@@ -3,10 +3,10 @@ import { enviar, irPara, useApp } from './estado.ts'
 import { Icone } from './Icone.tsx'
 import logo from './ligeirinho.svg'
 import { LIMITES, contraste, destaqueVisivel, luminancia, opacidadeMinima } from './regras.ts'
-import { Chave, TELAS } from './Telas.tsx'
+import { TELAS } from './Telas.tsx'
 import type { Area } from './tipos.ts'
 
-const AREAS: [Area, string][] = [['inicio', 'Início'], ['jogos', 'Jogos'], ['resposta', 'Resposta'], ['internet', 'Internet'], ['limpeza', 'Limpeza'], ['programas', 'Programas'], ['ajustes', 'Ajustes'], ['monitor', 'Monitor'], ['tempo', 'Desfazer']]
+const AREAS: [Area, string][] = [['inicio', 'Início'], ['jogos', 'Jogos'], ['overclock', 'Overclock'], ['resposta', 'Resposta'], ['internet', 'Internet'], ['limpeza', 'Limpeza'], ['programas', 'Programas'], ['ajustes', 'Ajustes'], ['monitor', 'Monitor'], ['tempo', 'Desfazer']]
 const VIDRO = '#1b1c1e', TEXTO = '#b6b9bd', LUZES = 0.5   // LUZES: ponto mais claro das luzes padrão
 
 /** Ponto mais claro da imagem de fundo, para o vidro escurecer só o necessário. */
@@ -64,7 +64,7 @@ function TelaNova() {
 
 export default function App() {
   const a = useApp(e => e.aparencia), area = useApp(e => e.area), erro = useApp(e => e.erro), conectado = useApp(e => e.conectado), ocupado = useApp(e => e.ocupado)
-  const simulacao = useApp(e => e.diario?.simulacao ?? true), foco = useApp(e => e.janela.foco), calor = useCalor(), apertado = useApp(e => !!e.exame?.fraco.length)
+  const foco = useApp(e => e.janela.foco), calor = useCalor(), apertado = useApp(e => !!e.exame?.fraco.length)
   const leve = a.cena === 'leve' || apertado   // em PC apertado, o app não gasta a placa de vídeo com enfeite
   const url = a.fundo ? `/fundo.jpg?v=${a.fundo}` : null, brilho = 0.3 + a.intensidade / 100
   const claro = Math.min(1, usePontoClaro(url) * brilho), ref = useLuz(leve)
@@ -81,7 +81,6 @@ export default function App() {
       <div className="fundo" data-luzes={!url} style={{ backgroundImage: url ? `url(${url})` : undefined, filter: url ? `blur(${a.desfoque}px) brightness(${brilho})` : `brightness(${brilho})` }}>{!url && <><i /><i /><i /><i /></>}</div>
       <header className="topo vidro">
         <span className="marca"><img src={logo} alt="" /><span>Ligeirinho <small>Tweaks</small></span></span>
-        <Chave ligado={simulacao} aoMudar={v => enviar('modo.simulacao', { ligado: v })} travado={ocupado} nome="Simulação" />
         <div className="janela">
           <button aria-label="Aparência" title="Aparência" aria-current={area === 'aparencia' ? 'page' : undefined} disabled={ocupado} onClick={() => irPara('aparencia')}><Icone nome="aparencia" /></button>
           <button aria-label="Minimizar" onClick={() => enviar('janela.minimizar')}><Icone nome="minimizar" /></button>

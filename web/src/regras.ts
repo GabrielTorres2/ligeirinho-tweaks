@@ -98,6 +98,31 @@ export function compararFps(agora: MedidaFps, antes: MedidaFps | undefined): str
   return `${[parte(d, 'de FPS'), parte(b, 'nos momentos mais pesados')].filter(Boolean).join(' e ')} que na medida anterior.`
 }
 
+/** Quantas medidas de cada lado antes de dar um veredito. */
+export const REPETIR = 3
+export interface Grupo { nomes: string[]; n: number; fps: number; baixo: number; d: number; b: number; veredito: 'melhor' | 'pior' | 'igual' | 'falta' }
+const meio = (l: number[]) => { const o = [...l].sort((a, b) => a - b), m = o.length >> 1; return !o.length ? 0 : o.length % 2 ? o[m] : (o[m - 1] + o[m]) / 2 }
+
+/**
+ * Compara cada combinação de testes com as medidas sem nenhum, no jogo medido por último.
+ * Só chama de diferença quando TODAS as medidas de um lado ficam acima de TODAS do outro: com 3 e 3, o acaso faz isso para um dos lados uma vez em dez.
+ */
+export function placar(fps: MedidaFps[]): { jogo: string; base: { n: number; fps: number; baixo: number }; grupos: Grupo[] } | null {
+  const l = fps.filter(f => f.testes), jogo = l[0]?.jogo
+  if (!jogo) return null
+  const porTeste = new Map<string, MedidaFps[]>()
+  for (const f of l) if (f.jogo === jogo) { const k = JSON.stringify([...f.testes!].sort()); porTeste.set(k, [...(porTeste.get(k) ?? []), f]) }
+  const sem = porTeste.get('[]') ?? [], de = (x: MedidaFps[]) => ({ n: x.length, fps: meio(x.map(f => f.fps)), baixo: meio(x.map(f => f.baixo)) }), base = de(sem)
+  const lado = (com: number[], semEle: number[]) => (Math.min(...com) > Math.max(...semEle) ? 1 : Math.max(...com) < Math.min(...semEle) ? -1 : 0)
+  return {
+    jogo, base,
+    grupos: [...porTeste].filter(([k]) => k !== '[]').map(([k, x]) => {
+      const g = de(x), soma = lado(x.map(f => f.fps), sem.map(f => f.fps)) + lado(x.map(f => f.baixo), sem.map(f => f.baixo)), pct = (a: number, b: number) => Math.round((a / b - 1) * 100) || 0
+      return { nomes: JSON.parse(k), ...g, d: base.n ? pct(g.fps, base.fps) : 0, b: base.n ? pct(g.baixo, base.baixo) : 0, veredito: g.n < REPETIR || base.n < REPETIR ? 'falta' : soma > 0 ? 'melhor' : soma < 0 ? 'pior' : 'igual' }
+    }),
+  }
+}
+
 export function avaliarRede(m: MedidaRede): Diagnostico {
   const casa = m.roteador.ms ?? 0, perda = m.internet.enviados ? m.internet.perdidos / m.internet.enviados : 0
   const cheia = Math.max(m.descendo.ms ?? 0, m.subindo.ms ?? 0) - (m.internet.ms ?? 0), fio = m.placa?.semFio ? 'Chegue mais perto do roteador ou use um cabo.' : 'Troque o cabo ou a porta do roteador.'

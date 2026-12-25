@@ -81,13 +81,15 @@ public class Motor(Diario diario, Func<string, Ajuste?> achar)
             if (diario.Itens.FirstOrDefault(m => m.Id == id && m.Ativa) is not { Antes: { } antes } m) return new($"{id}", "Mudança", "falhou", null, null, "Essa mudança já foi desfeita.");
             if (achar(m.Alvo) is not { } a || !a.ValorSeguro(antes)) return new(m.Alvo, m.Nome, "falhou", null, null, "O valor guardado não serve mais neste Windows.");
             if (Tentar(a, antes) is { } erro) return new(m.Alvo, m.Nome, "falhou", m.DepoisRotulo, m.AntesRotulo, erro);
-            diario.Anotar(m with { Situacao = Situacao.Desfeito });
+            diario.Anotar(m with { Quando = DateTimeOffset.Now, Situacao = Situacao.Desfeito });
             return new(m.Alvo, m.Nome, "feito", m.DepoisRotulo, m.AntesRotulo, "Voltou ao valor original.", m.Reinicia);
         }
     }
 
     /// <summary>Da mais nova para a mais velha. Uma falha não impede as outras.</summary>
     public Resultado[] DesfazerTudo() => [.. diario.Itens.Where(m => m.Ativa).Reverse().Select(m => Desfazer(m.Id))];
+
+    public Resultado[] DesfazerTestes() => [.. diario.Itens.Where(m => m.Ativa && m.Alvo.StartsWith(Laboratorio.Marca)).Reverse().Select(m => Desfazer(m.Id))];
 
     static string? Tentar(Ajuste a, string valor)
     {

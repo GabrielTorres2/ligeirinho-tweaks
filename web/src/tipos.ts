@@ -22,7 +22,7 @@ export interface Sistema {
 }
 export type Perfil = 'competitivo' | 'equilibrado' | 'economia'
 /** Além dos perfis da tela inicial, os botões das telas Resposta e Internet. */
-export type Objetivo = Perfil | 'resposta' | 'internet' | 'fivem'
+export type Objetivo = Perfil | 'resposta' | 'internet' | 'fivem' | 'testes'
 export interface Ajuste {
   id: string; area: string; nome: string; explica: string; risco: string; reinicia: boolean; impedimento: string | null
   valor: string | null; rotulo: string | null; opcoes: { valor: string; rotulo: string }[]; perfis: Record<Objetivo, string | null>
@@ -35,7 +35,8 @@ export interface Mudanca {
   id: number; nome: string; quando: string; antesRotulo: string; depoisRotulo: string
   situacao: 'pendente' | 'aplicado' | 'falhou' | 'desfeito' | 'permanente'; ativa: boolean; reinicia: boolean
 }
-export interface Diario { simulacao: boolean; ilegivel: boolean; itens: Mudanca[] }
+/** `testes`: os que estão valendo agora, ou nulo se falta reiniciar. */
+export interface Diario { simulacao: boolean; ilegivel: boolean; testes: string[] | null; itens: Mudanca[] }
 export interface Resultado { id: string; nome: string; estado: 'feito' | 'igual' | 'simulado' | 'incompativel' | 'falhou'; antes: string | null; depois: string | null; mensagem: string | null; reinicia: boolean; bytes: number }
 export interface Aparencia {
   intensidade: number; desfoque: number; transparencia: number; destaque: string
@@ -45,7 +46,7 @@ export type Escolha = 'nada' | 'frear' | 'fechar'
 export interface Programa { id: string; nome: string; memoria: number; reservada: number; cpu: number; processos: number; protegido: string | null; escolha: Escolha; icone: string | null }
 export interface Ganho { id: string; tamanho: 'grande' | 'medio' | 'pequeno'; titulo: string; texto: string; link: string | null; tela: Area | null }
 export interface EstadoJogo { automatico: boolean; jogo: string | null; freados: string[]; fechados: string[]; memoria: number; simulacao: boolean }
-export interface MedidaFps { quando: string; jogo: string; fps: number; baixo: number; resposta: number | null; placa: number | null; compondo: boolean; quadros: number; forca: number | null }
+export interface MedidaFps { quando: string; jogo: string; fps: number; baixo: number; resposta: number | null; placa: number | null; compondo: boolean; quadros: number; forca: number | null; testes?: string[] | null }
 export interface Demora { ms: number | null; oscila: number | null; perdidos: number; enviados: number }
 export interface MedidaRede {
   quando: string; placa: { nome: string; semFio: boolean; mbps: number } | null; roteador: Demora; internet: Demora
@@ -58,4 +59,8 @@ export type JogoMax = 'valorant' | 'fivem' | 'outro'
 export interface PlanoMax { programas: ItemMax[]; telas: number; papel: boolean; servicos: string[]; jogos: JogoMax[]; defender: boolean | null }
 export interface EstadoMax { fase: 'espera' | 'jogando' | null; jogo: JogoMax | null; fechados: number; memoria: number; telas: number; servicos: number; ajustes: number; ficaram: string[] }
 export interface ItemDoJogo { nome: string; agora: string; ideal: string; certo: boolean; onde: string }
-export type Area = 'inicio' | 'max' | 'jogos' | 'resposta' | 'internet' | 'limpeza' | 'programas' | 'ajustes' | 'monitor' | 'tempo' | 'aparencia'
+/** `ativo`: o overclock que está ligado, em palavras; `numero`: a linha dele em Desfazer. */
+export interface Placa { impedimento: string | null; ativo: string | null; numero: number | null }
+export interface Andamento { texto: string; parte: number; temp: number; nucleo: number; memoria: number }
+export interface Achado { nucleoDe: number; nucleoPara: number; memoriaDe: number; memoriaPara: number; temp: number; ganhoNucleo: number | null; ganhoMemoria: number | null }
+export type Area = 'inicio' | 'max' | 'jogos' | 'overclock' | 'resposta' | 'internet' | 'limpeza' | 'programas' | 'ajustes' | 'monitor' | 'tempo' | 'aparencia'

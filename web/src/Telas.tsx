@@ -6,12 +6,16 @@ import { diagnosticar, manchete, planejar, type Item } from './regras.ts'
 import { com, nomeCurto, num, plural, quando, tam, tamanho, temp } from './texto.ts'
 import { Internet, InternetLente, Jogos, JogosLente, Resposta, RespostaLente } from './Desempenho.tsx'
 import { Max, MaxLente } from './Max.tsx'
+import { Overclock, OverclockLente } from './Overclock.tsx'
 import type { Ajuste, Area, Mudanca, Perfil, Resultado } from './tipos.ts'
 
 // ---------- peças pequenas ----------
-export const Chave = ({ ligado, aoMudar, nome, travado, oculto }: { ligado: boolean; aoMudar: (v: boolean) => void; nome: string; travado?: boolean; oculto?: boolean }) => (
-  <label className="chave" data-travado={travado}><input type="checkbox" role="switch" checked={ligado} disabled={travado} aria-label={nome} onChange={e => aoMudar(e.target.checked)} /><i aria-hidden />{!oculto && <span aria-hidden>{nome}</span>}</label>
-)
+export const Chave = ({ ligado, aoMudar, nome, travado, oculto }: { ligado: boolean; aoMudar: (v: boolean) => void; nome: string; travado?: boolean; oculto?: boolean }) => {
+  // Vai para o lado novo no clique, sem esperar o Windows. No fim da tarefa, volta a valer o que o app leu.
+  const [indo, setIndo] = useState<boolean | null>(null)
+  useEffect(() => { if (!travado) setIndo(null) }, [travado, ligado])
+  return <label className="chave" data-travado={travado}><input type="checkbox" role="switch" checked={indo ?? ligado} disabled={travado} aria-label={nome} onChange={e => { setIndo(e.target.checked); aoMudar(e.target.checked) }} /><i aria-hidden />{!oculto && <span aria-hidden>{nome}</span>}</label>
+}
 
 export const Numero = ({ valor, un }: { valor: string; un?: string }) => <p className="numero">{valor}{un && <small>{un}</small>}</p>
 
@@ -272,7 +276,8 @@ function ProgramasLente() {
   if (aba === 'escondidos') return (
     <Voz><Numero valor={`${ligados}`} /><p>{ligados === 1 ? 'roda escondido' : 'rodam escondidos'} desde que o PC liga.</p>
       <p>Desligar para o programa agora e não deixa mais ele abrir com o Windows. Se algo precisar dele, o Windows ainda consegue abrir.</p>
-      <div className="pe"><small>Vídeo, som, anti-cheat e antivírus não aparecem aqui: sem eles o PC ou o jogo para de funcionar.</small></div></Voz>
+      <div className="pe"><BotaoFirme firme={!simulacao} armado="Parar todos mesmo?" travado={!ligados} aoConfirmar={() => pedir('servicos.parar')}>Parar todos</BotaoFirme>
+        <small>A fila de impressão fica de fora. Vídeo, som, anti-cheat e antivírus nem aparecem: sem eles o PC ou o jogo para de funcionar.</small></div></Voz>
   )
   if (aba === 'abrem') return (
     <Voz><Numero valor={`${ligados}`} /><p>{ligados === 1 ? 'programa abre sozinho' : 'programas abrem sozinhos'}.</p>
@@ -287,13 +292,16 @@ function ProgramasLente() {
 }
 
 // ---------- Ajustes ----------
+/** Proteções do Windows: o valor ligado e o desligado. */
+const DEFESAS: Record<string, [string, string] | undefined> = { 'memoria-protegida': ['1', '0'], 't-spectre': ['ausente', '3,3'] }
 export function Controle({ a, travado }: { a: Ajuste; travado: boolean }) {
   const [v, setV] = useState(a.valor ?? ''), i = a.opcoes.findIndex(o => o.valor === v)
   useEffect(() => setV(a.valor ?? ''), [a.valor, travado])
   const mudar = (valor: string) => { if (valor !== a.valor) pedir('ajuste.mudar', { id: a.id, valor }) }
   if (a.impedimento) return <span className="troca">Não se aplica</span>
   // Mexe na segurança do Windows: sempre dois cliques, mesmo em simulação.
-  if (a.id === 'memoria-protegida') return a.valor === '1' ? <BotaoFirme classe="secundario" firme armado="Desligar mesmo?" travado={travado} aoConfirmar={() => mudar('0')}>Desligar</BotaoFirme> : <button className="secundario" disabled={travado} onClick={() => mudar('1')}>Ligar de novo</button>
+  const defesa = DEFESAS[a.id]
+  if (defesa) return a.valor === defesa[0] ? <BotaoFirme classe="secundario" firme armado="Desligar mesmo?" travado={travado} aoConfirmar={() => mudar(defesa[1])}>Desligar</BotaoFirme> : <button className="secundario" disabled={travado} onClick={() => mudar(defesa[0])}>Ligar de novo</button>
   if (a.opcoes.length === 1) return i === 0 ? <span className="troca">{a.rotulo}</span> : <button className="secundario" disabled={travado} onClick={() => mudar(a.opcoes[0].valor)}>Consertar</button>
   if (a.opcoes.length === 2 && i >= 0) return <Chave oculto ligado={i === 0} travado={travado} nome={a.nome} aoMudar={l => mudar(a.opcoes[l ? 0 : 1].valor)} />
   if (a.opcoes.length > 6 && a.id !== 'fivem-imagem') return <span className="regua"><output>{a.opcoes[i]?.rotulo ?? a.rotulo}</output>
@@ -302,7 +310,7 @@ export function Controle({ a, travado }: { a: Ajuste; travado: boolean }) {
   return <select aria-label={a.nome} value={v} disabled={travado} onChange={e => { setV(e.target.value); mudar(e.target.value) }}>{i < 0 && <option value={v}>{a.rotulo}</option>}{a.opcoes.map(o => <option key={o.valor} value={o.valor}>{o.rotulo}</option>)}</select>
 }
 function Ajustes() {
-  const ajustes = (useApp(e => e.exame?.ajustes) ?? []).filter(a => a.area !== 'FiveM'), ocupado = useApp(e => e.ocupado)   // os do FiveM ficam em Jogos
+  const ajustes = (useApp(e => e.exame?.ajustes) ?? []).filter(a => a.area !== 'FiveM' && a.area !== 'Em teste'), ocupado = useApp(e => e.ocupado)   // esses ficam em Jogos
   const foco = (a: Ajuste | null) => () => useApp.setState({ foco: a?.id ?? null })
   return (
     <>
@@ -374,7 +382,7 @@ function TempoLente() {
   const n = useApp(e => e.diario?.itens.filter(m => m.ativa).length ?? 0)
   return (
     <Voz><Numero valor={`${n}`} /><p>{n === 1 ? 'mudança ativa.' : 'mudanças ativas.'}</p><p>Desfazer devolve cada ajuste ao que era antes do app, mesmo que você tenha mudado mais de uma vez.</p>
-      <div className="pe"><button className="principal" disabled={!n} onClick={() => pedir('tempo.desfazerTudo')}>Desfazer tudo</button><small>Funciona mesmo com a simulação ligada. Limpeza e apps removidos não voltam.</small></div></Voz>
+      <div className="pe"><button className="principal" disabled={!n} onClick={() => pedir('tempo.desfazerTudo')}>Desfazer tudo</button><small>Limpeza e apps removidos não voltam.</small></div></Voz>
   )
 }
 
@@ -410,6 +418,6 @@ function AparenciaLente() {
 
 const duas = (Laje: () => ReactNode, Lente: () => ReactNode) => () => <Duas conteudo={<Laje />}><Lente /></Duas>
 export const TELAS: Record<Area, () => ReactNode> = {
-  inicio: Inicio, max: duas(Max, MaxLente), jogos: duas(Jogos, JogosLente), resposta: duas(Resposta, RespostaLente), internet: duas(Internet, InternetLente), limpeza: duas(Limpeza, LimpezaLente), programas: duas(Programas, ProgramasLente), ajustes: duas(Ajustes, AjustesLente),
+  inicio: Inicio, max: duas(Max, MaxLente), jogos: duas(Jogos, JogosLente), overclock: duas(Overclock, OverclockLente), resposta: duas(Resposta, RespostaLente), internet: duas(Internet, InternetLente), limpeza: duas(Limpeza, LimpezaLente), programas: duas(Programas, ProgramasLente), ajustes: duas(Ajustes, AjustesLente),
   monitor: duas(Monitor, MonitorLente), tempo: duas(Tempo, TempoLente), aparencia: duas(Aparencia, AparenciaLente),
 }

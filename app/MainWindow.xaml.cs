@@ -27,6 +27,7 @@ public partial class MainWindow : Window
     readonly EscolhasDeJogo _escolhas = new(Preferencias.PastaPadrao);
     readonly ModoJogo _jogo;
     readonly Max _max;
+    readonly Overclock _oc;
     CancellationTokenSource? _medida;   // teste de internet ou de FPS em andamento, um por vez
     RitmoDoMouse? _mouse;
     DispatcherTimer? _telaNova;
@@ -44,7 +45,8 @@ public partial class MainWindow : Window
             (MinWidth, MinHeight, Width, Height) = (Math.Min(MinWidth, cabe.Width), Math.Min(MinHeight, cabe.Height), cabe.Width, cabe.Height);
             Loaded += (_, _) => WindowState = WindowState.Maximized;
         }
-        _motor = new(_diario, id => Catalogo.Achar(id) ?? Inicio.Achar(id));
+        _motor = new(_diario, id => Catalogo.Achar(id) ?? Inicio.Achar(id) ?? Overclock.Achar(id));
+        _oc = new(_motor, _diario, Preferencias.PastaPadrao);
         _jogo = new(_escolhas, () => _pref.Simulacao, e => Dispatcher.BeginInvoke(() => Enviar("jogo", e)), c => Abrir(c));
         _max = new(_motor, _diario, Preferencias.PastaPadrao, e => Dispatcher.BeginInvoke(() => MaxMudou(e)));
         Loaded += async (_, _) => await Iniciar();
@@ -59,7 +61,8 @@ public partial class MainWindow : Window
             if (Web.CoreWebView2 is { } w) w.MemoryUsageTargetLevel = WindowState == WindowState.Minimized ? CoreWebView2MemoryUsageTargetLevel.Low : CoreWebView2MemoryUsageTargetLevel.Normal;
             AvisarJanela();
         };
-        Closed += (_, _) => { _fim.Cancel(); _visivel.Set(); _mouse?.Dispose(); lock (_jogo) _jogo.Terminar(); if (_max.Ativo) _max.Desligar(); };
+        Closed += (_, _) => { _fim.Cancel(); _visivel.Set(); _mouse?.Dispose(); _oc.Abortar(); lock (_jogo) _jogo.Terminar(); if (_max.Ativo) _max.Desligar(); };
+        AppDomain.CurrentDomain.UnhandledException += (_, _) => { _oc.Abortar(); if (_max.Ativo) _max.Desligar(); };   // o app caiu no meio do jogo: a pessoa não fica sem área de trabalho
         _ = VigiarJogo();
     }
 
@@ -189,7 +192,8 @@ public partial class MainWindow : Window
                     Enviar("jogo", _jogo.Estado);
                     Enviar("max", _max.Estado);
                     if (await Task.Run(_max.Recuperar) is { } falta) Enviar("erro", falta.Length == 0 ? "O Modo MAX tinha parado no meio. Já devolvi tudo como estava." : $"Do último Modo MAX, faltou voltar: {string.Join(", ", falta)}.");
-                    await Task.WhenAll(Mandar("hardware", Hardware.Detectar), Mandar("sistema", EstadoWindows.Ler), Mandar("inicio", LerInicio), Examinar(), Mandar("entrada", Entrada.Ler), LerDesempenho());
+                    if (await Task.Run(_oc.Retomar) is { } avisoOc) { Enviar("erro", avisoOc); EnviarDiario(); }
+                    await Task.WhenAll(Mandar("placa", VerPlaca), Mandar("hardware", Hardware.Detectar), Mandar("sistema", EstadoWindows.Ler), Mandar("inicio", LerInicio), Examinar(), Mandar("entrada", Entrada.Ler), LerDesempenho());
                     if (!_lendo) { _lendo = true; new Thread(LerSensores) { IsBackground = true, Name = "Sensores", Priority = ThreadPriority.BelowNormal }.Start(); }
                     break;
                 case Acao.Minimizar: WindowState = WindowState.Minimized; break;
@@ -208,23 +212,36 @@ public partial class MainWindow : Window
                 case Acao.ReiniciarPc:
                     if (!_ocupado && !_max.Ativo && !_pref.Simulacao) await Task.Run(() => Rede.Rodar("shutdown.exe", "/r", "/t", "0"));   // sem forçar: programa com algo por salvar ainda segura a tela
                     break;
+                case Acao.ReiniciarNaBios:
+                    if (_ocupado || _max.Ativo || _pref.Simulacao) break;
+                    try { await Task.Run(() => Rede.Rodar("shutdown.exe", "/r", "/fw", "/t", "0")); }
+                    catch (InvalidDataException) { Enviar("erro", "Este PC não vai direto para a BIOS. Reinicie e aperte DEL ou F2 várias vezes assim que ligar."); }
+                    break;
+                case Acao.BuscarOverclock:
+                    if (_medida is not null) { Enviar("erro", "Espere a medição atual terminar."); break; }
+                    Achado? achado = null;
+                    await Medir("placa", ct => Trabalhar(s =>
+                    {
+                        if (s) return [new(Overclock.Id, "Overclock da placa de vídeo", "simulado", null, null, "Simulação: a placa não foi tocada.")];
+                        (var r, achado) = _oc.Buscar(c.Id, x => Dispatcher.BeginInvoke(() => Enviar("andamento", x)), ct);
+                        return [r];
+                    }, () => { Enviar("achado", achado!); return Task.CompletedTask; }));
+                    break;
                 case Acao.MudarSimulacao: _pref.Simulacao = c.Ligado; EnviarDiario(); break;
                 case Acao.Examinar: await Examinar(); break;
                 case Acao.LerInicio: await Mandar("inicio", LerInicio); break;
                 case Acao.LerApps: await Mandar("apps", Apps.Instalados); break;
                 case Acao.Otimizar:
                     await Trabalhar(s => Exame.Otimizar(_motor, _diario, c, s, (id, r) => Dispatcher.BeginInvoke(() => Enviar("passo", new { id, resultado = r }))));
-                    if (c.Inicio) await Mandar("inicio", LerInicio);
                     break;
                 case Acao.MudarAjuste: await Trabalhar(s => [_motor.Aplicar(c.Id, c.Valor, s)]); break;
                 case Acao.Limpar: await Trabalhar(s => [.. c.Limpeza.Select(id => Exame.Limpar(_diario, id, s))]); break;
                 case Acao.MudarInicio:
                     if (Inicio.Alvo(c.Id) is { } alvo) await Trabalhar(s => [_motor.Aplicar(alvo, Inicio.Valor(alvo, c.Ligado), s)]);
-                    await Mandar("inicio", LerInicio);
+                    else { Enviar("erro", "Esse item não existe mais."); await Mandar("inicio", LerInicio); }
                     break;
                 case Acao.RemoverApps:
-                    await Trabalhar(s => [.. c.Itens.Select(id => RemoverApp(id, s))]);
-                    await Mandar("apps", Apps.Instalados);
+                    await Trabalhar(s => [.. c.Itens.Select(id => RemoverApp(id, s))], () => Mandar("apps", Apps.Instalados));
                     break;
                 case Acao.LerDesempenho: await LerDesempenho(); break;
                 case Acao.FecharPrograma:
@@ -256,8 +273,11 @@ public partial class MainWindow : Window
                     break;
                 case Acao.ConfirmarTela: _telaNova?.Stop(); _telaNova = null; Enviar("tela", new { espera = 0 }); break;
                 // Desfazer é a saída de emergência: vale também com a simulação ligada.
-                case Acao.Desfazer: await Trabalhar(_ => [_motor.Desfazer(c.Numero)]); await Mandar("inicio", LerInicio); break;
-                case Acao.DesfazerTudo: await Trabalhar(_ => _motor.DesfazerTudo()); await Mandar("inicio", LerInicio); break;
+                case Acao.Desfazer: await Trabalhar(_ => [_motor.Desfazer(c.Numero)]); break;
+                case Acao.DesfazerTestes: await Trabalhar(_ => _motor.DesfazerTestes()); break;
+                case Acao.EsvaziarMemoria: await Trabalhar(s => [Laboratorio.EsvaziarEspera(s)]); break;
+                case Acao.PararServicos: await Trabalhar(s => Servicos.SoQuandoPrecisar(_motor, s)); break;
+                case Acao.DesfazerTudo: await Trabalhar(_ => _motor.DesfazerTudo()); break;
             }
         }
         catch (Exception e)   // a interface sempre recebe uma resposta, senão ficaria esperando para sempre
@@ -267,7 +287,8 @@ public partial class MainWindow : Window
         }
     }
 
-    async Task Trabalhar(Func<bool, Resultado[]> tarefa)
+    /// <param name="reler">Outra lista que esta tarefa muda e a tela está mostrando.</param>
+    async Task Trabalhar(Func<bool, Resultado[]> tarefa, Func<Task>? reler = null)
     {
         if (_ocupado) { Enviar("erro", "Espere a tarefa atual terminar."); return; }
         _ocupado = true;
@@ -275,6 +296,9 @@ public partial class MainWindow : Window
         {
             var simulacao = _pref.Simulacao;
             var itens = await Task.Run(() => tarefa(simulacao));
+            // A tela recebe o estado novo ANTES do "pronto": senão a chave fica no lugar antigo e parece que o clique não valeu.
+            EnviarDiario();
+            await Task.WhenAll(Mandar("exame", Exame.Fazer), Mandar("inicio", LerInicio), Mandar("placa", VerPlaca), reler?.Invoke() ?? Task.CompletedTask);
             Enviar("resultado", new { simulacao, itens });
             if (itens.Any(r => r is { Id: "tela-hz", Estado: "feito" }) && _diario.Ativa("tela-hz") is not null) EsperarTela();
         }
@@ -283,7 +307,7 @@ public partial class MainWindow : Window
             _ocupado = false;
             EnviarDiario();
         }
-        await Task.WhenAll(Examinar(), Mandar("sistema", EstadoWindows.Ler));
+        await Task.WhenAll(Task.Run(Laboratorio.AcertarRelogio), Mandar("limpeza", Limpeza.Medir), Mandar("sistema", EstadoWindows.Ler));   // medir a limpeza leva segundos: fica por último
     }
 
     /// <summary>Frequência nova: sem um "está boa" em 15 segundos, a tela volta sozinha. Quem ficou no escuro não precisa fazer nada.</summary>
@@ -314,7 +338,7 @@ public partial class MainWindow : Window
     async Task MedirFps(CancellationToken ct)
     {
         var (m, erro) = await Task.Run(() => Fps.Medir((f, jogo) => Fase("fps", f, jogo), ct), ct);
-        if (m is not null) Fps.Guardar(m);
+        if (m is not null) Fps.Guardar(m with { Testes = Laboratorio.Valendo(_diario.Itens) });
         Enviar("fps", new { itens = Fps.Historico(), erro });
     }
 
@@ -331,7 +355,9 @@ public partial class MainWindow : Window
 
     async Task Mandar<T>(string tipo, Func<T> ler) => Enviar(tipo, (await Task.Run(ler))!);
     AppInicio[] LerInicio() => Inicio.Ler(_diario.Itens.Where(m => m.Ativa).Select(m => m.Alvo).ToHashSet());
-    Task Examinar() => Task.WhenAll(Mandar("exame", Exame.Fazer), Mandar("limpeza", Limpeza.Medir));
+    Task Examinar() => Task.WhenAll(Task.Run(Laboratorio.AcertarRelogio), Mandar("exame", Exame.Fazer), Mandar("limpeza", Limpeza.Medir));
+
+    object VerPlaca() { var a = _diario.Ativa(Overclock.Id); return new { impedimento = _oc.Impedimento(), ativo = a?.DepoisRotulo, numero = a?.Id }; }
 
     Resultado RemoverApp(string id, bool simulacao)
     {
@@ -344,6 +370,7 @@ public partial class MainWindow : Window
     {
         simulacao = _pref.Simulacao,
         ilegivel = _diario.Corrompido,
+        testes = Laboratorio.Valendo(_diario.Itens),
         itens = _diario.Itens.Reverse().Select(m => new { m.Id, m.Nome, m.Quando, m.AntesRotulo, m.DepoisRotulo, situacao = m.Situacao.ToString().ToLowerInvariant(), m.Ativa, m.Reinicia }),
     });
 

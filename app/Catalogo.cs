@@ -13,8 +13,8 @@ namespace Tempera;
 /// </summary>
 public static unsafe partial class Catalogo
 {
-    /// <summary>Os três primeiros são os da tela inicial. "resposta", "internet" e "fivem" são botões de outras telas.</summary>
-    public static readonly string[] Perfis = ["competitivo", "equilibrado", "economia", "resposta", "internet", "fivem"];
+    /// <summary>Os três primeiros são os da tela inicial. "resposta", "internet", "fivem" e "testes" são botões de outras telas.</summary>
+    public static readonly string[] Perfis = ["competitivo", "equilibrado", "economia", "resposta", "internet", "fivem", "testes"];
     static Func<string, string?> Nos(string valor, params string[] perfis) => p => perfis.Contains(p) ? valor : null;
 
     const string Equilibrado = "381b4222-f694-41f0-9685-ff5bb260df2e", Alto = "8c5e7fda-e8bf-4a96-9a85-a6e23a8c635c",
@@ -161,6 +161,7 @@ public static unsafe partial class Catalogo
             Aceita = Rede.DnsValido,
         },
         .. Fivem.Ajustes,
+        .. Laboratorio.Ajustes,
         // ---------- consertos: o que tutorial ou programa ruim costuma estragar. Só entram no plano se estiverem errados ----------
         new("paginacao", "Consertos", "Memória de reserva no disco", "Quando a memória acaba, o Windows usa um pedaço do disco. Sem isso, jogos fecham sozinhos.", LerPaginacao, GravarPaginacao)
         {
@@ -222,14 +223,14 @@ public static unsafe partial class Catalogo
     internal static Ajuste Dword(string id, string area, string nome, string explica, string chave, string valor, string padrao) =>
         new(id, area, nome, explica, () => LerDword(chave, valor), v => GravarDword(chave, valor, v)) { Normal = v => v == Ajuste.Ausente ? padrao : v };
 
-    static string LerDword(string chave, string nome) => Registry.GetValue(chave, nome, null) switch
+    internal static string LerDword(string chave, string nome) => Registry.GetValue(chave, nome, null) switch
     {
         null => Ajuste.Ausente,
         int n => ((uint)n).ToString(),
         _ => throw new InvalidDataException($"{nome} não é DWORD"),   // formato estranho: melhor não tocar do que perder o original
     };
 
-    static void GravarDword(string chave, string nome, string v)
+    internal static void GravarDword(string chave, string nome, string v)
     {
         if (v == Ajuste.Ausente) ApagarValor(chave, nome);
         else Registry.SetValue(chave, nome, unchecked((int)uint.Parse(v)), RegistryValueKind.DWord);

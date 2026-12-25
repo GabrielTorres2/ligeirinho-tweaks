@@ -61,6 +61,10 @@ public static class Servicos
         };
     }
 
+    /// <summary>A lista inteira de uma vez, menos a impressão: quem tem impressora só descobriria na hora de imprimir.</summary>
+    public static Resultado[] SoQuandoPrecisar(Motor motor, bool simulacao) =>
+        [.. Entradas(new HashSet<string>()).Select(e => e.Alvo).Where(a => !a.EndsWith("|Spooler", StringComparison.OrdinalIgnoreCase)).ToArray().Select(a => motor.Aplicar(a, "3", simulacao))];
+
     /// <summary>Uma pergunta só: perguntar serviço por serviço levava segundos.</summary>
     public static string[] ParaPausar()
     {

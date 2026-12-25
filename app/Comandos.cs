@@ -5,7 +5,8 @@ namespace Tempera;
 
 public enum Acao { Pronto, Minimizar, Maximizar, Fechar, SalvarAparencia, EscolherFundo, RemoverFundo, RelerWindows, AbrirLink,
     Examinar, Otimizar, MudarAjuste, Limpar, LerInicio, MudarInicio, LerApps, RemoverApps, Desfazer, DesfazerTudo, MudarSimulacao,
-    LerDesempenho, FecharPrograma, EscolherNoJogo, LigarModoJogo, MedirFps, MedirRede, PararMedida, LerEntrada, MedirMouse, ConfirmarTela, VerMax, LigarMax, DesligarMax, ManterNoMax, ReiniciarPc }
+    LerDesempenho, FecharPrograma, EscolherNoJogo, LigarModoJogo, MedirFps, MedirRede, PararMedida, LerEntrada, MedirMouse, ConfirmarTela, VerMax, LigarMax, DesligarMax, ManterNoMax, ReiniciarPc,
+    DesfazerTestes, EsvaziarMemoria, PararServicos, BuscarOverclock, ReiniciarNaBios }
 
 public record Aparencia(int Intensidade, int Desfoque, int Transparencia, string Destaque, string Barra, string Cena)
 {
@@ -54,6 +55,10 @@ public static partial class Comandos
         ["pc.reiniciar"] = Acao.ReiniciarPc,
         ["max.ver"] = Acao.VerMax,
         ["max.desligar"] = Acao.DesligarMax,
+        ["tempo.desfazerTestes"] = Acao.DesfazerTestes,
+        ["memoria.esvaziar"] = Acao.EsvaziarMemoria,
+        ["servicos.parar"] = Acao.PararServicos,
+        ["pc.bios"] = Acao.ReiniciarNaBios,
     };
 
     // A interface manda só a chave; o endereço mora aqui.
@@ -99,6 +104,7 @@ public static partial class Comandos
                 "jogo.automatico" when Booleano(p, "ligado") is { } b => new(Acao.LigarModoJogo) { Ligado = b },
                 "max.ligar" when Texto(p, "jogo") is { } j && Max.Jogos.Contains(j) => new(Acao.LigarMax) { Id = j },
                 "max.manter" when Texto(p, "id") is { } i && Resumo().IsMatch(i) && Booleano(p, "ligado") is { } b => new(Acao.ManterNoMax) { Id = i, Ligado = b },
+                "placa.buscar" when Texto(p, "nivel") is { } n && Overclock.Niveis.Any(x => x.Id == n) => new(Acao.BuscarOverclock) { Id = n },
                 "mouse.medir" when Booleano(p, "ligado") is { } b => new(Acao.MedirMouse) { Ligado = b },
                 "modo.simulacao" when Booleano(p, "ligado") is { } b => new(Acao.MudarSimulacao) { Ligado = b },
                 _ => null,
@@ -132,7 +138,7 @@ public static partial class Comandos
         return itens.All(conhecidos.Contains) && itens.Distinct().Count() == itens.Length ? itens : null;
     }
 
-    [GeneratedRegex(@"\A[0-9a-f,-]{1,40}\z")]
+    [GeneratedRegex(@"\A([0-9a-f,-]{1,40}|ausente)\z")]
     private static partial Regex Valor();
 
     [GeneratedRegex(@"\A[0-9a-f]{12}\z")]

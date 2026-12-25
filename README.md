@@ -9,8 +9,8 @@ Otimiza e limpa o Windows 10 e 11. Um arquivo só, sem instalador.
 ## Como usar
 1. Abra `LigeirinhoTweaks.exe`. Se aparecer a tela azul "O Windows protegeu o computador", clique em **Mais informações** e
    **Executar assim mesmo**. Depois, **Sim**. O aviso aparece porque o app não tem assinatura digital.
-2. Clique em **Otimizar**. Na primeira vez é só simulação: o app mostra o que faria.
-3. Gostou? **Aplicar de verdade**. Se algo precisar, aparece o botão **Reiniciar agora**.
+2. Clique em **Otimizar**. A lista do que vai mudar está na mesma tela, e tudo que é ajuste dá para desfazer.
+3. Se algo precisar, aparece o botão **Reiniciar agora**.
 
 Falta algum componente no Windows? O app instala sozinho (é o WebView2, da Microsoft, e precisa de internet na primeira vez).
 
@@ -56,16 +56,40 @@ No Valorant ele só confere e diz onde trocar. Em **Programas**, a aba **Rodam e
 ## O que tem prova e o que ficou de fora
 Entrou só o que tem documentação do fabricante ou teste publicado. O tamanho do ganho aparece no app.
 
-Ficou de fora, por não ter prova ou por ser perigoso: `Win32PrioritySeparation`, `SystemResponsiveness`,
-`NetworkThrottlingIndex`, `MouseDataQueueSize`, "liberar 20% da banda" do QoS, timer do Windows em 0,5 ms,
-desligar MPO, desligar proteções Spectre, exceções no Defender, limpador de RAM e serviços em massa,
-cortar os aplicativos em segundo plano por política (quebra aviso de mensagem), fechar o Explorer e mudar a prioridade do processo do jogo (o anti-cheat pode estranhar).
+Ficam de fora as **exceções no Defender**. Um programa sem assinatura que mexe sozinho no antivírus é o que um vírus faz,
+e o próprio Windows passaria a bloquear o app. Quem quiser mudar algo ali usa a tela do Windows, e o app tem o botão que abre.
 
 A **Integridade de Memória** pode ser desligada em Ajustes, com aviso e dois cliques. Nenhum botão automático mexe nela.
 
+## Overclock
+Só placas de vídeo NVIDIA, pela interface oficial dela (NVML, a mesma que o driver instala). O app sobe núcleo e memória em degraus pequenos,
+faz a placa repetir uma conta sob carga e confere a resposta a cada degrau. Errou, esquentou demais, o driver caiu ou a memória ficou mais lenta: ele recua.
+No fim há uma prova longa, e o overclock só fica se o ganho medido for maior que a variação normal.
+
+![Overclock](tela-overclock.png)
+
+- **Forte**: até +150 MHz no núcleo e +1000 na memória, uns 5 minutos. **Insano**: até +300 e +3000, uns 10 minutos, e só começa segurando o botão por 3 segundos.
+- Provado até agora só numa RTX 4060, no Forte: +4,7% no núcleo e +2,9% na memória, no teste do app. O Insano e as outras placas ainda não foram provados.
+- Notebook vai só até a metade disso, e nunca na bateria.
+- Não mexe em tensão, ventoinha nem proteção de temperatura.
+- O driver esquece o overclock quando o PC desliga. O app liga de novo ao ser aberto, menos se o PC ou o vídeo travou desde a última vez.
+- Processador e memória do PC só pela BIOS: o app explica qual opção procurar e reinicia direto nela.
+
+## Testes
+O que os tutoriais prometem sem prova fica na aba **Testes**, em Jogos. Otimizar e Modo MAX nunca ligam nada dali.
+
+- **Juntos, com um botão**: `Win32PrioritySeparation`, `SystemResponsiveness`, `NetworkThrottlingIndex`, `MouseDataQueueSize`, "liberar 20% da banda" do QoS,
+  relógio do Windows em 0,5 ms, desligar MPO e parar no fundo os apps da Microsoft Store.
+- **Um por um, porque têm risco de verdade**: desligar as proteções Spectre e Meltdown, prioridade do Valorant e do FiveM (o anti-cheat pode estranhar)
+  e fechar a área de trabalho durante o Modo MAX.
+- **Só na hora**: esvaziar a memória em espera e parar todos os serviços da lista de uma vez, menos o da impressora.
+
+Para saber se algo funcionou: 3 medidas de FPS sem os testes, ligar, reiniciar, mais 3 medidas. O app só fala em ganho
+quando todas as medidas de um lado ficam acima de todas do outro. Se um teste ainda depende de reiniciar, ele avisa e a medida não entra na conta.
+
 ## O que ele nunca faz
-Limpar registro, "limpar RAM", desligar Defender, firewall ou Windows Update, desativar serviços em massa,
-apagar o arquivo de paginação, tocar em Downloads, documentos, senhas ou abas do navegador, enviar dados, entrar no processo de um jogo.
+Limpar registro, desligar Defender, firewall ou Windows Update, apagar o arquivo de paginação,
+mexer em serviços ou esvaziar a memória sem você pedir, tocar em Downloads, documentos, senhas ou abas do navegador, enviar dados, entrar no processo de um jogo.
 A interface só pode pedir ações de uma lista fixa, e nada de fora do app é carregado.
 O app só usa a internet quando você clica em **Medir agora**: aí ele fala com o teste de velocidade da Cloudflare
 (até 1,2 GB) e compara servidores de DNS.
@@ -82,9 +106,9 @@ Em 25/12/2026, na Área Restrita do Windows (Windows Sandbox, Windows 11), que �
 - as opções do FiveM, em um arquivo de configurações igual ao dele, sem o jogo;
 - a limpeza: saiu só o prometido; Downloads, documentos, senhas, cookies, histórico e abas ficaram;
 - o Modo MAX ligando e devolvendo tudo, inclusive com o app encerrado no meio;
-- o `LigeirinhoTweaks.exe` aberto num Windows limpo: Otimizar, Aplicar de verdade e Desfazer tudo pelos botões.
+- o `LigeirinhoTweaks.exe` aberto num Windows limpo: Otimizar e Desfazer tudo pelos botões.
 
-O teste é o `testes/AoVivoTestes.cs`. Ele se recusa a rodar fora da Área Restrita.
+O teste é o `testes/AoVivoTestes.cs`. Ele se recusa a rodar fora da Área Restrita. A exceção é o overclock, que precisa da placa de verdade e só roda quando alguém pede por `TEMPERA_OVERCLOCK`.
 
 ## Ainda não testado
 Placas AMD e Intel, notebooks, Wi-Fi, Windows 10, disco mecânico, Modo MAX apagando outros monitores, remoção de apps do Windows, troca de frequência
@@ -92,7 +116,7 @@ da tela com volta automática e medição de FPS em um jogo real. A instalação
 Restrita não deixa a Microsoft terminar; falta ver num PC comum.
 
 ## Ficou para depois
-Overclock, SSD (TRIM e saúde), ajustes próprios das placas AMD e Intel, assinatura digital e a cena 3D (`versao-2/`).
+Overclock em placas AMD e Intel, curva da ventoinha e ajuste manual, SSD (TRIM e saúde), ajustes próprios das placas AMD e Intel, assinatura digital e a cena 3D (`versao-2/`).
 
 ## Para desenvolver
 Precisa do SDK do .NET 10 e do Node.

@@ -22,6 +22,9 @@ public record Efeitos
     public Func<string, bool> Iniciar { get; init; } = Tempera.Servicos.Ligar;
     public Func<string[], (string[] Fechados, string[] Ficaram, long Memoria)> Fechar { get; init; } = c => Programas.FecharTodos(c, Max.Separado);
     public Func<string, bool> Aberto { get; init; } = Max.JogoAberto;
+    public Func<bool> QuerSemMesa { get; init; } = Laboratorio.QuerSemMesa;
+    public Func<bool> FecharMesa { get; init; } = Laboratorio.FecharMesa;
+    public Func<bool> AbrirMesa { get; init; } = Laboratorio.AbrirMesa;
 }
 
 /// <summary>
@@ -31,7 +34,7 @@ public record Efeitos
 public class Max(Motor motor, Diario diario, string pasta, Action<EstadoMax> avisar, Efeitos? efeitos = null)
 {
     public static readonly string[] Jogos = ["valorant", "fivem", "outro"];
-    record Volta(bool Telas, bool Papel, List<string> Servicos, List<int> Ajustes);
+    record Volta(bool Telas, bool Papel, List<string> Servicos, List<int> Ajustes, bool Mesa = false);
 
     readonly Efeitos _e = efeitos ?? new();
     readonly string _arquivo = Path.Combine(pasta, "max.json");
@@ -85,12 +88,20 @@ public class Max(Motor motor, Diario diario, string pasta, Action<EstadoMax> avi
         {
             if (!Ativo) return;
             var agora = hora ?? DateTime.UtcNow;
-            if (_e.Aberto(Estado.Jogo!)) { _sumiu = null; if (Estado.Fase == "espera") Mudar(Estado with { Fase = "jogando" }); return; }
+            if (_e.Aberto(Estado.Jogo!)) { _sumiu = null; if (Estado.Fase == "espera") Jogando(); return; }
             if (Estado.Fase == "espera") { if (agora - _desde > TimeSpan.FromMinutes(10)) Desligar(); return; }
-            _sumiu ??= agora;
+            if (_sumiu is null) { _sumiu = agora; DevolverMesa(); }   // sem esperar a folga: ninguém fica olhando para uma tela vazia
             if (agora - _sumiu > TimeSpan.FromSeconds(30)) Desligar();
         }
     }
+
+    /// <summary>A área de trabalho só fecha com o jogo já na tela: é ela que abre o jogo.</summary>
+    void Jogando()
+    {
+        if (Certo(_e.QuerSemMesa)) { Anotar(_volta with { Mesa = true }); if (!Certo(_e.FecharMesa)) DevolverMesa(); }
+        Mudar(Estado with { Fase = "jogando" });
+    }
+    bool DevolverMesa() { if (_volta.Mesa && Certo(_e.AbrirMesa)) Anotar(_volta with { Mesa = false }); return !_volta.Mesa; }
 
     /// <summary>Devolve tudo. Uma falha não impede as outras; o que falhar continua anotado para a próxima tentativa.</summary>
     public string[] Desligar()
@@ -98,6 +109,7 @@ public class Max(Motor motor, Diario diario, string pasta, Action<EstadoMax> avi
         lock (_vez)
         {
             var falta = new List<string>();
+            if (!DevolverMesa()) falta.Add("a área de trabalho");
             if (_volta.Telas) { if (Certo(_e.AcenderTelas)) _volta = _volta with { Telas = false }; else falta.Add("as outras telas"); }
             if (_volta.Papel) { if (Certo(() => _e.AcenderPapel(true))) _volta = _volta with { Papel = false }; else falta.Add("o papel de parede"); }
             var servicos = _volta.Servicos.Where(s => !Certo(() => _e.Iniciar(s))).ToList();
@@ -116,7 +128,7 @@ public class Max(Motor motor, Diario diario, string pasta, Action<EstadoMax> avi
         {
             if (Ativo || !File.Exists(_arquivo)) return null;
             try { if (JsonSerializer.Deserialize<Volta>(File.ReadAllText(_arquivo)) is { Servicos: not null, Ajustes: not null } v) _volta = v with { Servicos = [.. v.Servicos.Where(Servicos.DuranteOJogo.Contains)] }; }
-            catch (JsonException) { _volta = new(true, true, [.. Servicos.DuranteOJogo], []); }   // arquivo estragado: acende tudo que poderia estar apagado
+            catch (JsonException) { _volta = new(true, true, [.. Servicos.DuranteOJogo], [], true); }   // arquivo estragado: acende tudo que poderia estar apagado
             return Desligar();
         }
     }

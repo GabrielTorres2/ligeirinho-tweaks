@@ -31,6 +31,7 @@ public class AoVivoTestes
         Escreve(Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "CitizenFX", "gta5_settings.xml"),
             "<Settings>\n  <graphics>\n" + string.Concat(marcas.Select(m => $"    <{m} value=\"2\" />\n")) + "    <LodScale value=\"1.000000\" />\n    <CityDensity value=\"1.000000\" />\n  </graphics>\n  <video>\n    <ScreenWidth value=\"1920\" />\n    <ScreenHeight value=\"1080\" />\n    <Windowed value=\"2\" />\n  </video>\n</Settings>");
         Escreve(Path.Combine(Local, @"Google\Chrome\User Data\Local State"), """{"background_mode":{"enabled":true}}""");
+        FingeJogos();
         for (var i = 0; i < 40 && Rede.Ver() is null; i++) Thread.Sleep(1000);   // a rede da Área Restrita demora a subir
 
         // 1. Cada opção de cada ajuste: aplica, confere, desfaz, e o valor cru tem que ser o mesmo de antes.
@@ -151,6 +152,93 @@ public class AoVivoTestes
 
         Entrega("ao-vivo-2.txt", texto, ruins);
     }
+
+    /// <summary>O que os ajustes em teste prometem, conferido no Windows e não só no registro.</summary>
+    /// <summary>Mexe na placa de vídeo DESTE PC, no histórico de verdade. Só roda quando alguém pede pelo nome do nível, com o dono do PC de acordo e o app fechado.</summary>
+    [Fact] public void OverclockDeVerdade()
+    {
+        var nivel = Environment.GetEnvironmentVariable("TEMPERA_OVERCLOCK");
+        Assert.SkipUnless(Overclock.Niveis.Any(n => n.Id == nivel), "Só com TEMPERA_OVERCLOCK=forte ou insano.");
+        // Cada linha vai direto para o disco: se o PC travar, dá para ver em que degrau foi.
+        using var log = new StreamWriter(new FileStream(Path.Combine(Environment.GetEnvironmentVariable("TEMPERA_RELATORIO")!, "overclock-real.txt"), FileMode.Create, FileAccess.Write, FileShare.Read, 4096, FileOptions.WriteThrough)) { AutoFlush = true };
+        void Nota(string t) => log.WriteLine($"{DateTime.Now:HH:mm:ss.f} {t}");
+        var de = new Bancada();
+        var b = de with
+        {
+            Escrever = v => { de.Escrever(v); Nota($"escreveu {v}, leu {de.Ler()}"); },
+            Rodar = (m, folgado, s) => { var r = de.Rodar(m, folgado, s); var o = de.Olhar(); Nota($"{(m ? "memoria" : folgado ? "folgado" : "nucleo")} {r.Item1:0.00} certo={r.Item2} {o.Nucleo}/{o.Memoria} MHz {o.Temp}C freios=0x{o.Freios:x} uso={o.Uso}"); return r; },
+        };
+        var d = new Diario(Preferencias.PastaPadrao);
+        Nota($"margem {de.Margem()} | agora {de.Ler()} | impedimento {new Overclock(null!, d, Preferencias.PastaPadrao, b).Impedimento() ?? "nenhum"}");
+        var texto = "";
+        var (r, a) = new Overclock(new Motor(d, id => Overclock.Achar(id, b)), d, Preferencias.PastaPadrao, b).Buscar(nivel!, x => { if (x.Texto != texto) Nota($"== {texto = x.Texto}"); }, TestContext.Current.CancellationToken);
+        Nota($"resultado {r}"); Nota($"achado {a?.ToString() ?? "nenhum"} | placa ficou em {de.Ler()}");
+        Assert.NotEqual("incompativel", r.Estado);
+    }
+
+    [Fact] public void LaboratorioDeVerdade()
+    {
+        Assert.SkipUnless(Environment.UserName == "WDAGUtilityAccount", "Só na Área Restrita do Windows.");
+        var pasta = Directory.CreateTempSubdirectory("tempera-vivo").FullName;
+        var diario = new Diario(pasta);
+        var motor = new Motor(diario, id => Catalogo.Achar(id) ?? Inicio.Achar(id));
+        var texto = new StringBuilder(); var ruins = new List<string>();
+        void Conta(string id, string o, bool certo) { texto.AppendLine($"{(certo ? "ok   " : "RUIM ")} {id}: {o}"); if (!certo) ruins.Add(id); }
+
+        // 1. Prioridade: o Windows abre o jogo (aqui, um programa qualquer com o nome dele) já na prioridade pedida?
+        var jogo = FingeJogos();
+        ProcessPriorityClass Abre() { using var p = Process.Start(new ProcessStartInfo(jogo, "-n 30 127.0.0.1") { UseShellExecute = false, CreateNoWindow = true })!; try { return p.PriorityClass; } finally { p.Kill(); p.WaitForExit(); } }
+        var (antes, ligou) = (Abre(), motor.Aplicar("t-fivem", "3", false)); var durante = Abre();
+        var desfez = motor.Desfazer(diario.Ativa("t-fivem")?.Id ?? 0); var depois = Abre();
+        using (var sobrou = Registry.LocalMachine.OpenSubKey(@"SOFTWARE\Microsoft\Windows NT\CurrentVersion\Image File Execution Options\" + Path.GetFileName(jogo)))
+            Conta("prioridade", $"{antes}, ligada {ligou.Estado} {durante}, desfeita {desfez.Estado} {depois}, sobrou chave {sobrou is not null}", (antes, durante, depois, sobrou is null) == (ProcessPriorityClass.Normal, ProcessPriorityClass.High, ProcessPriorityClass.Normal, true));
+
+        // 2. Memória em espera: o número tem que cair de verdade.
+        var r = Laboratorio.EsvaziarEspera(false);
+        Conta("memória em espera", $"{r.Estado}: {r.Mensagem}", r.Estado == "feito");
+
+        // 3. Área de trabalho: fecha, fica fechada, e volta com a mesma permissão de antes.
+        var (mesa, eu) = (Elevado("explorer"), Environment.IsPrivilegedProcess);
+        var fechou = Laboratorio.FecharMesa(); Thread.Sleep(4000);
+        var fechada = Process.GetProcessesByName("explorer").Length;
+        var abriu = Laboratorio.AbrirMesa(); Thread.Sleep(4000);
+        Conta("área de trabalho", $"teste elevado {eu}; explorer elevado {mesa}; fechou {fechou}, depois de 4 s havia {fechada}; abriu {abriu}, elevado {Elevado("explorer")}", fechou && fechada == 0 && abriu && Elevado("explorer") == mesa);
+
+        // O Modo MAX inteiro com o jogo de mentira na tela, e o app morrendo no meio.
+        var aberto = false; var efeitos = new Efeitos { Aberto = _ => aberto };
+        motor.Aplicar("t-explorer", "1", false);
+        var max = new Max(motor, diario, pasta, _ => { }, efeitos);
+        max.Ligar("outro", [], false); max.Olhar(); var espera = Process.GetProcessesByName("explorer").Length;
+        aberto = true; max.Olhar(); Thread.Sleep(2000); var jogando = Process.GetProcessesByName("explorer").Length;
+        var falta = new Max(motor, diario, pasta, _ => { }, efeitos).Recuperar(); Thread.Sleep(2000);
+        Conta("max sem área de trabalho", $"explorer esperando o jogo {espera}, jogando {jogando}, depois {Process.GetProcessesByName("explorer").Length}; faltou [{string.Join(", ", falta ?? ["tudo"])}]", espera > 0 && jogando == 0 && Process.GetProcessesByName("explorer").Length > 0 && falta is { Length: 0 });
+        motor.DesfazerTudo();
+
+        // 4. Serviços de uma vez, e a volta.
+        var parados = Servicos.SoQuandoPrecisar(motor, false);
+        Conta("serviços", string.Join("; ", parados.Select(x => $"{x.Nome} {x.Estado}")), parados.Length > 0 && parados.All(x => x.Estado == "feito") && !parados.Any(x => x.Id.EndsWith("Spooler")));
+        var volta = motor.DesfazerTudo();
+        Conta("serviços de volta", $"{volta.Count(x => x.Estado == "feito")} de {volta.Length}", volta.Length == parados.Length && volta.All(x => x.Estado == "feito"));
+        Entrega("ao-vivo-3.txt", texto, ruins);
+    }
+
+    /// <summary>Um atalho do Valorant e um executável com o nome do FiveM, para os ajustes de prioridade existirem num Windows vazio.</summary>
+    static string FingeJogos()
+    {
+        Escreve(Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.CommonPrograms), @"Riot Games\VALORANT.lnk"), "");
+        var jogo = Path.Combine(Local, @"FiveM\FiveM.app\data\cache\subprocess\FiveM_b1_GTAProcess.exe");
+        Directory.CreateDirectory(Path.GetDirectoryName(jogo)!);
+        File.Copy(Path.Combine(Environment.SystemDirectory, "PING.EXE"), jogo, true);
+        return jogo;
+    }
+    static bool? Elevado(string programa)
+    {
+        foreach (var p in Process.GetProcessesByName(programa))
+            using (p) if (OpenProcessToken(p.Handle, 8, out var t) && GetTokenInformation(t, 20, out var sim, 4, out _)) return sim != 0;   // TokenElevation
+        return null;
+    }
+    [System.Runtime.InteropServices.DllImport("advapi32")] static extern bool OpenProcessToken(nint p, uint acesso, out nint token);
+    [System.Runtime.InteropServices.DllImport("advapi32")] static extern bool GetTokenInformation(nint t, int qual, out uint d, uint tam, out uint n);
 
     static readonly string Local = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
     // Separado para a biblioteca só carregar quando o teste roda mesmo.
