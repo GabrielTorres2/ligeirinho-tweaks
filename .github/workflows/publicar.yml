@@ -16,7 +16,7 @@ jobs:
         with: { dotnet-version: 10.0.x }
       - run: npm ci && node node_modules/vite/bin/vite.js build
         working-directory: web
-      - run: dotnet publish app/Tempera.csproj -c Release -o saida
+      - run: dotnet publish app/Tempera.csproj -c Release -o saida "-p:Version=$($env:GITHUB_REF_NAME.TrimStart('v'))"
       - run: gh release create $env:GITHUB_REF_NAME saida/LigeirinhoTweaks.exe --title "Ligeirinho Tweaks $env:GITHUB_REF_NAME" --notes-file pronto/mensagem-para-os-amigos.txt
         env:
           GH_TOKEN: ${{ github.token }}
