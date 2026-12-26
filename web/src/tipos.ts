@@ -64,8 +64,10 @@ export interface Placa { impedimento: string | null; ativo: string | null; numer
 export interface Andamento { texto: string; parte: number; temp: number; nucleo: number; memoria: number }
 export interface Achado { nucleoDe: number; nucleoPara: number; memoriaDe: number; memoriaPara: number; temp: number; ganhoNucleo: number | null; ganhoMemoria: number | null }
 /** `nollie`: controladores em que o app troca a cor; `windows`: aparelhos em que o Windows troca; `dono`: programa aberto que manda nas luzes. */
-export interface Luzes { nollie: number; windows: string[]; telaDoWindows: boolean; dono: string | null; cor: string | null }
+export interface Luzes { nollie: number; windows: string[]; telaDoWindows: boolean; dono: string | null; cor: string | null; brilho: number; limitada: boolean }
 /** `pct`: a velocidade agora; `pedido`: a que a pessoa escolheu, ou nulo no automático. */
 export interface Vento { id: string; nome: string; min: number; pct: number; rpm: number | null; temp: number | null; pedido: number | null }
 export interface Ventos { itens: Vento[]; falta: 'lendo' | 'pawnio' | 'chip' | null }
+/** `nova`: a versão que saiu, ou nulo se esta já é a última. */
+export interface Versao { atual: string; nova: string | null }
 export type Area = 'inicio' | 'max' | 'jogos' | 'overclock' | 'luzes' | 'resposta' | 'internet' | 'limpeza' | 'programas' | 'ajustes' | 'monitor' | 'tempo' | 'aparencia'

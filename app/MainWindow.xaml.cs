@@ -181,6 +181,8 @@ public partial class MainWindow : Window
         return amb.CreateWebResourceResponse(s, 200, "OK", $"Content-Type: {tipo}\nContent-Security-Policy: {Csp}\nX-Content-Type-Options: nosniff");
     }
 
+    async Task AvisarVersao() { if (await Atualizacao.Procurar() is { } v) Enviar("versao", v); }
+
     async void Executar(Comando c)
     {
         try
@@ -191,6 +193,7 @@ public partial class MainWindow : Window
                     Enviar("aparencia", Aparencia());
                     AvisarJanela();
                     EnviarDiario();
+                    _ = AvisarVersao();
                     // Em paralelo: a tela já mostra o que chegar primeiro.
                     Enviar("jogo", _jogo.Estado);
                     Enviar("max", _max.Estado);
@@ -233,7 +236,7 @@ public partial class MainWindow : Window
                     break;
                 case Acao.LigarOverclock: await Trabalhar(s => [_oc.Ligar(s)]); break;
                 case Acao.LerLuzes: await Mandar("luzes", Luzes.Ver); break;
-                case Acao.PintarLuzes: await Responder(s => Luzes.Pintar(c.Valor, s)); await Mandar("luzes", Luzes.Ver); break;
+                case Acao.PintarLuzes: await Responder(s => Luzes.Pintar(c.Valor, c.Numero, s)); await Mandar("luzes", Luzes.Ver); break;
                 case Acao.LerVentos: await Mandar("ventos", VerVentos); break;
                 case Acao.GirarVento:
                     if (_ocupado) { Enviar("erro", "Espere a tarefa atual terminar."); break; }

@@ -24,6 +24,8 @@ Para voltar atrás: **Desfazer**, depois **Desfazer tudo**. Vale para todos os a
 programas que abrem com o Windows. Arquivo limpo e aplicativo removido não voltam (o aplicativo dá para
 baixar de novo na loja da Microsoft).
 
+Saiu versão nova? O app avisa e tem o botão de baixar. Quem está na 1.2 ou antes precisa baixar uma vez por aqui.
+
 ## O que ele faz
 
 ### Otimizar
@@ -43,7 +45,7 @@ Na RTX 4060 em que foi testado, o núcleo rendeu 4,7% a mais e a memória 2,9%, 
 ![Overclock](tela-overclock.png)
 
 ### LEDs e ventoinhas
-Cor dos LEDs do gabinete e velocidade da ventoinha da placa de vídeo, numa aba só. Se a placa esquentar, a ventoinha acelera sozinha.
+Cor e brilho dos LEDs do gabinete e velocidade da ventoinha da placa de vídeo, numa aba só. Se a placa esquentar, a ventoinha acelera sozinha.
 Funciona com as peças que o app reconhece, e ele avisa quando não dá.
 
 ![LEDs e ventoinhas](tela-leds.png)
@@ -63,7 +65,7 @@ Funciona com as peças que o app reconhece, e ele avisa quando não dá.
 - **Dá para voltar.** O app guarda o valor antigo antes de mexer. **Desfazer tudo** devolve os ajustes.
 - **Ele confere.** Depois de cada mudança, lê de volta e só então diz que deu certo.
 - **Sem número inventado.** O ganho depende do seu PC, então o app mede e mostra. Se algo não funciona na sua máquina, ele diz.
-- **Nada é enviado.** Sem conta, sem anúncio, sem coleta de dados. Ele também não entra no processo de nenhum jogo.
+- **Nada seu é enviado.** Sem conta, sem anúncio, sem coleta de dados. Ao abrir, o app só pergunta ao GitHub se saiu versão nova. Ele também não entra no processo de nenhum jogo.
 
 ## Sobre a beta
 Os ajustes já foram aplicados e desfeitos de verdade em um Windows 11 limpo. Ainda falta testar em mais PCs: placas AMD e Intel,

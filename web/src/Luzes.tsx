@@ -12,8 +12,8 @@ function Leds() {
   const l = useApp(e => e.luzes), t = useRef(0)
   if (!l) return <section><h2>LEDs</h2><p>Procurando as luzes deste PC.</p></section>
   // Vai para a cor nova no clique. Quem arrasta no seletor manda só a última.
-  const pintar = (cor: string) => { useApp.setState({ luzes: { ...l, cor } }); clearTimeout(t.current); t.current = window.setTimeout(() => enviar('luzes.cor', { cor }), 200) }
-  const cor = l.cor?.toUpperCase() ?? null, fora = cor !== null && cor !== APAGADA && !CORES.some(c => c[0] === cor)
+  const pintar = (cor: string, brilho = l.brilho) => { useApp.setState({ luzes: { ...l, cor, brilho, limitada: false } }); clearTimeout(t.current); t.current = window.setTimeout(() => enviar('luzes.cor', { cor, brilho }), 200) }
+  const cor = l.cor?.toUpperCase() ?? null, acesa = cor !== null && cor !== APAGADA, luz = l.brilho === 100 ? 'Máximo' : l.brilho === 10 ? 'Mínimo' : `${l.brilho}%`, fora = acesa && !CORES.some(c => c[0] === cor)
   return (
     <section>
       <h2>LEDs</h2>
@@ -23,6 +23,8 @@ function Leds() {
           <label className="outra"><input type="color" aria-label="Outra cor" value={cor ?? '#FFFFFF'} onChange={e => pintar(e.target.value)} /><span data-ativa={fora}>Outra</span></label>
           <label className="outra"><input type="radio" name="led" checked={cor === APAGADA} aria-label="Apagar" onChange={() => pintar(APAGADA)} /><span>Apagar</span></label>
         </div></fieldset>
+        <ul className="linhas ventos"><li><span><b>Brilho</b><small>{!acesa ? 'Escolha uma cor primeiro.' : l.limitada ? 'Este é o máximo seguro para esta cor. Mais que isso faltaria energia.' : 'Arraste até o fim para a luz mais forte. Ela sobe aos poucos.'}</small></span>
+          <label className="regua"><span aria-hidden>{luz}</span><input type="range" min={10} max={100} step={5} value={l.brilho} disabled={!acesa} aria-label="Brilho dos LEDs" aria-valuetext={luz} style={{ '--p': (l.brilho - 10) / 90 } as CSSProperties} onChange={e => pintar(cor!, +e.target.value)} /></label></li></ul>
         <p>{l.dono ? `Feche o ${l.dono} primeiro. Ele está mandando nas luzes e apagaria a cor daqui.` : 'Muda as fitas e ventoinhas ligadas no controlador Nollie 8. A cor fica nele mesmo com o app fechado.'}</p>
       </>}
       <ul className="linhas">
@@ -79,12 +81,12 @@ export function Luzes() {
 
 const PA = 'M120 96c15-17 18-39 5-59-17 1-29 9-33 20 9 14 13 27 14 43z'
 /** A ventoinha do desenho usa a cor escolhida e gira no ritmo da de verdade. */
-function Desenho({ cor, pct }: { cor: string | null; pct: number }) {
+function Desenho({ cor, brilho, pct }: { cor: string | null; brilho: number; pct: number }) {
   const g = useRef<SVGGElement>(null), acesa = !!cor && cor !== APAGADA
   useEffect(() => { g.current?.getAnimations().forEach(a => a.updatePlaybackRate(pct / 50)) }, [pct])
   return (
     <svg className="helice" viewBox="0 0 240 240" aria-hidden style={{ '--led': acesa ? cor : 'rgb(255 255 255 / .16)' } as CSSProperties}>
-      <circle className="aro" data-acesa={acesa} cx="120" cy="120" r="103" /><circle className="fundo-aro" cx="120" cy="120" r="96" />
+      <circle className="aro" data-acesa={acesa} cx="120" cy="120" r="103" opacity={acesa ? .25 + brilho / 133 : 1} /><circle className="fundo-aro" cx="120" cy="120" r="96" />
       <g ref={g} data-parada={pct === 0}>{Array.from({ length: 7 }, (_, i) => <path key={i} d={PA} transform={`rotate(${(i * 360) / 7} 120 120)`} />)}</g>
       <circle className="miolo" cx="120" cy="120" r="29" />
     </svg>
@@ -95,7 +97,7 @@ export function LuzesLente() {
   const l = useApp(e => e.luzes), v = useApp(e => e.ventos), manuais = v?.itens.filter(i => i.pedido !== null) ?? []
   return (
     <>
-      <Desenho cor={l?.cor ?? null} pct={v?.itens[0]?.pct ?? 40} />
+      <Desenho cor={l?.cor ?? null} brilho={l?.brilho ?? 100} pct={v?.itens[0]?.pct ?? 40} />
       <h2>{v && !v.itens.length ? 'Nenhuma ventoinha para comandar' : manuais.length === 0 ? 'Ventoinhas no automático' : manuais.length === 1 ? `${manuais[0].nome} em ${manuais[0].pct}%` : `${manuais.length} ventoinhas no manual`}</h2>
       <p>{v && !v.itens.length ? 'As ventoinhas deste PC seguem no automático delas. O app não mexe em nada.' : manuais.some(i => i.pct > i.pedido!) ? 'Esquentou, então o app acelerou. Ela volta à sua escolha quando esfriar.' : 'Se passar de 70°, o app acelera sozinho até esfriar. Ao fechar o app, tudo volta ao automático.'}</p>
       {manuais.length > 0 && <div className="pe"><button className="principal" onClick={() => manuais.forEach(i => enviar('vento.girar', { id: i.id, velocidade: 0 }))}>Voltar ao automático</button></div>}

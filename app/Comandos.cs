@@ -68,6 +68,7 @@ public static partial class Comandos
     // A interface manda só a chave; o endereço mora aqui.
     public static readonly IReadOnlyDictionary<string, string> Links = new Dictionary<string, string>
     {
+        ["baixar"] = "https://github.com/GabrielTorres2/ligeirinho-tweaks/releases/latest/download/LigeirinhoTweaks.exe",
         ["pawnio"] = "https://pawnio.eu/",
         ["tela"] = "ms-settings:display-advanced",
         ["isolamento"] = "windowsdefender://coreisolation",
@@ -110,7 +111,7 @@ public static partial class Comandos
                 "max.ligar" when Texto(p, "jogo") is { } j && Max.Jogos.Contains(j) => new(Acao.LigarMax) { Id = j },
                 "max.manter" when Texto(p, "id") is { } i && Resumo().IsMatch(i) && Booleano(p, "ligado") is { } b => new(Acao.ManterNoMax) { Id = i, Ligado = b },
                 "placa.buscar" when Texto(p, "nivel") is { } n && Overclock.Niveis.Any(x => x.Id == n) => new(Acao.BuscarOverclock) { Id = n },
-                "luzes.cor" when Texto(p, "cor") is { } c && Cor().IsMatch(c) => new(Acao.PintarLuzes) { Valor = c },
+                "luzes.cor" when Texto(p, "cor") is { } c && Cor().IsMatch(c) && Inteiro(p, "brilho", 10, 100) is { } b => new(Acao.PintarLuzes) { Valor = c, Numero = b },
                 // Zero é o automático. Quem confere o mínimo de cada ventoinha é o outro lado.
                 "vento.girar" when Texto(p, "id") is { } i && Vento().IsMatch(i) && Inteiro(p, "velocidade", 0, 100) is { } v => new(Acao.GirarVento) { Id = i, Numero = v },
                 "mouse.medir" when Booleano(p, "ligado") is { } b => new(Acao.MedirMouse) { Ligado = b },

@@ -62,6 +62,18 @@ function TelaNova() {
   return <div className="telanova vidro" role="alertdialog" aria-labelledby="tn"><h2 id="tn">A imagem está boa?</h2><p>Sem resposta, a tela volta ao que era em {resta} segundos.</p><button className="principal" autoFocus onClick={() => enviar('tela.confirmar')}>Está boa</button></div>
 }
 
+/** Faixa embaixo do menu quando saiu versão nova. Quem fecha só volta a ver na próxima vez que abrir o app. */
+function VersaoNova({ nova, atual, aoFechar }: { nova: string; atual: string; aoFechar: () => void }) {
+  const [baixou, setBaixou] = useState(false)
+  return (
+    <aside className="nova vidro" role="status">
+      <p><b>{baixou ? 'O navegador está baixando.' : `Saiu a versão ${nova}.`}</b> {baixou ? 'Se ele reclamar, escolha “Manter”. Depois feche este app e abra o arquivo novo. Seus ajustes continuam.' : `A sua é a ${atual} e está desatualizada.`}</p>
+      <button className="secundario" onClick={() => { enviar('link.abrir', { link: 'baixar' }); setBaixou(true) }}>{baixou ? 'Baixar de novo' : 'Baixar a nova'}</button>
+      <button className="quieto" onClick={aoFechar}>{baixou ? 'Fechar aviso' : 'Agora não'}</button>
+    </aside>
+  )
+}
+
 export default function App() {
   const a = useApp(e => e.aparencia), area = useApp(e => e.area), erro = useApp(e => e.erro), conectado = useApp(e => e.conectado), ocupado = useApp(e => e.ocupado)
   const foco = useApp(e => e.janela.foco), calor = useCalor(), apertado = useApp(e => !!e.exame?.fraco.length)
@@ -75,9 +87,9 @@ export default function App() {
     '--vidro': (0.96 - (0.96 - minima) * (a.transparencia / 100)).toFixed(3), '--calor': calor,
     '--destaque': destaque, '--sobre-destaque': contraste(luminancia(destaque), luminancia('#111214')) > 4.5 ? '#111214' : '#fff',
   } as CSSProperties
-  const Tela = TELAS[area]
+  const Tela = TELAS[area], versao = useApp(e => e.versao), [dispensou, setDispensou] = useState(false), nova = !dispensou && versao?.nova
   return (
-    <div ref={ref} className="app" data-barra={a.barra} data-area={area} data-parado={!foco} data-leve={leve} style={estilo}>
+    <div ref={ref} className="app" data-barra={a.barra} data-area={area} data-parado={!foco} data-leve={leve} data-nova={!!nova} style={estilo}>
       <div className="fundo" data-luzes={!url} style={{ backgroundImage: url ? `url(${url})` : undefined, filter: url ? `blur(${a.desfoque}px) brightness(${brilho})` : `brightness(${brilho})` }}>{!url && <><i /><i /><i /><i /></>}</div>
       <header className="topo vidro">
         <span className="marca"><img src={logo} alt="" /><span>Ligeirinho <small>Tweaks</small></span></span>
@@ -91,6 +103,7 @@ export default function App() {
       <nav className="barra vidro" aria-label="Áreas do app">
         {AREAS.map(([id, nome]) => <button key={id} aria-current={area === id || (area === 'max' && id === 'jogos') ? 'page' : undefined} disabled={ocupado && area !== id} onClick={() => irPara(id)} aria-label={nome}>{id === 'luzes' ? <>LEDs<span> e ventoinhas</span></> : nome}</button>)}
       </nav>
+      {nova && <VersaoNova nova={nova} atual={versao!.atual} aoFechar={() => setDispensou(true)} />}
       <div className="telas" key={area}>{conectado ? <Tela /> : <main className="laje vidro"><h1>Abra pelo aplicativo</h1><p>Esta tela só funciona dentro do Ligeirinho Tweaks.</p></main>}</div>
       <TelaNova />
       <div role="status" className="erro" data-ver={!!erro}>{erro}</div>

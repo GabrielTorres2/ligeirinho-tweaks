@@ -63,12 +63,13 @@ O que se mexe nesta aba vale na hora.
 
 ![LEDs e ventoinhas](tela-leds.png)
 
-- **LEDs**: troca a cor das fitas e ventoinhas ligadas num controlador Nollie 8, com os mesmos comandos do programa do fabricante. Teclados, mouses e outros aparelhos com Iluminação Dinâmica trocam de cor na página do próprio Windows 11, e o app leva até ela. O resto obedece só ao programa da marca, e o app diz isso.
+- **LEDs**: troca a cor e o brilho das fitas e ventoinhas ligadas num controlador Nollie 8, com os mesmos comandos do programa do fabricante. Teclados, mouses e outros aparelhos com Iluminação Dinâmica trocam de cor na página do próprio Windows 11, e o app leva até ela. O resto obedece só ao programa da marca, e o app diz isso.
 - **Placa de vídeo NVIDIA**: velocidade da ventoinha pelas funções oficiais da NVIDIA, nunca abaixo de 30%.
 - **Processador e gabinete**: precisa do driver gratuito PawnIO. Bomba de água fica de fora, e placas-mãe com chip NCT668x também, porque nelas a ventoinha não volta ao automático.
 - Enquanto a ventoinha está no manual, o app olha a temperatura a cada 2 segundos. Acima de 70 graus ele acelera sozinho e chega a 100% nos 88. Fechou o app, tudo volta ao automático.
 - Provado numa RTX 4060: a ventoinha foi a 60%, 80% e 40% (de 1.000 a 2.700 giros por minuto) e voltou sozinha ao automático ao soltar e ao fechar.
-- Provado num Nollie 8: a cor mudou e continuou depois de o programa fechar.
+- Provado num Nollie 8: a cor mudou e continuou depois de o programa fechar. O plugin do fabricante fixa a cor com só 10% de brilho.
+- O app sobe esse brilho aos poucos e lê a voltagem que o próprio controlador informa. Para antes de 4,75 V, o mínimo do padrão ATX para os 5 V. No PC do teste, o branco total derrubava para 4,45 V; o app parou em 41%, com 4,78 V. Cores puras puxam menos energia e vão mais longe. Se o controlador não informar a voltagem, fica no brilho de fábrica.
 - Ainda não provado: a cor continuar depois de reiniciar o PC, a aceleração automática com a placa quente de verdade (só em simulação), ventoinhas da placa-mãe e aparelhos com Iluminação Dinâmica.
 
 ## Testes
@@ -87,7 +88,8 @@ quando todas as medidas de um lado ficam acima de todas do outro. Se um teste ai
 Limpar registro, desligar Defender, firewall ou Windows Update, apagar o arquivo de paginação,
 mexer em serviços ou esvaziar a memória sem você pedir, tocar em Downloads, documentos, senhas ou abas do navegador, enviar dados, entrar no processo de um jogo.
 A interface só pode pedir ações de uma lista fixa, e nada de fora do app é carregado.
-O app só usa a internet quando você clica em **Medir agora**: aí ele fala com o teste de velocidade da Cloudflare
+Ao abrir, o app pergunta ao GitHub qual é a última versão publicada. Nada do PC vai nesse pedido, e ele não baixa nem troca nada sozinho.
+Fora isso, só usa a internet quando você clica em **Medir agora**: aí ele fala com o teste de velocidade da Cloudflare
 (até 1,2 GB) e compara servidores de DNS.
 
 ## Cada ajuste
@@ -104,7 +106,7 @@ Em 25/12/2026, na Área Restrita do Windows (Windows Sandbox, Windows 11), que �
 - o Modo MAX ligando e devolvendo tudo, inclusive com o app encerrado no meio;
 - o `LigeirinhoTweaks.exe` aberto num Windows limpo: Otimizar e Desfazer tudo pelos botões.
 
-O teste é o `testes/AoVivoTestes.cs`. Ele se recusa a rodar fora da Área Restrita. As exceções são o overclock, a ventoinha e os LEDs, que precisam das peças de verdade e só rodam quando alguém pede por `TEMPERA_OVERCLOCK` e `TEMPERA_VENTO`.
+O teste é o `testes/AoVivoTestes.cs`. Ele se recusa a rodar fora da Área Restrita. As exceções são o overclock, a ventoinha e os LEDs, que precisam das peças de verdade e só rodam quando alguém pede por `TEMPERA_OVERCLOCK`, `TEMPERA_VENTO` e `TEMPERA_COR`.
 
 ## Ainda não testado
 Placas AMD e Intel, notebooks, Wi-Fi, Windows 10, disco mecânico, Modo MAX apagando outros monitores, remoção de apps do Windows, troca de frequência
