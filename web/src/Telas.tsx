@@ -5,6 +5,7 @@ import { Icone } from './Icone.tsx'
 import { diagnosticar, manchete, planejar, type Item } from './regras.ts'
 import { com, nomeCurto, num, plural, quando, tam, tamanho, temp } from './texto.ts'
 import { Internet, InternetLente, Jogos, JogosLente, Resposta, RespostaLente } from './Desempenho.tsx'
+import { Luzes, LuzesLente } from './Luzes.tsx'
 import { Max, MaxLente } from './Max.tsx'
 import { Overclock, OverclockLente } from './Overclock.tsx'
 import type { Ajuste, Area, Mudanca, Perfil, Resultado } from './tipos.ts'
@@ -418,6 +419,6 @@ function AparenciaLente() {
 
 const duas = (Laje: () => ReactNode, Lente: () => ReactNode) => () => <Duas conteudo={<Laje />}><Lente /></Duas>
 export const TELAS: Record<Area, () => ReactNode> = {
-  inicio: Inicio, max: duas(Max, MaxLente), jogos: duas(Jogos, JogosLente), overclock: duas(Overclock, OverclockLente), resposta: duas(Resposta, RespostaLente), internet: duas(Internet, InternetLente), limpeza: duas(Limpeza, LimpezaLente), programas: duas(Programas, ProgramasLente), ajustes: duas(Ajustes, AjustesLente),
+  inicio: Inicio, max: duas(Max, MaxLente), jogos: duas(Jogos, JogosLente), overclock: duas(Overclock, OverclockLente), luzes: duas(Luzes, LuzesLente), resposta: duas(Resposta, RespostaLente), internet: duas(Internet, InternetLente), limpeza: duas(Limpeza, LimpezaLente), programas: duas(Programas, ProgramasLente), ajustes: duas(Ajustes, AjustesLente),
   monitor: duas(Monitor, MonitorLente), tempo: duas(Tempo, TempoLente), aparencia: duas(Aparencia, AparenciaLente),
 }

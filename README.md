@@ -65,15 +65,29 @@ A **Integridade de Memória** pode ser desligada em Ajustes, com aviso e dois cl
 Só placas de vídeo NVIDIA, pela interface oficial dela (NVML, a mesma que o driver instala). O app sobe núcleo e memória em degraus pequenos,
 faz a placa repetir uma conta sob carga e confere a resposta a cada degrau. Errou, esquentou demais, o driver caiu ou a memória ficou mais lenta: ele recua.
 No fim há uma prova longa, e o overclock só fica se o ganho medido for maior que a variação normal.
+O botão é **Ativar overclock**: na primeira vez ele testa, depois liga e desliga na hora.
 
 ![Overclock](tela-overclock.png)
 
 - **Forte**: até +150 MHz no núcleo e +1000 na memória, uns 5 minutos. **Insano**: até +300 e +3000, uns 10 minutos, e só começa segurando o botão por 3 segundos.
-- Provado até agora só numa RTX 4060, no Forte: +4,7% no núcleo e +2,9% na memória, no teste do app. O Insano e as outras placas ainda não foram provados.
+- Provado até agora só numa RTX 4060, no Forte: +4,7% no núcleo e +2,9% na memória, no teste do app. O Insano, as outras placas e o botão de ligar e desligar na hora ainda não foram provados numa placa real.
 - Notebook vai só até a metade disso, e nunca na bateria.
 - Não mexe em tensão, ventoinha nem proteção de temperatura.
 - O driver esquece o overclock quando o PC desliga. O app liga de novo ao ser aberto, menos se o PC ou o vídeo travou desde a última vez.
 - Processador e memória do PC só pela BIOS: o app explica qual opção procurar e reinicia direto nela.
+
+## LEDs e ventoinhas
+O que se mexe nesta aba vale na hora.
+
+![LEDs e ventoinhas](tela-leds.png)
+
+- **LEDs**: troca a cor das fitas e ventoinhas ligadas num controlador Nollie 8, com os mesmos comandos do programa do fabricante. Teclados, mouses e outros aparelhos com Iluminação Dinâmica trocam de cor na página do próprio Windows 11, e o app leva até ela. O resto obedece só ao programa da marca, e o app diz isso.
+- **Placa de vídeo NVIDIA**: velocidade da ventoinha pelas funções oficiais da NVIDIA, nunca abaixo de 30%.
+- **Processador e gabinete**: precisa do driver gratuito PawnIO. Bomba de água fica de fora, e placas-mãe com chip NCT668x também, porque nelas a ventoinha não volta ao automático.
+- Enquanto a ventoinha está no manual, o app olha a temperatura a cada 2 segundos. Acima de 70 graus ele acelera sozinho e chega a 100% nos 88. Fechou o app, tudo volta ao automático.
+- Provado numa RTX 4060: a ventoinha foi a 60%, 80% e 40% (de 1.000 a 2.700 giros por minuto) e voltou sozinha ao automático ao soltar e ao fechar.
+- Provado num Nollie 8: a cor mudou e continuou depois de o programa fechar.
+- Ainda não provado: a cor continuar depois de reiniciar o PC, a aceleração automática com a placa quente de verdade (só em simulação), ventoinhas da placa-mãe e aparelhos com Iluminação Dinâmica.
 
 ## Testes
 O que os tutoriais prometem sem prova fica na aba **Testes**, em Jogos. Otimizar e Modo MAX nunca ligam nada dali.
@@ -108,7 +122,7 @@ Em 25/12/2026, na Área Restrita do Windows (Windows Sandbox, Windows 11), que �
 - o Modo MAX ligando e devolvendo tudo, inclusive com o app encerrado no meio;
 - o `LigeirinhoTweaks.exe` aberto num Windows limpo: Otimizar e Desfazer tudo pelos botões.
 
-O teste é o `testes/AoVivoTestes.cs`. Ele se recusa a rodar fora da Área Restrita. A exceção é o overclock, que precisa da placa de verdade e só roda quando alguém pede por `TEMPERA_OVERCLOCK`.
+O teste é o `testes/AoVivoTestes.cs`. Ele se recusa a rodar fora da Área Restrita. As exceções são o overclock, a ventoinha e os LEDs, que precisam das peças de verdade e só rodam quando alguém pede por `TEMPERA_OVERCLOCK` e `TEMPERA_VENTO`.
 
 ## Ainda não testado
 Placas AMD e Intel, notebooks, Wi-Fi, Windows 10, disco mecânico, Modo MAX apagando outros monitores, remoção de apps do Windows, troca de frequência
@@ -116,7 +130,7 @@ da tela com volta automática e medição de FPS em um jogo real. A instalação
 Restrita não deixa a Microsoft terminar; falta ver num PC comum.
 
 ## Ficou para depois
-Overclock em placas AMD e Intel, curva da ventoinha e ajuste manual, SSD (TRIM e saúde), ajustes próprios das placas AMD e Intel, assinatura digital e a cena 3D (`versao-2/`).
+Overclock e ventoinha em placas AMD e Intel, ajuste manual do overclock, LEDs de outras marcas, SSD (TRIM e saúde), ajustes próprios das placas AMD e Intel, assinatura digital e a cena 3D (`versao-2/`).
 
 ## Para desenvolver
 Precisa do SDK do .NET 10 e do Node.

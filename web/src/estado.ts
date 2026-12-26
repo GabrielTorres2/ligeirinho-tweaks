@@ -1,6 +1,6 @@
 import { create } from 'zustand'
 import type { Item } from './regras.ts'
-import type { Achado, Andamento, AppExtra, AppInicio, Aparencia, Area, Diario, EstadoJogo, EstadoMax, Exame, Fase, Ganho, Hardware, ItemDoJogo, JogoMax, Leitura, Medida, MedidaFps, MedidaRede, Perfil, Periferico, Placa, PlanoMax, Programa, Resultado, Sistema } from './tipos.ts'
+import type { Achado, Andamento, AppExtra, AppInicio, Aparencia, Area, Diario, EstadoJogo, EstadoMax, Exame, Fase, Ganho, Hardware, ItemDoJogo, JogoMax, Leitura, Luzes, Medida, MedidaFps, MedidaRede, Perfil, Periferico, Placa, PlanoMax, Programa, Resultado, Sistema, Ventos } from './tipos.ts'
 
 interface Estado {
   conectado: boolean
@@ -9,6 +9,7 @@ interface Estado {
   programas: Programa[] | null; ganhos: Ganho[] | null; jogo: EstadoJogo | null; fps: MedidaFps[]; rede: MedidaRede | null; fase: Fase | null; entrada: Periferico[] | null; mouse: { agora: number; maximo: number } | null; tela: number
   plano: PlanoMax | null; max: EstadoMax | null; valorant: ItemDoJogo[]
   placa: Placa | null; andamento: Andamento | null; achado: Achado | null; nivel: 'forte' | 'insano'
+  luzes: Luzes | null; ventos: Ventos | null
   aparencia: Aparencia
   janela: { foco: boolean; minimizada: boolean; maximizada: boolean }
   erro: string | null
@@ -28,7 +29,7 @@ export const PADRAO: Aparencia = { intensidade: 70, desfoque: 6, transparencia: 
 export const useApp = create<Estado>(() => ({
   conectado: false, hardware: null, sistema: null, leitura: null, historico: [], exame: null, limpeza: null, inicio: null, apps: null, diario: null,
   programas: null, ganhos: null, jogo: null, fps: [], rede: null, fase: null, entrada: null, mouse: null, tela: 0, plano: null, max: null, valorant: [],
-  placa: null, andamento: null, achado: null, nivel: 'forte',
+  placa: null, andamento: null, achado: null, nivel: 'forte', luzes: null, ventos: null,
   aparencia: PADRAO, janela: { foco: true, minimizada: false, maximizada: false }, erro: null, area: 'inicio',
   perfil: 'equilibrado', fora: {}, limpar: {}, restaurar: true, remover: {}, aba: 'abrem', abaJogo: 'geral', jogoMax: null, foco: null, pedido: null, ocupado: false, passos: {}, retorno: null,
 }))
@@ -39,13 +40,14 @@ export function irPara(area: Area) {
   por({ area, retorno: null, pedido: null, passos: {} })
   if (area === 'programas' && !ver().apps) enviar('apps.ler')
   if (area === 'jogos') enviar('desempenho.ler')
+  if (area === 'luzes') enviar('luzes.ler')
   if (area === 'max' || area === 'programas') enviar('max.ver')
 }
 
 // ---- Ponte com o Windows. Só IDs da lista fixa; o outro lado recusa qualquer outra coisa. ----
 type Id = 'app.pronto' | 'janela.minimizar' | 'janela.maximizar' | 'janela.fechar' | 'aparencia.salvar' | 'aparencia.escolherFundo' | 'aparencia.removerFundo' | 'link.abrir'
   | 'exame.fazer' | 'otimizar' | 'ajuste.mudar' | 'limpeza.executar' | 'inicio.ler' | 'inicio.mudar' | 'apps.ler' | 'apps.remover' | 'tempo.desfazer' | 'tempo.desfazerTudo' | 'modo.simulacao'
-  | 'desempenho.ler' | 'programa.fechar' | 'jogo.escolher' | 'jogo.automatico' | 'fps.medir' | 'rede.medir' | 'medida.parar' | 'mouse.medir' | 'tela.confirmar' | 'max.ver' | 'max.manter' | 'max.ligar' | 'max.desligar' | 'pc.reiniciar' | 'tempo.desfazerTestes' | 'memoria.esvaziar' | 'servicos.parar' | 'placa.buscar' | 'pc.bios'
+  | 'desempenho.ler' | 'programa.fechar' | 'jogo.escolher' | 'jogo.automatico' | 'fps.medir' | 'rede.medir' | 'medida.parar' | 'mouse.medir' | 'tela.confirmar' | 'max.ver' | 'max.manter' | 'max.ligar' | 'max.desligar' | 'pc.reiniciar' | 'tempo.desfazerTestes' | 'memoria.esvaziar' | 'servicos.parar' | 'placa.buscar' | 'placa.ligar' | 'pc.bios' | 'luzes.ler' | 'luzes.cor' | 'ventos.ler' | 'vento.girar'
 interface WebView { postMessage(m: string): void; addEventListener(t: 'message', f: (e: MessageEvent) => void): void }
 const webview = (window as unknown as { chrome?: { webview?: WebView } }).chrome?.webview
 
@@ -83,7 +85,7 @@ function receber({ tipo, dados }: { tipo: string; dados: any }) {
   else if (tipo === 'exame') por(s => ({ exame: dados, ...(!s.exame && dados.fraco.length && s.perfil === 'equilibrado' && { perfil: 'competitivo' as const }) }))   // PC apertado já começa no perfil mais forte
   else if (tipo === 'fase') por({ fase: dados.fase ? dados : null })
   else if (tipo === 'tela') por({ tela: dados.espera })
-  else if (['jogo', 'plano', 'rede', 'entrada', 'mouse', 'hardware', 'sistema', 'aparencia', 'janela', 'limpeza', 'apps', 'diario', 'placa', 'andamento', 'achado'].includes(tipo)) por({ [tipo]: dados })
+  else if (['jogo', 'plano', 'rede', 'entrada', 'mouse', 'hardware', 'sistema', 'aparencia', 'janela', 'limpeza', 'apps', 'diario', 'placa', 'andamento', 'achado', 'luzes', 'ventos'].includes(tipo)) por({ [tipo]: dados })
 }
 
 let salvar = 0
@@ -101,7 +103,7 @@ export async function conectar() {
   } else if (import.meta.env.DEV) {
     // Só no servidor de desenvolvimento: uma captura real do `--diagnostico`. Não entra no aplicativo.
     const c = (await import('../dev/captura.json')).default as any
-    por({ conectado: true, hardware: c.hardware, sistema: c.sistema, exame: c.exame, limpeza: c.limpeza, inicio: c.inicio, apps: c.apps, diario: { simulacao: true, ilegivel: false, testes: [], itens: [] }, ...c.desempenho, plano: c.plano, placa: { impedimento: null, ativo: null, numero: null }, entrada: c.entrada, rede: c.rede, jogo: { automatico: false, jogo: null, freados: [], fechados: [], memoria: 0, simulacao: true } })
+    por({ conectado: true, hardware: c.hardware, sistema: c.sistema, exame: c.exame, limpeza: c.limpeza, inicio: c.inicio, apps: c.apps, diario: { simulacao: true, ilegivel: false, testes: [], itens: [] }, ...c.desempenho, plano: c.plano, placa: { impedimento: null, ativo: null, numero: null, aprovado: null }, luzes: { nollie: 1, windows: [], telaDoWindows: true, dono: null, cor: '#8C00FF' }, ventos: { itens: [{ id: 'placa-de-video', nome: 'Placa de vídeo', min: 30, pct: 60, rpm: 1890, temp: 52, pedido: 60 }], falta: 'pawnio' }, entrada: c.entrada, rede: c.rede, jogo: { automatico: false, jogo: null, freados: [], fechados: [], memoria: 0, simulacao: true } })
     receber({ tipo: 'leitura', dados: c.leitura })
     ;(window as any).app = useApp
   }

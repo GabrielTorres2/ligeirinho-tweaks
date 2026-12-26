@@ -6,7 +6,7 @@ import { LIMITES, contraste, destaqueVisivel, luminancia, opacidadeMinima } from
 import { TELAS } from './Telas.tsx'
 import type { Area } from './tipos.ts'
 
-const AREAS: [Area, string][] = [['inicio', 'Início'], ['jogos', 'Jogos'], ['overclock', 'Overclock'], ['resposta', 'Resposta'], ['internet', 'Internet'], ['limpeza', 'Limpeza'], ['programas', 'Programas'], ['ajustes', 'Ajustes'], ['monitor', 'Monitor'], ['tempo', 'Desfazer']]
+const AREAS: [Area, string][] = [['inicio', 'Início'], ['jogos', 'Jogos'], ['overclock', 'Overclock'], ['luzes', 'LEDs e ventoinhas'], ['resposta', 'Resposta'], ['internet', 'Internet'], ['limpeza', 'Limpeza'], ['programas', 'Programas'], ['ajustes', 'Ajustes'], ['monitor', 'Monitor'], ['tempo', 'Desfazer']]
 const VIDRO = '#1b1c1e', TEXTO = '#b6b9bd', LUZES = 0.5   // LUZES: ponto mais claro das luzes padrão
 
 /** Ponto mais claro da imagem de fundo, para o vidro escurecer só o necessário. */
@@ -89,7 +89,7 @@ export default function App() {
         </div>
       </header>
       <nav className="barra vidro" aria-label="Áreas do app">
-        {AREAS.map(([id, nome]) => <button key={id} aria-current={area === id || (area === 'max' && id === 'jogos') ? 'page' : undefined} disabled={ocupado && area !== id} onClick={() => irPara(id)}>{nome}</button>)}
+        {AREAS.map(([id, nome]) => <button key={id} aria-current={area === id || (area === 'max' && id === 'jogos') ? 'page' : undefined} disabled={ocupado && area !== id} onClick={() => irPara(id)} aria-label={nome}>{id === 'luzes' ? <>LEDs<span> e ventoinhas</span></> : nome}</button>)}
       </nav>
       <div className="telas" key={area}>{conectado ? <Tela /> : <main className="laje vidro"><h1>Abra pelo aplicativo</h1><p>Esta tela só funciona dentro do Ligeirinho Tweaks.</p></main>}</div>
       <TelaNova />

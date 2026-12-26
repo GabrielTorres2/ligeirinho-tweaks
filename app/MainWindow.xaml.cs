@@ -28,6 +28,8 @@ public partial class MainWindow : Window
     readonly ModoJogo _jogo;
     readonly Max _max;
     readonly Overclock _oc;
+    readonly Ventoinhas _vento;
+    volatile Sensores? _sensores;
     CancellationTokenSource? _medida;   // teste de internet ou de FPS em andamento, um por vez
     RitmoDoMouse? _mouse;
     DispatcherTimer? _telaNova;
@@ -47,6 +49,7 @@ public partial class MainWindow : Window
         }
         _motor = new(_diario, id => Catalogo.Achar(id) ?? Inicio.Achar(id) ?? Overclock.Achar(id));
         _oc = new(_motor, _diario, Preferencias.PastaPadrao);
+        _vento = new(() => [.. Placa.Ventoinhas(), .. _sensores?.DaPlacaMae() ?? []], Preferencias.PastaPadrao, aviso => Dispatcher.BeginInvoke(() => Enviar("erro", aviso)));
         _jogo = new(_escolhas, () => _pref.Simulacao, e => Dispatcher.BeginInvoke(() => Enviar("jogo", e)), c => Abrir(c));
         _max = new(_motor, _diario, Preferencias.PastaPadrao, e => Dispatcher.BeginInvoke(() => MaxMudou(e)));
         Loaded += async (_, _) => await Iniciar();
@@ -61,8 +64,8 @@ public partial class MainWindow : Window
             if (Web.CoreWebView2 is { } w) w.MemoryUsageTargetLevel = WindowState == WindowState.Minimized ? CoreWebView2MemoryUsageTargetLevel.Low : CoreWebView2MemoryUsageTargetLevel.Normal;
             AvisarJanela();
         };
-        Closed += (_, _) => { _fim.Cancel(); _visivel.Set(); _mouse?.Dispose(); _oc.Abortar(); lock (_jogo) _jogo.Terminar(); if (_max.Ativo) _max.Desligar(); };
-        AppDomain.CurrentDomain.UnhandledException += (_, _) => { _oc.Abortar(); if (_max.Ativo) _max.Desligar(); };   // o app caiu no meio do jogo: a pessoa não fica sem área de trabalho
+        Closed += (_, _) => { _fim.Cancel(); _visivel.Set(); _mouse?.Dispose(); _oc.Abortar(); _vento.Dispose(); lock (_jogo) _jogo.Terminar(); if (_max.Ativo) _max.Desligar(); };
+        AppDomain.CurrentDomain.UnhandledException += (_, _) => { _oc.Abortar(); _vento.SoltarTudo(); if (_max.Ativo) _max.Desligar(); };   // o app caiu no meio do jogo: a pessoa não fica sem área de trabalho
         _ = VigiarJogo();
     }
 
@@ -193,6 +196,7 @@ public partial class MainWindow : Window
                     Enviar("max", _max.Estado);
                     if (await Task.Run(_max.Recuperar) is { } falta) Enviar("erro", falta.Length == 0 ? "O Modo MAX tinha parado no meio. Já devolvi tudo como estava." : $"Do último Modo MAX, faltou voltar: {string.Join(", ", falta)}.");
                     if (await Task.Run(_oc.Retomar) is { } avisoOc) { Enviar("erro", avisoOc); EnviarDiario(); }
+                    if (await Task.Run(_vento.Retomar) is { } avisoVento) Enviar("erro", avisoVento);
                     await Task.WhenAll(Mandar("placa", VerPlaca), Mandar("hardware", Hardware.Detectar), Mandar("sistema", EstadoWindows.Ler), Mandar("inicio", LerInicio), Examinar(), Mandar("entrada", Entrada.Ler), LerDesempenho());
                     if (!_lendo) { _lendo = true; new Thread(LerSensores) { IsBackground = true, Name = "Sensores", Priority = ThreadPriority.BelowNormal }.Start(); }
                     break;
@@ -226,6 +230,14 @@ public partial class MainWindow : Window
                         (var r, achado) = _oc.Buscar(c.Id, x => Dispatcher.BeginInvoke(() => Enviar("andamento", x)), ct);
                         return [r];
                     }, () => { Enviar("achado", achado!); return Task.CompletedTask; }));
+                    break;
+                case Acao.LigarOverclock: await Trabalhar(s => [_oc.Ligar(s)]); break;
+                case Acao.LerLuzes: await Mandar("luzes", Luzes.Ver); break;
+                case Acao.PintarLuzes: await Responder(s => Luzes.Pintar(c.Valor, s)); await Mandar("luzes", Luzes.Ver); break;
+                case Acao.LerVentos: await Mandar("ventos", VerVentos); break;
+                case Acao.GirarVento:
+                    if (_ocupado) { Enviar("erro", "Espere a tarefa atual terminar."); break; }
+                    await Responder(s => _vento.Girar(c.Id, c.Numero, s)); await Mandar("ventos", VerVentos);
                     break;
                 case Acao.MudarSimulacao: _pref.Simulacao = c.Ligado; EnviarDiario(); break;
                 case Acao.Examinar: await Examinar(); break;
@@ -286,6 +298,16 @@ public partial class MainWindow : Window
             Enviar("erro", c.Acao == Acao.EscolherFundo ? "Não consegui abrir essa imagem. Tente outra, em JPG ou PNG." : "O Windows não deixou terminar essa ação. O que já tinha mudado está em Desfazer.");
         }
     }
+
+    /// <summary>Para o que se arrasta e muda na hora: sem tela de resultado, só fala se não deu certo.</summary>
+    async Task Responder(Func<bool, Resultado> fazer)
+    {
+        var simulacao = _pref.Simulacao;
+        var r = await Task.Run(() => fazer(simulacao));
+        if (r.Estado is not ("feito" or "igual")) Enviar("erro", r.Mensagem!);
+    }
+
+    object VerVentos() => new { itens = _vento.Ver(), falta = _sensores is { } s ? s.FaltaNaPlacaMae() : "lendo" };   // os sensores levam alguns segundos para abrir
 
     /// <param name="reler">Outra lista que esta tarefa muda e a tela está mostrando.</param>
     async Task Trabalhar(Func<bool, Resultado[]> tarefa, Func<Task>? reler = null)
@@ -357,7 +379,7 @@ public partial class MainWindow : Window
     AppInicio[] LerInicio() => Inicio.Ler(_diario.Itens.Where(m => m.Ativa).Select(m => m.Alvo).ToHashSet());
     Task Examinar() => Task.WhenAll(Task.Run(Laboratorio.AcertarRelogio), Mandar("exame", Exame.Fazer), Mandar("limpeza", Limpeza.Medir));
 
-    object VerPlaca() { var a = _diario.Ativa(Overclock.Id); return new { impedimento = _oc.Impedimento(), ativo = a?.DepoisRotulo, numero = a?.Id }; }
+    object VerPlaca() { var a = _diario.Ativa(Overclock.Id); return new { impedimento = _oc.Impedimento(), ativo = a?.DepoisRotulo, numero = a?.Id, aprovado = _oc.RotuloAprovado() }; }
 
     Resultado RemoverApp(string id, bool simulacao)
     {
@@ -388,6 +410,7 @@ public partial class MainWindow : Window
         try
         {
             using var s = new Sensores();
+            _sensores = s;
             while (!ct.IsCancellationRequested)
             {
                 _visivel.Wait(ct);

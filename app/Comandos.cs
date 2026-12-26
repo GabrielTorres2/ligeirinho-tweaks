@@ -6,7 +6,8 @@ namespace Tempera;
 public enum Acao { Pronto, Minimizar, Maximizar, Fechar, SalvarAparencia, EscolherFundo, RemoverFundo, RelerWindows, AbrirLink,
     Examinar, Otimizar, MudarAjuste, Limpar, LerInicio, MudarInicio, LerApps, RemoverApps, Desfazer, DesfazerTudo, MudarSimulacao,
     LerDesempenho, FecharPrograma, EscolherNoJogo, LigarModoJogo, MedirFps, MedirRede, PararMedida, LerEntrada, MedirMouse, ConfirmarTela, VerMax, LigarMax, DesligarMax, ManterNoMax, ReiniciarPc,
-    DesfazerTestes, EsvaziarMemoria, PararServicos, BuscarOverclock, ReiniciarNaBios }
+    DesfazerTestes, EsvaziarMemoria, PararServicos, BuscarOverclock, LigarOverclock, ReiniciarNaBios,
+    LerLuzes, PintarLuzes, LerVentos, GirarVento }
 
 public record Aparencia(int Intensidade, int Desfoque, int Transparencia, string Destaque, string Barra, string Cena)
 {
@@ -59,6 +60,9 @@ public static partial class Comandos
         ["memoria.esvaziar"] = Acao.EsvaziarMemoria,
         ["servicos.parar"] = Acao.PararServicos,
         ["pc.bios"] = Acao.ReiniciarNaBios,
+        ["placa.ligar"] = Acao.LigarOverclock,
+        ["luzes.ler"] = Acao.LerLuzes,
+        ["ventos.ler"] = Acao.LerVentos,
     };
 
     // A interface manda só a chave; o endereço mora aqui.
@@ -68,6 +72,7 @@ public static partial class Comandos
         ["tela"] = "ms-settings:display-advanced",
         ["isolamento"] = "windowsdefender://coreisolation",
         ["defender"] = "windowsdefender://threatsettings",
+        ["luzes"] = "ms-settings:personalization-lighting",
         ["loja"] = "ms-windows-store://home",
         ["nvidia"] = "https://www.nvidia.com/pt-br/drivers/",
         ["amd"] = "https://www.amd.com/pt/support/download/drivers.html",
@@ -105,6 +110,9 @@ public static partial class Comandos
                 "max.ligar" when Texto(p, "jogo") is { } j && Max.Jogos.Contains(j) => new(Acao.LigarMax) { Id = j },
                 "max.manter" when Texto(p, "id") is { } i && Resumo().IsMatch(i) && Booleano(p, "ligado") is { } b => new(Acao.ManterNoMax) { Id = i, Ligado = b },
                 "placa.buscar" when Texto(p, "nivel") is { } n && Overclock.Niveis.Any(x => x.Id == n) => new(Acao.BuscarOverclock) { Id = n },
+                "luzes.cor" when Texto(p, "cor") is { } c && Cor().IsMatch(c) => new(Acao.PintarLuzes) { Valor = c },
+                // Zero é o automático. Quem confere o mínimo de cada ventoinha é o outro lado.
+                "vento.girar" when Texto(p, "id") is { } i && Vento().IsMatch(i) && Inteiro(p, "velocidade", 0, 100) is { } v => new(Acao.GirarVento) { Id = i, Numero = v },
                 "mouse.medir" when Booleano(p, "ligado") is { } b => new(Acao.MedirMouse) { Ligado = b },
                 "modo.simulacao" when Booleano(p, "ligado") is { } b => new(Acao.MudarSimulacao) { Ligado = b },
                 _ => null,
@@ -145,5 +153,8 @@ public static partial class Comandos
     private static partial Regex Resumo();
 
     [GeneratedRegex(@"\A#[0-9a-fA-F]{6}\z")]
-    private static partial Regex Cor();
+    internal static partial Regex Cor();
+
+    [GeneratedRegex(@"\A(placa-de-video|mae-[0-9]{1,2})\z")]
+    private static partial Regex Vento();
 }

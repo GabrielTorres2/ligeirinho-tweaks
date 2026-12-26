@@ -12,17 +12,22 @@ public record Periferico(string Tipo, string Nome, double Ms);
 /// <summary>Lê, direto do controlador USB, o ritmo de cada mouse e teclado; e conta os avisos que o mouse manda de verdade. Só leitura.</summary>
 public static unsafe partial class Entrada
 {
-    static Guid Hub = new("f18a0e88-c30c-11d0-8815-00a0c906bed8");   // GUID_DEVINTERFACE_USB_HUB
+    static readonly Guid Hub = new("f18a0e88-c30c-11d0-8815-00a0c906bed8");   // GUID_DEVINTERFACE_USB_HUB
     // CTL_CODE(FILE_DEVICE_USB, 258 / 274 / 260, METHOD_BUFFERED, FILE_ANY_ACCESS)
     const uint InfoDoHub = 0x220408, InfoDaPorta = 0x220448, Descritor = 0x220410;
+
+    /// <summary>Os aparelhos ligados agora que respondem por esta interface do Windows.</summary>
+    internal static string[] Caminhos(Guid classe)
+    {
+        if (CM_Get_Device_Interface_List_SizeW(out var tam, ref classe, null, 0) != 0 || tam < 2) return [];
+        var nomes = new char[tam];
+        fixed (char* p = nomes) return CM_Get_Device_Interface_ListW(ref classe, null, p, tam, 0) != 0 ? [] : new string(nomes).Split('\0', StringSplitOptions.RemoveEmptyEntries);
+    }
 
     public static Periferico[] Ler()
     {
         var lista = new List<Periferico>();
-        if (CM_Get_Device_Interface_List_SizeW(out var tam, ref Hub, null, 0) != 0 || tam < 2) return [];
-        var nomes = new char[tam];
-        fixed (char* p = nomes) if (CM_Get_Device_Interface_ListW(ref Hub, null, p, tam, 0) != 0) return [];
-        foreach (var caminho in new string(nomes).Split('\0', StringSplitOptions.RemoveEmptyEntries))
+        foreach (var caminho in Caminhos(Hub))
         {
             var h = CreateFileW(caminho, 0, 3, 0, 3, 0, 0);   // sem pedir leitura nem escrita: só perguntas
             if (h == -1) continue;

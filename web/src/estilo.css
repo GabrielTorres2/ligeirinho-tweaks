@@ -109,6 +109,11 @@ section { margin-top: 26px } .plano { margin-top: 0 } .laje section > h2 { font-
 .segura { position: relative; overflow: hidden; touch-action: none } .segura span { position: relative } .segura::before { content: ''; position: absolute; inset: 0; background: #ff9d7d; scale: 0 1; transform-origin: 0; transition: scale .25s } .segura[data-indo=true]::before { scale: 1 1; transition: scale 3s linear }
 .laje .trilho + p { margin-top: 12px }
 
+/* ---- LEDs e ventoinhas ---- */
+.leds { margin: 14px 0 12px } .leds > div { flex-wrap: wrap } .ventos .regua > span { display: block; font-size: 15px; color: var(--apagado) } .ventos input:disabled { opacity: .5 }
+.helice { flex: 0 1 290px; min-height: 0; width: 100%; margin-bottom: 18px; overflow: visible } .helice g { transform-origin: 120px 120px; fill: rgb(255 255 255 / .2); animation: gira 2.4s linear infinite } .helice g[data-parada=true], :is([data-parado=true], [data-leve=true]) .helice g { animation-play-state: paused } @keyframes gira { to { rotate: 360deg } }
+.aro { fill: none; stroke: var(--led); stroke-width: 9; transition: stroke .5s } .aro[data-acesa=true] { filter: drop-shadow(0 0 5px var(--led)) drop-shadow(0 0 20px var(--led)) } .fundo-aro { fill: rgb(10 10 11 / .6) } .miolo { fill: #2f3134; stroke: rgb(255 255 255 / .16); stroke-width: 1.5 }
+
 /* ---- Placa da direita ---- */
 .lente { overflow: hidden } .lente p { margin-top: 10px } .lente .numero { margin-top: 4px } .lente p b { color: var(--claro) } .lente .lado-a-lado p { margin-top: 0 }
 .pe { margin-top: auto; padding-top: 22px; display: grid; gap: 12px } .heroi .pe { display: flex; align-items: center }
@@ -120,11 +125,12 @@ section { margin-top: 26px } .plano { margin-top: 0 } .laje section > h2 { font-
 .erro { position: fixed; left: 50%; top: 96px; translate: -50% -20px; max-width: 520px; padding: 14px 24px; border-radius: 22px; background: #7a2a1c; color: #fff; opacity: 0; transition: .4s var(--mola); pointer-events: none; z-index: 9 } .erro[data-ver=true] { opacity: 1; translate: -50% 0 }
 
 /* O menu fica solto por cima do topo: em janela menor some o nome, depois o espaço entre os botões, e nada se encosta. */
-@media (max-width: 1350px) { [data-barra=cima] .barra { left: 194px } [data-barra=cima] .barra button { padding: 0 9px; font-size: 15px } }
+@media (max-width: 1480px) { [data-barra=cima] .barra { left: 194px } [data-barra=cima] .barra button { padding: 0 9px; font-size: 15px } }
+@media (max-width: 1350px) { [data-barra=cima] .barra span { display: none } }
 @media (max-width: 1240px) { [data-barra=cima] .barra { left: 84px } [data-barra=cima] .barra button { padding: 0 7px } [data-barra=cima] .marca span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) } }
-@media (max-width: 1070px) { [data-barra=cima] .barra button { padding: 0 6px } }
+@media (max-width: 1070px) { [data-barra=cima] .barra { gap: 0 } [data-barra=cima] .barra button { padding: 0 5px } }
 @media (max-width: 1240px) { .telas { grid-template-columns: minmax(0, 1fr) 318px; gap: 12px } .telas > .vidro { padding: 22px 24px } .rola::-webkit-scrollbar { width: 8px } .rola::-webkit-scrollbar-thumb { border-radius: 4px; background: rgb(255 255 255 / .2) } .rola::-webkit-scrollbar-track { margin: 30px 0 }
-.laje .rola { margin-top: -22px; padding-top: 22px } h1 { font-size: 28px } .numero { font-size: 56px } .lado-a-lado { min-height: 56px } .barra button { padding: 0 9px; font-size: 15px } .topo { padding-left: 22px; gap: 12px } .telas > .heroi { min-height: 286px } .heroi h2 { font-size: 28px } .acao { gap: 16px; padding-top: 14px } .principal { padding: 0 32px } .barras small { font-size: 15px; letter-spacing: -.02em } .barras { gap: 4px } }
+.laje .rola { margin-top: -22px; padding-top: 22px } h1 { font-size: 28px } .numero { font-size: 56px } .lado-a-lado { min-height: 56px } .barra button { padding: 0 9px; font-size: 15px } .topo { padding-left: 22px; gap: 12px } .telas > .heroi { min-height: 286px } .heroi h2 { font-size: 28px } .acao { gap: 16px; padding-top: 14px } .principal { padding: 0 32px } .barras small { font-size: 15px; letter-spacing: -.02em } .barras { gap: 4px } .leds > div { gap: 8px } .leds span { width: 36px; height: 36px } .leds .outra span { width: auto; padding: 0 14px } }
 @media (max-height: 740px) { .partes { margin-top: 10px } .legenda { margin-top: 5px } .lado-a-lado { margin-top: 6px } .heroi { padding-block: 20px !important } .telas > .heroi { min-height: 0 } .heroi .acao { margin-top: 18px } .barras { margin: 12px 0 14px } }
 @media (max-height: 640px) { .telas > .lente { overflow-y: auto } .barras { min-height: 120px; flex: none } }
 [data-leve=true] .vidro { backdrop-filter: none } [data-leve=true] .telas > .vidro > * { animation: none }

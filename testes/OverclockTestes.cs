@@ -160,6 +160,40 @@ public class OverclockTestes
     public void ATelaSoEscolheONivel(string json, bool passa) => Assert.Equal(passa, Comandos.Ler(json) is not null);
 
     /// <summary>A consulta de verdade ao registro do Windows. Só lê.</summary>
+    [Fact] public void AtivarLigaNaHoraOQueJaPassou()
+    {
+        var p = new PlacaFalsa { AguentaNucleo = 100, MelhorMemoria = 600 }; var (oc, d, m) = Monta(p);
+        Assert.Null(oc.Aprovado()); Assert.Equal("falhou", oc.Ligar(false).Estado);   // nunca testou
+        oc.Buscar("forte", _ => { }, Ct); m.Desfazer(d.Ativa(Overclock.Id)!.Id);
+        var rodou = false; p.AoRodar = _ => rodou = true;
+        Assert.Equal("simulado", oc.Ligar(true).Estado); Assert.Equal(0, p.Nucleo);
+        Assert.Equal("feito", oc.Ligar(false).Estado);
+        Assert.Equal((60, 400, 130000, false), (p.Nucleo, p.Memoria, p.Energia, rodou));
+        m.Desfazer(d.Ativa(Overclock.Id)!.Id); Assert.Equal((0, 0, 115000), (p.Nucleo, p.Memoria, p.Energia));
+        Assert.Equal("Núcleo +60 MHz, memória +400", oc.RotuloAprovado());
+    }
+
+    [Theory] [InlineData("Outra placa|60,400,130000")] [InlineData("Placa de teste|900,400,130000")] [InlineData("Placa de teste|60,400,999999")] [InlineData("Placa de teste|0,0,130000")] [InlineData("lixo")] [InlineData("Placa de teste|-60,400,130000")]
+    public void AprovacaoDeOutraPlacaOuAdulteradaNaoVale(string texto)
+    {
+        File.WriteAllText(Path.Combine(_pasta, "overclock-aprovado"), texto);
+        Assert.Null(Monta(new PlacaFalsa()).Oc.Aprovado());
+    }
+
+    [Fact] public void TravouPerdeAAprovacao()
+    {
+        var p = new PlacaFalsa { AguentaNucleo = 100, MelhorMemoria = 600 }; Monta(p).Oc.Buscar("forte", _ => { }, Ct);
+        p.TravouAntes = true; var (oc, d, _) = Monta(p);
+        Assert.NotNull(oc.Retomar()); Assert.Null(oc.Aprovado()); Assert.Null(d.Ativa(Overclock.Id));
+    }
+
+    [Fact] public void QuemLigouNaVersaoAnteriorGanhaOBotao()
+    {
+        var p = new PlacaFalsa { AguentaNucleo = 100, MelhorMemoria = 600 }; Monta(p).Oc.Buscar("forte", _ => { }, Ct);
+        File.Delete(Path.Combine(_pasta, "overclock-aprovado"));
+        var (oc, _, _) = Monta(p); oc.Retomar(); Assert.NotNull(oc.Aprovado());
+    }
+
     [Fact] public void PerguntarAoWindowsSeTravouFunciona()
     {
         Assert.False(Placa.Travou(DateTimeOffset.Now.AddMinutes(5)));

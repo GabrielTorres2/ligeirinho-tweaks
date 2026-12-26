@@ -1,3 +1,4 @@
+using System.IO;
 using LibreHardwareMonitor.Hardware;
 using LibreHardwareMonitor.PawnIo;
 
@@ -12,7 +13,7 @@ public record LeituraDisco(string Nome, float? Temp, float? UsoAtividade, float?
 public record Ventoinha(string Nome, float Rpm);
 public record Leitura(long T, LeituraCpu Cpu, LeituraGpu? Gpu, LeituraRam Ram, LeituraDisco[] Discos, Ventoinha[] Ventoinhas);
 
-/// <summary>Leitura dos sensores. Só lê; não escreve em nenhum registro de hardware.</summary>
+/// <summary>Leitura dos sensores. A única escrita é a velocidade de uma ventoinha, quando a pessoa pede.</summary>
 public sealed class Sensores : IDisposable
 {
     readonly Computer _pc = new()
@@ -77,6 +78,37 @@ public sealed class Sensores : IDisposable
             // Conector vazio também lê 0 RPM; só listamos o que está girando de fato.
             [.. hw.Where(h => h.HardwareType == HardwareType.Motherboard).SelectMany(h => h.SubHardware).SelectMany(h => h.Sensors)
                 .Where(s => s.SensorType == SensorType.Fan && s.Value > 0).Select(s => new Ventoinha(s.Name, s.Value!.Value))]);
+    }
+
+    // ---------- Ventoinhas ligadas na placa-mãe ----------
+    IHardware[] Chips => [.. _pc.Hardware.Where(h => h.HardwareType == HardwareType.Motherboard).SelectMany(h => h.SubHardware)];
+
+    /// <summary>Só os chips em que a biblioteca devolve mesmo o controle à placa-mãe. Nos NCT668x, a versão 0.9.6 deixa a ventoinha presa na última velocidade até reiniciar.</summary>
+    internal static bool Devolve(string chip) => !chip.Contains("NCT668") && (chip.StartsWith("Nuvoton") || chip.StartsWith("ITE") || chip.StartsWith("Fintek"));
+
+    /// <summary>Por que não há ventoinha da placa-mãe para comandar: "pawnio", "chip", ou nulo se não é nenhum dos dois.</summary>
+    public string? FaltaNaPlacaMae() { lock (_trava) return VersaoPawnIo is null ? "pawnio" : Chips is { Length: > 0 } c && !c.Any(h => Devolve(h.Name)) ? "chip" : null; }
+
+    /// <summary>As que estão girando agora, com a temperatura do processador para cuidar delas. Bomba de água fica de fora: parar ou frear uma pode queimar o processador.</summary>
+    public Giro[] DaPlacaMae()
+    {
+        lock (_trava)
+        {
+            var cpu = _pc.Hardware.FirstOrDefault(h => h.HardwareType == HardwareType.Cpu);
+            var l = new List<Giro>();
+            foreach (var (chip, n) in Chips.Select((h, n) => (h, n)).Where(x => Devolve(x.h.Name)))
+                foreach (var c in chip.Sensors.Where(s => s is { SensorType: SensorType.Control, Control: not null }))
+                {
+                    if (chip.Sensors.FirstOrDefault(s => s.SensorType == SensorType.Fan && s.Index == c.Index) is not { Value: > 0 } giro) continue;
+                    if ((giro.Name + c.Name).Contains("Pump", StringComparison.OrdinalIgnoreCase)) continue;
+                    var doCpu = giro.Name.Contains("CPU", StringComparison.OrdinalIgnoreCase);
+                    l.Add(new($"mae-{n * 20 + c.Index}", doCpu ? "Processador" : $"Gabinete {l.Count(g => g.Nome.StartsWith("Gabinete")) + 1}", 40,
+                        () => { lock (_trava) { chip.Update(); if (cpu is not null) Atualizar(cpu); return new((int)Math.Round(c.Value ?? throw new InvalidDataException()), (int?)giro.Value, Temp(cpu, "Core (Tctl/Tdie)", "CPU Package", "Core Max", "Core Average")); } },
+                        pct => { lock (_trava) c.Control!.SetSoftware(pct); },
+                        () => { lock (_trava) c.Control!.SetDefault(); }));
+                }
+            return [.. l];
+        }
     }
 
     static float? Val(IHardware? h, SensorType tipo, params string[] nomes) =>

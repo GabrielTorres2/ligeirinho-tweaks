@@ -44,7 +44,7 @@ public class Overclock(Motor motor, Diario diario, string pasta, Bancada? bancad
     readonly Bancada _b = bancada ?? new();
     readonly Lock _vez = new();
     // Escrito ANTES de mexer: se o PC travar no meio, a próxima abertura sabe e volta ao de fábrica.
-    readonly string _marca = Path.Combine(pasta, "overclock-testando"), _ligado = Path.Combine(pasta, "overclock-ligado");
+    readonly string _marca = Path.Combine(pasta, "overclock-testando"), _ligado = Path.Combine(pasta, "overclock-ligado"), _guardado = Path.Combine(pasta, "overclock-aprovado");
     string? _original;   // para onde voltar enquanto a busca está rodando
     static string? _aprovado;   // o único valor que o motor aceita aplicar, além do de fábrica
 
@@ -73,6 +73,33 @@ public class Overclock(Motor motor, Diario diario, string pasta, Bancada? bancad
         }
         catch (InvalidDataException e) { return e.Message; }
         catch (Exception e) when (Motor.DoSistema(e)) { return "A placa não respondeu. Reinicie o PC e tente de novo."; }
+    }
+
+    /// <summary>O ponto que já passou em todas as provas nesta placa: é ele que o botão Ativar liga, sem testar de novo. Nulo se falta testar.</summary>
+    // ponytail: compara só o modelo da placa. Trocar por outra igual passaria; se isso virar problema, guardar o número de série (nvmlDeviceGetUUID).
+    public string? Aprovado()
+    {
+        try
+        {
+            if (!File.Exists(_guardado) || File.ReadAllText(_guardado).Split('|') is not [var nome, var v] || Partes(v) is not var (n, m, e)) return null;
+            var margem = _b.Margem();   // o arquivo fica na pasta do usuário: nada acima do que o próprio teste poderia achar
+            return nome == margem.Nome && n >= 0 && m >= 0 && n + m > 0 && n <= Niveis.Max(x => x.NucleoMax) && m <= Niveis.Max(x => x.MemoriaMax) && e == margem.EnergiaMax ? v : null;
+        }
+        catch (Exception e) when (Motor.DoSistema(e)) { return null; }
+    }
+    public string? RotuloAprovado() => Aprovado() is { } v ? Rotulo(v) : null;
+    void Guardar(string valor) => Disco.Gravar(_guardado, f => f.Write(System.Text.Encoding.UTF8.GetBytes($"{_b.Margem().Nome}|{valor}")));
+
+    /// <summary>Liga na hora o ponto já aprovado. Desligar é o Desfazer de sempre.</summary>
+    public Resultado Ligar(bool simulacao)
+    {
+        const string nome = "Overclock da placa de vídeo";
+        if (Impedimento() is { } motivo) return new(Id, nome, "incompativel", null, null, motivo);
+        if (Aprovado() is not { } valor) return new(Id, nome, "falhou", null, null, "Falta testar a placa primeiro.");
+        _aprovado = valor;
+        var r = motor.Aplicar(Id, valor, simulacao);
+        if (r.Estado == "feito") Disco.Gravar(_ligado, _ => { });
+        return r;
     }
 
     /// <summary>Procura o melhor ponto que passa em todas as provas e deixa ligado. Qualquer saída sem sucesso devolve a placa como estava.</summary>
@@ -176,6 +203,7 @@ public class Overclock(Motor motor, Diario diario, string pasta, Bancada? bancad
         _aprovado = achado.Valor;
         var r = motor.Aplicar(Id, achado.Valor, false);
         if (r.Estado == "feito") Disco.Gravar(_ligado, _ => { });
+        if (r.Estado is "feito" or "igual") Guardar(achado.Valor);
         return (r, r.Estado is "feito" or "igual" ? achado : null);
     }
     const string Quente = "A placa esquentou demais.";
@@ -213,7 +241,7 @@ public class Overclock(Motor motor, Diario diario, string pasta, Bancada? bancad
             {
                 var m = _b.Margem();
                 _b.Escrever(Valor(0, 0, m.EnergiaPadrao));
-                File.Delete(_marca);
+                File.Delete(_marca); File.Delete(_guardado);
                 if (diario.Ativa(Id) is { } antiga) motor.Desfazer(antiga.Id);
                 return "O último teste de overclock parou no meio. A placa voltou ao padrão de fábrica.";
             }
@@ -221,10 +249,11 @@ public class Overclock(Motor motor, Diario diario, string pasta, Bancada? bancad
             var desde = File.Exists(_ligado) ? File.GetLastWriteTimeUtc(_ligado) : ativa.Quando.UtcDateTime;
             if (ativa.Situacao == Situacao.Pendente || Partes(valor) is null || _b.Travou(desde))
             {
-                motor.Desfazer(ativa.Id);
+                motor.Desfazer(ativa.Id); File.Delete(_guardado);   // deu problema: para ligar de novo, só passando nas provas outra vez
                 return "O PC desligou de repente ou o vídeo travou desde a última vez. Por segurança, tirei o overclock.";
             }
             _aprovado = valor;
+            if (!File.Exists(_guardado)) Guardar(valor);   // quem ligou na versão 1.1, antes de o botão Ativar existir
             if (_b.Notebook() && !_b.NaTomada() || _b.Ler() == valor) return null;
             _b.Escrever(valor);
             if (_b.Ler() != valor) return "A placa não aceitou o overclock guardado. Ela está no padrão de fábrica.";
@@ -260,9 +289,7 @@ public static unsafe partial class Placa
 
     public static Margem Margem() => Com(d =>
     {
-        // A Área Restrita e o Hyper-V enxergam a placa do PC de fora, e a marca de "teste em andamento" some junto com eles.
-        if (Microsoft.Win32.Registry.GetValue(@"HKEY_LOCAL_MACHINE\HARDWARE\DESCRIPTION\System\BIOS", "SystemProductName", null) is string pc && pc.Contains("Virtual", StringComparison.OrdinalIgnoreCase))
-            throw new InvalidDataException("Este Windows roda dentro de outro. O app só mexe na placa pelo Windows principal.");
+        if (DentroDeOutro) throw new InvalidDataException("Este Windows roda dentro de outro. O app só mexe na placa pelo Windows principal.");
         Ver(nvmlDeviceGetCount_v2(out var quantas));
         if (quantas != 1) throw new InvalidDataException("Este PC tem mais de uma placa NVIDIA. O app não mexe nesse caso.");
         var nome = stackalloc byte[96]; Ver(nvmlDeviceGetName(d, nome, 96));
@@ -270,6 +297,9 @@ public static unsafe partial class Placa
         if (nvmlDeviceGetTemperatureThreshold(d, 3, out var quente) != 0) quente = 88;   // sem resposta da placa: limite prudente
         return new Margem(Marshal.PtrToStringUTF8((nint)nome) ?? "NVIDIA", Desvio(d, 0).Max, Desvio(d, 2).Max, (int)agora, (int)padrao, (int)max, (int)Math.Min(quente, 90));
     });
+
+    /// <summary>A Área Restrita e o Hyper-V enxergam a placa do PC de fora, e a marca de "teste em andamento" some junto com eles.</summary>
+    static bool DentroDeOutro => Microsoft.Win32.Registry.GetValue(@"HKEY_LOCAL_MACHINE\HARDWARE\DESCRIPTION\System\BIOS", "SystemProductName", null) is string pc && pc.Contains("Virtual", StringComparison.OrdinalIgnoreCase);
 
     public static string Ler() => Com(d => { Ver(nvmlDeviceGetPowerManagementLimit(d, out var e)); return $"{Desvio(d, 0).Agora},{Desvio(d, 2).Agora},{e}"; });
 
@@ -330,7 +360,7 @@ public static unsafe partial class Placa
     static void Ver(int r)
     {
         if (r == 0) return;
-        throw r switch { 4 => new UnauthorizedAccessException(), 3 => new InvalidDataException("Esta placa não deixa mudar o ritmo dela."), 15 or 16 => new DriverCaiu(), _ => new InvalidDataException($"A NVIDIA devolveu o erro {r}.") };
+        throw r switch { 4 => new UnauthorizedAccessException(), 3 => new InvalidDataException("Esta placa não deixa o app mudar isso."), 15 or 16 => new DriverCaiu(), _ => new InvalidDataException($"A NVIDIA devolveu o erro {r}.") };
     }
 
     const string Nvml = "nvml";

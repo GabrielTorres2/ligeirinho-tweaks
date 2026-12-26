@@ -59,8 +59,13 @@ export type JogoMax = 'valorant' | 'fivem' | 'outro'
 export interface PlanoMax { programas: ItemMax[]; telas: number; papel: boolean; servicos: string[]; jogos: JogoMax[]; defender: boolean | null }
 export interface EstadoMax { fase: 'espera' | 'jogando' | null; jogo: JogoMax | null; fechados: number; memoria: number; telas: number; servicos: number; ajustes: number; ficaram: string[] }
 export interface ItemDoJogo { nome: string; agora: string; ideal: string; certo: boolean; onde: string }
-/** `ativo`: o overclock que está ligado, em palavras; `numero`: a linha dele em Desfazer. */
-export interface Placa { impedimento: string | null; ativo: string | null; numero: number | null }
+/** `ativo`: o overclock que está ligado, em palavras; `numero`: a linha dele em Desfazer; `aprovado`: o que já passou nas provas e liga na hora. */
+export interface Placa { impedimento: string | null; ativo: string | null; numero: number | null; aprovado: string | null }
 export interface Andamento { texto: string; parte: number; temp: number; nucleo: number; memoria: number }
 export interface Achado { nucleoDe: number; nucleoPara: number; memoriaDe: number; memoriaPara: number; temp: number; ganhoNucleo: number | null; ganhoMemoria: number | null }
-export type Area = 'inicio' | 'max' | 'jogos' | 'overclock' | 'resposta' | 'internet' | 'limpeza' | 'programas' | 'ajustes' | 'monitor' | 'tempo' | 'aparencia'
+/** `nollie`: controladores em que o app troca a cor; `windows`: aparelhos em que o Windows troca; `dono`: programa aberto que manda nas luzes. */
+export interface Luzes { nollie: number; windows: string[]; telaDoWindows: boolean; dono: string | null; cor: string | null }
+/** `pct`: a velocidade agora; `pedido`: a que a pessoa escolheu, ou nulo no automático. */
+export interface Vento { id: string; nome: string; min: number; pct: number; rpm: number | null; temp: number | null; pedido: number | null }
+export interface Ventos { itens: Vento[]; falta: 'lendo' | 'pawnio' | 'chip' | null }
+export type Area = 'inicio' | 'max' | 'jogos' | 'overclock' | 'luzes' | 'resposta' | 'internet' | 'limpeza' | 'programas' | 'ajustes' | 'monitor' | 'tempo' | 'aparencia'

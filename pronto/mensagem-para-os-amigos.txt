@@ -7,6 +7,8 @@
 4. Clica em "Otimizar". Vale na hora, e a lista do que muda está na mesma tela.
 5. Se aparecer "Reiniciar agora", salva o que estiver aberto e clica.
 
-Tem placa NVIDIA? Na aba "Overclock" o app acha sozinho até onde ela aguenta. Fecha os jogos, salva tudo e deixa uns 5 minutos no "Forte". Até agora só foi testado de verdade numa RTX 4060. Se um jogo fechar sozinho depois, clica em "Voltar ao normal".
+Tem placa NVIDIA? Na aba "Overclock" o app acha sozinho até onde ela aguenta. Fecha os jogos, salva tudo, escolhe "Forte" e clica em "Ativar overclock". Na primeira vez leva uns 5 minutos, depois liga e desliga na hora. Até agora só foi testado de verdade numa RTX 4060. Se um jogo fechar sozinho depois, clica em "Desativar".
+
+Na aba "LEDs e ventoinhas" dá para mudar a velocidade da ventoinha da placa NVIDIA e a cor de alguns LEDs. O que não der para mudar no seu PC, o app avisa.
 
 Não gostou de alguma coisa? Aba "Desfazer", botão "Desfazer tudo". Só arquivo limpo e app removido não voltam.

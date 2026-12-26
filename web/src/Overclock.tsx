@@ -50,7 +50,7 @@ export function Overclock() {
 }
 
 export function OverclockLente() {
-  const placa = useApp(e => e.placa), a = useApp(e => e.andamento), achado = useApp(e => e.achado), nivel = useApp(e => e.nivel), ocupado = useApp(e => e.ocupado), retorno = useApp(e => e.retorno), meu = useApp(e => e.pedido?.id === 'placa.buscar'), gpus = useApp(e => e.hardware?.gpus), simulacao = useSimulacao()
+  const placa = useApp(e => e.placa), a = useApp(e => e.andamento), achado = useApp(e => e.achado), nivel = useApp(e => e.nivel), ocupado = useApp(e => e.ocupado), retorno = useApp(e => e.retorno), pedido = useApp(e => e.pedido?.id), meu = pedido === 'placa.buscar', gpus = useApp(e => e.hardware?.gpus), simulacao = useSimulacao()
   const [parando, setParando] = useState(false), n = NIVEIS[nivel]
   const comecar = () => { setParando(false); useApp.setState({ andamento: null, achado: null }); pedir('placa.buscar', { nivel }) }
   const cuidado = 'Feche os jogos e salve seu trabalho. A tela pode piscar ou travar. Se travar de vez, reinicie: a placa volta ao normal.'
@@ -68,22 +68,29 @@ export function OverclockLente() {
       <h2>Passou em todas as provas</h2>
       <Fatos l={[['Núcleo', `${num(achado.nucleoDe)} para ${num(achado.nucleoPara)} MHz`], ['Memória', `${num(achado.memoriaDe)} para ${num(achado.memoriaPara)} MHz`], ['Ganho no núcleo', achado.ganhoNucleo ? sinal(achado.ganhoNucleo) : 'sem diferença real'], ['Ganho na memória', achado.ganhoMemoria ? sinal(achado.ganhoMemoria) : 'sem diferença real'], ['Mais quente que ficou', `${achado.temp}°`]]} />
       <p>Medido no teste do app. No jogo o ganho costuma ser menor.</p>
-      <div className="pe"><button className="principal" onClick={concluir}>Entendi</button><button className="quieto" onClick={() => irPara('jogos')}>Medir o FPS</button><small>Se algum jogo fechar sozinho ou a tela piscar, clique em Voltar ao normal aqui.</small></div>
+      <div className="pe"><button className="principal" onClick={concluir}>Entendi</button><button className="quieto" onClick={() => irPara('jogos')}>Medir o FPS</button><small>Se algum jogo fechar sozinho ou a tela piscar, clique em Desativar aqui.</small></div>
     </>
   )
-  if (ocupado || retorno) return <Voz>{null}</Voz>
+  // Ligar e desligar o que já passou nas provas é um clique: a tela vira na hora e só para se algo deu errado.
+  const rapido = pedido === 'placa.ligar' || pedido === 'tempo.desfazer', virando = ocupado && rapido && !!placa
+  if (!virando && (ocupado || (retorno && !(rapido && retorno.itens.every(i => i.estado === 'feito' || i.estado === 'igual'))))) return <Voz>{null}</Voz>
   if (!placa) return <h2>Olhando sua placa</h2>
+  const denovo = <BotaoFirme classe="quieto" firme travado={virando} armado={nivel === 'insano' ? 'Arriscado. Salvou tudo?' : 'Salvou seu trabalho?'} aoConfirmar={comecar}>{`Testar de novo no ${n.nome}`}</BotaoFirme>
   const amd = gpus?.some(g => /amd|radeon/i.test(g.nome)), nvidia = gpus?.some(g => /nvidia|geforce/i.test(g.nome))
   if (placa.impedimento && !placa.ativo) return (
     <><h2>{nvidia ? 'Agora não dá' : 'Só placas NVIDIA por enquanto'}</h2><p>{nvidia ? placa.impedimento : amd ? 'A AMD tem um overclock automático próprio. Abra o AMD Software e procure Desempenho, depois Ajuste.' : 'O app não achou neste PC uma placa em que ele saiba mexer com segurança.'}</p></>
   )
   if (placa.ativo) return (
     <><h2>Overclock ligado</h2><p>{placa.ativo}.</p><p>Depois de reiniciar o PC, abra o app para ele voltar a valer.</p>
-      <div className="pe"><button className="principal" onClick={() => pedir('tempo.desfazer', { numero: placa.numero })}>Voltar ao normal</button><BotaoFirme classe="quieto" firme armado="Salvou seu trabalho?" aoConfirmar={comecar}>Testar de novo</BotaoFirme></div></>
+      <div className="pe"><button className="principal" disabled={virando} onClick={() => pedir('tempo.desfazer', { numero: placa.numero })}>{pedido === 'tempo.desfazer' && virando ? 'Desativando' : 'Desativar'}</button>{denovo}</div></>
+  )
+  if (placa.aprovado) return (
+    <><h2>Overclock desligado</h2><p>Sua placa já passou nas provas com <b>{placa.aprovado}</b>.</p><p>Liga e desliga na hora, sem testar de novo.</p>
+      <div className="pe"><button className="principal" disabled={virando} onClick={() => pedir('placa.ligar')}>{pedido === 'placa.ligar' && virando ? 'Ativando' : 'Ativar'}</button>{denovo}</div></>
   )
   return (
-    <><Numero valor={`${n.minutos}`} un="minutos" /><p>mais ou menos, para achar o ponto certo da sua placa.</p><p>{cuidado}</p>
-      <div className="pe">{nivel === 'insano' ? <Segurar aoCompletar={comecar}>Segure por 3 segundos</Segurar> : <BotaoFirme firme armado="Salvou seu trabalho?" aoConfirmar={comecar}>Testar minha placa</BotaoFirme>}
+    <><Numero valor={`${n.minutos}`} un="minutos" /><p>na primeira vez, para achar o ponto certo da sua placa. Depois, liga e desliga na hora.</p><p>{cuidado}</p>
+      <div className="pe">{nivel === 'insano' ? <Segurar aoCompletar={comecar}>Segure para ativar</Segurar> : <BotaoFirme firme armado="Salvou seu trabalho?" aoConfirmar={comecar}>Ativar overclock</BotaoFirme>}
         <small>{nivel === 'insano' ? 'Desgasta mais a placa e pode afetar a garantia.' : 'Dá para desfazer. Pode afetar a garantia de algumas marcas.'}</small></div></>
   )
 }
